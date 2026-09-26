@@ -95,8 +95,8 @@
    "resolved_whose_source_file_is_absent": [],
    "passed": true
   },
-  "wall_secs": 20.0862,
-  "written": "2026-09-25 22:49",
+  "wall_secs": 21.2624,
+  "written": "2026-09-26 03:04",
   "numpy": "2.2.6"
  },
  "rows": [
@@ -6546,9 +6546,9 @@
    "exp_id": "SUMMARY",
    "budget": "< 1 min",
    "budget_secs": 60.0,
-   "actual_secs": 20.086,
-   "actual": "20.09 s",
-   "ratio": 0.3347700683341827,
+   "actual_secs": 21.262,
+   "actual": "21.26 s",
+   "ratio": 0.3543739400008538,
    "over": false,
    "source": "this run"
   },
@@ -6831,6 +6831,56 @@
    "present": "both",
    "produced_by": "e14_reachtube.py",
    "appears_as": "F20 LV reach tube: certified tube + T/U sets + sampled trajectories; the price of merging (DESIGN4 sec 3)"
+  },
+  {
+   "kind": "figure",
+   "fig_id": "extra",
+   "stem": "app_barrier",
+   "path": "results/figures/app_barrier.{pdf,png}",
+   "formats": "pdf, png",
+   "present": "both",
+   "produced_by": "(not in DESIGN sec 15)",
+   "appears_as": "unlisted -- check whether the paper wants it"
+  },
+  {
+   "kind": "figure",
+   "fig_id": "extra",
+   "stem": "app_monotone",
+   "path": "results/figures/app_monotone.{pdf,png}",
+   "formats": "pdf, png",
+   "present": "both",
+   "produced_by": "(not in DESIGN sec 15)",
+   "appears_as": "unlisted -- check whether the paper wants it"
+  },
+  {
+   "kind": "figure",
+   "fig_id": "extra",
+   "stem": "app_range",
+   "path": "results/figures/app_range.{pdf,png}",
+   "formats": "pdf, png",
+   "present": "both",
+   "produced_by": "(not in DESIGN sec 15)",
+   "appears_as": "unlisted -- check whether the paper wants it"
+  },
+  {
+   "kind": "figure",
+   "fig_id": "extra",
+   "stem": "app_reach",
+   "path": "results/figures/app_reach.{pdf,png}",
+   "formats": "pdf, png",
+   "present": "both",
+   "produced_by": "(not in DESIGN sec 15)",
+   "appears_as": "unlisted -- check whether the paper wants it"
+  },
+  {
+   "kind": "figure",
+   "fig_id": "extra",
+   "stem": "app_robustness",
+   "path": "results/figures/app_robustness.{pdf,png}",
+   "formats": "pdf, png",
+   "present": "both",
+   "produced_by": "(not in DESIGN sec 15)",
+   "appears_as": "unlisted -- check whether the paper wants it"
   },
   {
    "kind": "figure",

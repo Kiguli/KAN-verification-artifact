@@ -1,0 +1,1833 @@
+{
+ "meta": {
+  "script": "experiments/fig_app_monotone.py",
+  "figure": "appendix figure \\label{fig:app-monotone}: monotone ordering on CS2",
+  "size_in": [
+   5.5,
+   3.14
+  ],
+  "palette": "experiments/gen_hero_tikz.py COLORS",
+  "property": "Delta_j = certified min of N over S_{j+1} - certified max over S_j; PROVED iff Delta_j >= 0 (e5_cs2_toy.py)",
+  "configs": {
+   "exact": "pwl G=16 / exact",
+   "hybrid": "cubic G=5 / hybrid",
+   "approx": "cubic G=5 / approx"
+  },
+  "cells": {
+   "touching": "touching/xhalf=0.2",
+   "separated": "separated/xhalf=0.005"
+  },
+  "note": "every plotted value, with the row filter it was read from"
+ },
+ "items": {
+  "touching/exact/slab0/cert": {
+   "value": [
+    0.5618163804697249,
+    2.0136980203676766
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab0/sampled": {
+   "value": [
+    0.561845127535326,
+    2.0135188718681767
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab0": {
+   "value": [
+    0.578229024695981,
+    1.9695109285172783
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab0/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.2,
+     0.3
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab1/cert": {
+   "value": [
+    0.6019345555657027,
+    2.0518584137102898
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab1/sampled": {
+   "value": [
+    0.6019697754920501,
+    2.0511190102408348
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab1": {
+   "value": [
+    0.607875460748583,
+    2.1123165839043696
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab1/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.30000000000000004,
+     0.4
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab2/cert": {
+   "value": [
+    0.6382053278344293,
+    2.2949942601475133
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab2/sampled": {
+   "value": [
+    0.6382337325128278,
+    2.294742756627908
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab2": {
+   "value": [
+    0.6519514048365317,
+    2.3112424851522
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab2/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.4,
+     0.5
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab3/cert": {
+   "value": [
+    0.7088451833701792,
+    2.5968435935414536
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab3/sampled": {
+   "value": [
+    0.7088737048161877,
+    2.5965500351619566
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab3": {
+   "value": [
+    0.7133484613976177,
+    2.579989301688265
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab3/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.5,
+     0.6000000000000001
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab4/cert": {
+   "value": [
+    0.7740485174459788,
+    2.976737740463262
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab4/sampled": {
+   "value": [
+    0.7740755424993477,
+    2.976540227467609
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab4": {
+   "value": [
+    0.7962952440537373,
+    2.9381650454364663
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab4/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.6000000000000001,
+     0.7
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab5/cert": {
+   "value": [
+    0.8860987342640836,
+    3.485006131982728
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab5/sampled": {
+   "value": [
+    0.8861318543856995,
+    3.4848581954966074
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab5": {
+   "value": [
+    0.9068436254348027,
+    3.413660760575389
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab5/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.7,
+     0.8
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab6/cert": {
+   "value": [
+    1.0192153166862004,
+    4.128984047586533
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab6/sampled": {
+   "value": [
+    1.019279190639815,
+    4.128660195065979
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab6": {
+   "value": [
+    1.053601976830015,
+    4.046228660271978
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab6/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.8,
+     0.9000000000000001
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/slab7/cert": {
+   "value": [
+    1.2216091769044177,
+    4.939843144748487
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=7",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/exact/slab7/sampled": {
+   "value": [
+    1.2216531957565864,
+    4.939616876923026
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=7",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/target/slab7": {
+   "value": [
+    1.2488395344973444,
+    4.892900379463128
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=7",
+   "field": "[true_lo, true_hi]"
+  },
+  "touching/slab7/box": {
+   "value": [
+    [
+     -0.2,
+     0.2
+    ],
+    [
+     0.9000000000000001,
+     1.0
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=7",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "touching/exact/pair0/cert_gap": {
+   "value": -1.411763464801974,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair0/samp_gap": {
+   "value": -1.4115490963761266,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "samp_gap"
+  },
+  "touching/target/pair0": {
+   "value": -1.3616354677686953,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=0",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/pair1/cert_gap": {
+   "value": -1.4136530858758605,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair1/samp_gap": {
+   "value": -1.412885277728007,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "samp_gap"
+  },
+  "touching/target/pair1": {
+   "value": -1.4603651790678378,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=1",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/pair2/cert_gap": {
+   "value": -1.586149076777334,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair2/samp_gap": {
+   "value": -1.5858690518117204,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "samp_gap"
+  },
+  "touching/target/pair2": {
+   "value": -1.5978940237545824,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=2",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/pair3/cert_gap": {
+   "value": -1.8227950760954748,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair3/samp_gap": {
+   "value": -1.8224744926626089,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "samp_gap"
+  },
+  "touching/target/pair3": {
+   "value": -1.7836940576345275,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=3",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/pair4/cert_gap": {
+   "value": -2.0906390061991784,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair4/samp_gap": {
+   "value": -2.0904083730819094,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "samp_gap"
+  },
+  "touching/target/pair4": {
+   "value": -2.031321420001664,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=4",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/pair5/cert_gap": {
+   "value": -2.4657908152965278,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair5/samp_gap": {
+   "value": -2.4655790048567923,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "samp_gap"
+  },
+  "touching/target/pair5": {
+   "value": -2.360058783745374,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=5",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/pair6/cert_gap": {
+   "value": -2.907374870682115,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/exact/pair6/samp_gap": {
+   "value": -2.907006999309393,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "samp_gap"
+  },
+  "touching/target/pair6": {
+   "value": -2.7973891257746333,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact] j=6",
+   "field": "true_gap",
+   "true_holds": false
+  },
+  "touching/exact/n_proved": {
+   "value": 0,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 7
+  },
+  "touching/hybrid/slab0/cert": {
+   "value": [
+    0.5693075397301102,
+    1.9731266332492037
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=0",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab0/sampled": {
+   "value": [
+    0.572095423443969,
+    1.969958862862837
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=0",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab1/cert": {
+   "value": [
+    0.6007820331910763,
+    2.11554845917343
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=1",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab1/sampled": {
+   "value": [
+    0.6033334708438813,
+    2.113584492600617
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=1",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab2/cert": {
+   "value": [
+    0.6482316692220416,
+    2.316866947933783
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=2",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab2/sampled": {
+   "value": [
+    0.6519235702217212,
+    2.3149226330198927
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=2",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab3/cert": {
+   "value": [
+    0.7115284505406436,
+    2.5862185917655065
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=3",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab3/sampled": {
+   "value": [
+    0.7150154158603452,
+    2.5833331243956814
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=3",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab4/cert": {
+   "value": [
+    0.7882105348540946,
+    2.937326485296139
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=4",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab4/sampled": {
+   "value": [
+    0.7953885571210375,
+    2.9346417393641904
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=4",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab5/cert": {
+   "value": [
+    0.8928507017856073,
+    3.406663188237796
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=5",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab5/sampled": {
+   "value": [
+    0.9031782721870399,
+    3.401950779410888
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=5",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab6/cert": {
+   "value": [
+    1.0379269489485656,
+    4.044111473095579
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=6",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab6/sampled": {
+   "value": [
+    1.0516732831079876,
+    4.036180905436659
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=6",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/slab7/cert": {
+   "value": [
+    1.2352418074058265,
+    4.9043649573837715
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=7",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/hybrid/slab7/sampled": {
+   "value": [
+    1.253363545086012,
+    4.898956447634694
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=7",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/hybrid/pair0/cert_gap": {
+   "value": -1.3723446000581274,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=0",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair0/samp_gap": {
+   "value": -1.3666253920189557,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=0",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/pair1/cert_gap": {
+   "value": -1.4673167899513884,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=1",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair1/samp_gap": {
+   "value": -1.4616609223788959,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=1",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/pair2/cert_gap": {
+   "value": -1.6053384973931395,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=2",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair2/samp_gap": {
+   "value": -1.5999072171595474,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=2",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/pair3/cert_gap": {
+   "value": -1.7980080569114119,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=3",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair3/samp_gap": {
+   "value": -1.787944567274644,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=3",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/pair4/cert_gap": {
+   "value": -2.0444757835105314,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=4",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair4/samp_gap": {
+   "value": -2.0314634671771503,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=4",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/pair5/cert_gap": {
+   "value": -2.3687362392892304,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=5",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair5/samp_gap": {
+   "value": -2.3502774963029003,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=5",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/pair6/cert_gap": {
+   "value": -2.8088696656897523,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=6",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/hybrid/pair6/samp_gap": {
+   "value": -2.7828173603506468,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid] j=6",
+   "field": "samp_gap"
+  },
+  "touching/hybrid/n_proved": {
+   "value": 0,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / hybrid]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 7
+  },
+  "touching/approx/slab0/cert": {
+   "value": [
+    0.5686500199436844,
+    1.9835806908390319
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=0",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab0/sampled": {
+   "value": [
+    0.572095423443969,
+    1.969958862862837
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=0",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab1/cert": {
+   "value": [
+    0.5983701496613525,
+    2.1259896402495366
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=1",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab1/sampled": {
+   "value": [
+    0.6033334708438813,
+    2.113584492600617
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=1",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab2/cert": {
+   "value": [
+    0.6446166045470232,
+    2.323887678625119
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=2",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab2/sampled": {
+   "value": [
+    0.6519235702217212,
+    2.3149226330198927
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=2",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab3/cert": {
+   "value": [
+    0.7045572044379449,
+    2.590565988022626
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=3",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab3/sampled": {
+   "value": [
+    0.7150154158603452,
+    2.5833331243956814
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=3",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab4/cert": {
+   "value": [
+    0.7807270449650989,
+    2.9441469880559703
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=4",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab4/sampled": {
+   "value": [
+    0.7953885571210375,
+    2.9346417393641904
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=4",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab5/cert": {
+   "value": [
+    0.8832781100205461,
+    3.4171466076591055
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=5",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab5/sampled": {
+   "value": [
+    0.9031782721870399,
+    3.401950779410888
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=5",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab6/cert": {
+   "value": [
+    1.0256917890224937,
+    4.05839925445065
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=6",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab6/sampled": {
+   "value": [
+    1.0516732831079876,
+    4.036180905436659
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=6",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/slab7/cert": {
+   "value": [
+    1.2267791992127104,
+    4.932958788468555
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=7",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "touching/approx/slab7/sampled": {
+   "value": [
+    1.253363545086012,
+    4.898956447634694
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=7",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "touching/approx/pair0/cert_gap": {
+   "value": -1.3852105411776794,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=0",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair0/samp_gap": {
+   "value": -1.3666253920189557,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=0",
+   "field": "samp_gap"
+  },
+  "touching/approx/pair1/cert_gap": {
+   "value": -1.4813730357025134,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=1",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair1/samp_gap": {
+   "value": -1.4616609223788959,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=1",
+   "field": "samp_gap"
+  },
+  "touching/approx/pair2/cert_gap": {
+   "value": -1.619330474187174,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=2",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair2/samp_gap": {
+   "value": -1.5999072171595474,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=2",
+   "field": "samp_gap"
+  },
+  "touching/approx/pair3/cert_gap": {
+   "value": -1.8098389430575272,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=3",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair3/samp_gap": {
+   "value": -1.787944567274644,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=3",
+   "field": "samp_gap"
+  },
+  "touching/approx/pair4/cert_gap": {
+   "value": -2.060868878035424,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=4",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair4/samp_gap": {
+   "value": -2.0314634671771503,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=4",
+   "field": "samp_gap"
+  },
+  "touching/approx/pair5/cert_gap": {
+   "value": -2.391454818636612,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=5",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair5/samp_gap": {
+   "value": -2.3502774963029003,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=5",
+   "field": "samp_gap"
+  },
+  "touching/approx/pair6/cert_gap": {
+   "value": -2.83162005523794,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=6",
+   "field": "cert_gap",
+   "verdict": "NOT PROVED"
+  },
+  "touching/approx/pair6/samp_gap": {
+   "value": -2.7828173603506468,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx] j=6",
+   "field": "samp_gap"
+  },
+  "touching/approx/n_proved": {
+   "value": 0,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=cubic G=5 / approx]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 7
+  },
+  "separated/exact/slab0/cert": {
+   "value": [
+    1.0232464118892666,
+    1.0668154847640097
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab0/sampled": {
+   "value": [
+    1.0232464118892661,
+    1.0668154847640094
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab0": {
+   "value": [
+    1.024590153810589,
+    1.0662068150712083
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab0/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.2,
+     0.22
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab1/cert": {
+   "value": [
+    1.0749038356913165,
+    1.1210691535999628
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab1/sampled": {
+   "value": [
+    1.0749038356913165,
+    1.1210691535999633
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab1": {
+   "value": [
+    1.077122014332537,
+    1.1253648760204693
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab1/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.30000000000000004,
+     0.32
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab2/cert": {
+   "value": [
+    1.1474985829011115,
+    1.2077152452591817
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab2/sampled": {
+   "value": [
+    1.1474985829011115,
+    1.2077152452591822
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab2": {
+   "value": [
+    1.1552221725806673,
+    1.2118005571652513
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab2/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.4,
+     0.42000000000000004
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab3/cert": {
+   "value": [
+    1.2679193385353515,
+    1.3315002161868539
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab3/sampled": {
+   "value": [
+    1.2679193385353515,
+    1.3315002161868539
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab3": {
+   "value": [
+    1.2640143932038286,
+    1.331235312181748
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab3/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.5,
+     0.52
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab4/cert": {
+   "value": [
+    1.4077282629966479,
+    1.493487846091374
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab4/sampled": {
+   "value": [
+    1.407728262996648,
+    1.4934878460913739
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab4": {
+   "value": [
+    1.4109915478778108,
+    1.4919848048485127
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab4/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.6000000000000001,
+     0.62
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab5/cert": {
+   "value": [
+    1.6025277996084921,
+    1.693329233948341
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab5/sampled": {
+   "value": [
+    1.6025277996084923,
+    1.693329233948341
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab5": {
+   "value": [
+    1.6068772233543929,
+    1.705924712882709
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab5/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.7,
+     0.72
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab6/cert": {
+   "value": [
+    1.8613593696439035,
+    1.9828988985113885
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab6/sampled": {
+   "value": [
+    1.8613649094671993,
+    1.9828932132319375
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab6": {
+   "value": [
+    1.8669249819532778,
+    1.9899456311078063
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab6/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.8,
+     0.8200000000000001
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/slab7/cert": {
+   "value": [
+    2.1983566935621432,
+    2.3567515243847845
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=7",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/exact/slab7/sampled": {
+   "value": [
+    2.1983566935621437,
+    2.3567515243847854
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=7",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/target/slab7": {
+   "value": [
+    2.2128752381604064,
+    2.368145873979759
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=7",
+   "field": "[true_lo, true_hi]"
+  },
+  "separated/slab7/box": {
+   "value": [
+    [
+     -0.005,
+     0.005
+    ],
+    [
+     0.9000000000000001,
+     0.92
+    ]
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=7",
+   "field": "[[-x_half, x_half], [y_lo, y_hi]]"
+  },
+  "separated/exact/pair0/cert_gap": {
+   "value": 0.008088350927306864,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair0/samp_gap": {
+   "value": 0.008088350927307086,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "samp_gap"
+  },
+  "separated/target/pair0": {
+   "value": 0.010915199261328778,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=0",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/pair1/cert_gap": {
+   "value": 0.026429429301148666,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair1/samp_gap": {
+   "value": 0.026429429301148222,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "samp_gap"
+  },
+  "separated/target/pair1": {
+   "value": 0.029857296560197977,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=1",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/pair2/cert_gap": {
+   "value": 0.06020409327616982,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair2/samp_gap": {
+   "value": 0.06020409327616938,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "samp_gap"
+  },
+  "separated/target/pair2": {
+   "value": 0.05221383603857732,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=2",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/pair3/cert_gap": {
+   "value": 0.076228046809794,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair3/samp_gap": {
+   "value": 0.07622804680979423,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "samp_gap"
+  },
+  "separated/target/pair3": {
+   "value": 0.07975623569606283,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=3",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/pair4/cert_gap": {
+   "value": 0.10903995351711804,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair4/samp_gap": {
+   "value": 0.10903995351711848,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "samp_gap"
+  },
+  "separated/target/pair4": {
+   "value": 0.11489241850588017,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=4",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/pair5/cert_gap": {
+   "value": 0.16803013569556247,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair5/samp_gap": {
+   "value": 0.16803567551885834,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "samp_gap"
+  },
+  "separated/target/pair5": {
+   "value": 0.16100026907056875,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=5",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/pair6/cert_gap": {
+   "value": 0.2154577950507548,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/exact/pair6/samp_gap": {
+   "value": 0.21546348033020624,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "samp_gap"
+  },
+  "separated/target/pair6": {
+   "value": 0.22292960705260012,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact] j=6",
+   "field": "true_gap",
+   "true_holds": true
+  },
+  "separated/exact/n_proved": {
+   "value": 7,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=pwl G=16 / exact]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 7
+  },
+  "separated/hybrid/slab0/cert": {
+   "value": [
+    1.020162369917549,
+    1.062563517328371
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=0",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab0/sampled": {
+   "value": [
+    1.0202444054351316,
+    1.0624765253253383
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=0",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab1/cert": {
+   "value": [
+    1.0742896517158005,
+    1.124052315954382
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=1",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab1/sampled": {
+   "value": [
+    1.074347144118216,
+    1.123955181035524
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=1",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab2/cert": {
+   "value": [
+    1.1578587080431855,
+    1.2161939675372473
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=2",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab2/sampled": {
+   "value": [
+    1.1579506118684877,
+    1.2160762239812986
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=2",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab3/cert": {
+   "value": [
+    1.2716404900917597,
+    1.3397225851238508
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=3",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab3/sampled": {
+   "value": [
+    1.2717158067060543,
+    1.339636972004491
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=3",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab4/cert": {
+   "value": [
+    1.4190235808248801,
+    1.4996943259650197
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=4",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab4/sampled": {
+   "value": [
+    1.4190979200334781,
+    1.4995584012653667
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=4",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab5/cert": {
+   "value": [
+    1.6118270741752216,
+    1.7104795777699486
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=5",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab5/sampled": {
+   "value": [
+    1.6119133037599822,
+    1.7103552522010943
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=5",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab6/cert": {
+   "value": [
+    1.8701825049645056,
+    1.993433775180229
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=6",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab6/sampled": {
+   "value": [
+    1.8702894197577598,
+    1.9932089575354994
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=6",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/slab7/cert": {
+   "value": [
+    2.2178932077319016,
+    2.372627021314711
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=7",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/hybrid/slab7/sampled": {
+   "value": [
+    2.2179972926606006,
+    2.3723701607335954
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=7",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/hybrid/pair0/cert_gap": {
+   "value": 0.011726134387429532,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=0",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair0/samp_gap": {
+   "value": 0.011870618792877652,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=0",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/pair1/cert_gap": {
+   "value": 0.03380639208880343,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=1",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair1/samp_gap": {
+   "value": 0.03399543083296375,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=1",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/pair2/cert_gap": {
+   "value": 0.055446522554512434,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=2",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair2/samp_gap": {
+   "value": 0.055639582724755776,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=2",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/pair3/cert_gap": {
+   "value": 0.07930099570102933,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=3",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair3/samp_gap": {
+   "value": 0.07946094802898718,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=3",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/pair4/cert_gap": {
+   "value": 0.11213274821020192,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=4",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair4/samp_gap": {
+   "value": 0.11235490249461555,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=4",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/pair5/cert_gap": {
+   "value": 0.15970292719455692,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=5",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair5/samp_gap": {
+   "value": 0.15993416755666545,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=5",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/pair6/cert_gap": {
+   "value": 0.22445943255167267,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=6",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/hybrid/pair6/samp_gap": {
+   "value": 0.2247883351251012,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid] j=6",
+   "field": "samp_gap"
+  },
+  "separated/hybrid/n_proved": {
+   "value": 7,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / hybrid]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 7
+  },
+  "separated/approx/slab0/cert": {
+   "value": [
+    1.020162369917549,
+    1.062563517328371
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=0",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab0/sampled": {
+   "value": [
+    1.0202444054351316,
+    1.0624765253253383
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=0",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab1/cert": {
+   "value": [
+    1.0742281446967499,
+    1.1240813559534195
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=1",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab1/sampled": {
+   "value": [
+    1.074347144118216,
+    1.123955181035524
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=1",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab2/cert": {
+   "value": [
+    1.1578587080431855,
+    1.2161939675372473
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=2",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab2/sampled": {
+   "value": [
+    1.1579506118684877,
+    1.2160762239812986
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=2",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab3/cert": {
+   "value": [
+    1.2716402363060397,
+    1.3397568424803759
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=3",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab3/sampled": {
+   "value": [
+    1.2717158067060543,
+    1.339636972004491
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=3",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab4/cert": {
+   "value": [
+    1.4190235808248801,
+    1.4996943259650197
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=4",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab4/sampled": {
+   "value": [
+    1.4190979200334781,
+    1.4995584012653667
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=4",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab5/cert": {
+   "value": [
+    1.6118213319270547,
+    1.7105315249566562
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=5",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab5/sampled": {
+   "value": [
+    1.6119133037599822,
+    1.7103552522010943
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=5",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab6/cert": {
+   "value": [
+    1.8701825049645056,
+    1.993433775180229
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=6",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab6/sampled": {
+   "value": [
+    1.8702894197577598,
+    1.9932089575354994
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=6",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/slab7/cert": {
+   "value": [
+    2.2178932077319016,
+    2.372627021314711
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=7",
+   "field": "[cert_lo, cert_hi]"
+  },
+  "separated/approx/slab7/sampled": {
+   "value": [
+    2.2179972926606006,
+    2.3723701607335954
+   ],
+   "source": "results/e5_cs2_toy.json rows[kind=q2_slab, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=7",
+   "field": "[samp_lo, samp_hi]",
+   "note": "not drawn; the drawn sampled gaps of (d, e) are samp_lo(j+1) - samp_hi(j)"
+  },
+  "separated/approx/pair0/cert_gap": {
+   "value": 0.011664627368378921,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=0",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair0/samp_gap": {
+   "value": 0.011870618792877652,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=0",
+   "field": "samp_gap"
+  },
+  "separated/approx/pair1/cert_gap": {
+   "value": 0.033777352089765955,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=1",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair1/samp_gap": {
+   "value": 0.03399543083296375,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=1",
+   "field": "samp_gap"
+  },
+  "separated/approx/pair2/cert_gap": {
+   "value": 0.05544626876879244,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=2",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair2/samp_gap": {
+   "value": 0.055639582724755776,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=2",
+   "field": "samp_gap"
+  },
+  "separated/approx/pair3/cert_gap": {
+   "value": 0.07926673834450426,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=3",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair3/samp_gap": {
+   "value": 0.07946094802898718,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=3",
+   "field": "samp_gap"
+  },
+  "separated/approx/pair4/cert_gap": {
+   "value": 0.11212700596203495,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=4",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair4/samp_gap": {
+   "value": 0.11235490249461555,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=4",
+   "field": "samp_gap"
+  },
+  "separated/approx/pair5/cert_gap": {
+   "value": 0.15965098000784939,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=5",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair5/samp_gap": {
+   "value": 0.15993416755666545,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=5",
+   "field": "samp_gap"
+  },
+  "separated/approx/pair6/cert_gap": {
+   "value": 0.22445943255167267,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=6",
+   "field": "cert_gap",
+   "verdict": "PROVED"
+  },
+  "separated/approx/pair6/samp_gap": {
+   "value": 0.2247883351251012,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx] j=6",
+   "field": "samp_gap"
+  },
+  "separated/approx/n_proved": {
+   "value": 7,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=separated/xhalf=0.005, config=cubic G=5 / approx]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 7
+  },
+  "touching/target/best_gap": {
+   "value": -1.3616354677686953,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2, config=pwl G=16 / exact]",
+   "field": "true_gap",
+   "reducer": "max over j",
+   "paper": "Appendix B, CS2: 'best true gap -1.36'"
+  },
+  "touching/n_checks_not_proved": {
+   "value": 21,
+   "source": "results/e5_cs2_toy.json rows[kind=q2_pair, cell=touching/xhalf=0.2]",
+   "field": "verdict",
+   "reducer": "count(NOT PROVED)",
+   "paper": "Appendix B, CS2: 'all 21 checks ... not proved'"
+  },
+  "check/cs2-toy-cubic": {
+   "value": true,
+   "source": "benchmarks/nets/cs2-toy-cubic.npz (forward pass)",
+   "weights_sha256": "a336295706dcb8ac5fa069191982103e03da5e0b07428d59370d6059b4b7a745",
+   "check": "hybrid and approx rows: a dense 201x201 grid on each of the 16 slabs lies inside both certified ranges and attains the recorded sampled extremes (max deviation 0.0e+00)"
+  },
+  "a/N_grid": {
+   "value": {
+    "x1": [
+     -0.3,
+     0.3,
+     241
+    ],
+    "x2": [
+     0.0,
+     1.0,
+     401
+    ],
+    "min": 0.44446781380456035,
+    "max": 6.0894692590687125
+   },
+   "source": "benchmarks/nets/cs2-toy-pwl.npz (forward pass, output y = mu + sd * z from benchmarks/props/cs2-toy-pwl.json)",
+   "field": "N on a linspace grid (x1: lo, hi, n; x2: lo, hi, n)",
+   "weights_sha256": "7c10228d294d3fbf64ab03c349840026fd4ab682c1058dadb48216ea426189cf",
+   "check": "dense 201x201 grid on each of the 16 slabs lies inside the recorded exact-mode certified range (worst excursion 8.9e-16)"
+  },
+  "a/levels": {
+   "value": [
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "source": "contour levels of N (plot setting)"
+  }
+ }
+}

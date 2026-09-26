@@ -19,6 +19,41 @@ This repository is the artifact of the paper. It contains:
   concrete query sets;
 * a Lean 4 / mathlib development of the core lemmas.
 
+## The verified properties at a glance
+
+One figure per property verified in the paper, as in its appendix. Each is
+drawn from the cached measurement rows by the script named with it, which also
+writes a provenance file recording every plotted value with its source row.
+
+**Local robustness** on the classifier benchmarks with 2 to 30 inputs
+(annulus, two-moons, Gaussian-4 and three UCI datasets, both regimes): the
+fraction of queries each member proves at each radius, against the attack
+ceiling (`experiments/fig_app_robustness.py`).
+
+![Local robustness per radius](results/figures/app_robustness.png)
+
+**Output range** on CS4 (Feynman I.16.6, |N| <= 1) and CS2 (the pykan example,
+certified enclosure), box by box (`experiments/fig_app_range.py`).
+
+![Output range box by box](results/figures/app_range.png)
+
+**Barrier conditions** on CS1 (the KAN4CBC pendulum): the Lie-derivative
+condition leaf by leaf, discharged for the degree-3 barrier and violated in 8
+leaves of the degree-1 barrier (`experiments/fig_app_barrier.py`).
+
+![Lie-derivative condition leaf by leaf](results/figures/app_barrier.png)
+
+**Monotone ordering** on CS2: certified slab maxima against the next slab's
+minima, for touching and separated slabs (`experiments/fig_app_monotone.py`).
+
+![Monotone ordering](results/figures/app_monotone.png)
+
+**One-step reachability and reach tubes** on CS3 (the Lotka--Volterra KAN-ODE):
+the certified Euler image against the target box, prey positivity, and a
+30-step reach tube (`experiments/fig_app_reach.py`).
+
+![One-step reachability and reach tubes](results/figures/app_reach.png)
+
 ## The method family
 
 | member | what it does | implementation |
@@ -129,6 +164,11 @@ row filter and field in a provenance file (`results/tab_section6.json`,
 | appendix figure: the convexity ladder | `experiments/fig_regimes.py` | `results/figures/tutorial/regimes.pdf` |
 | appendix figure: where the cost of exact mode lives | `experiments/e3_structure.py` | `results/figures/f4_structural_scaling.pdf` |
 | appendix figure: the pendulum networks | `experiments/e5_cs1_pendulum.py` | `results/figures/f6_cs1_pendulum.pdf` |
+| appendix figure: local robustness per radius (2-30 inputs) | `experiments/fig_app_robustness.py` | `results/figures/app_robustness.pdf`, `results/figures/app_robustness_data.json` |
+| appendix figure: monotone ordering (CS2) | `experiments/fig_app_monotone.py` | `results/figures/app_monotone.pdf`, `results/figures/app_monotone_data.json` |
+| appendix figure: one-step reachability and reach tubes (CS3) | `experiments/fig_app_reach.py` | `results/figures/app_reach.pdf`, `results/figures/app_reach_data.json` |
+| appendix figure: output range box by box (CS4, CS2) | `experiments/fig_app_range.py` | `results/figures/app_range.pdf`, `results/figures/app_range_data.json` |
+| appendix figure: the Lie-derivative condition leaf by leaf (CS1) | `experiments/fig_app_barrier.py` | `results/figures/app_barrier.pdf`, `results/figures/app_barrier_data.json` |
 
 ```bash
 python experiments/tab_section6.py      # Table 2 and the appendix tables
@@ -171,7 +211,7 @@ present.
 | `e5_cs5_tabular.py` | case study: local robustness on two-moons and a 4-feature tabular classifier | `e5_cs5_tabular.json`, `e5_cs5_tabular.md` | 15 min | yes |
 | `e6_milp.py` | exact MILP encoding against exact star-set reachability on degree-1 KANs | `e6_milp.json`, `e6_milp.md` | 5 min | yes |
 | `e7_price.py` | accuracy of degree-1 KANs without the base branch against degree 3 with SiLU | `e7_price.json`, `e7_price.md` | 20 min | yes |
-| `e8_summary.py` | aggregates every `results/<id>.json` into `results/SUMMARY.md` (measures nothing) | `SUMMARY.json`, `SUMMARY.md` | 20 s | yes |
+| `e8_summary.py` | aggregates every `results/<id>.json` into `results/SUMMARY.md` (measures nothing) | `SUMMARY.json`, `SUMMARY.md` | 21 s | yes |
 | `e9_e10_crosscheck.py` | cross-check of the two sparse-star MNIST implementations of E9 and E10 | `e9_e10_crosscheck.json` | n/r |  |
 | `e9_mnist.py` | 784-input MNIST KANs: certified local robustness with the sparse star | `e9_mnist.json`, `e9_mnist.md` | 64 min | yes |
 | `e10_competitors.py` | star-set modes against IBP and PWA-MILP on degree-3 KANs with SiLU | `e10_competitors.json`, `e10_competitors.md` | n/r | yes |
@@ -287,8 +327,8 @@ The development contains no occurrences of `sorry`.
 | path | contents | size |
 |---|---|---|
 | `kanverify/` | the verifier (NumPy and SciPy): splines, KAN model, star sets, certified relaxations, reachability, verification | 8 files, 67 kB |
-| `experiments/` | one script per experiment (E1-E19), the other members of the family, shared helpers, and the table and figure generators | 49 files, 2.6 MB |
-| `results/` | cached measurement rows (`<id>.json`), rendered reports with their checks (`<id>.md`), per-query vectors (`*_vectors.npz`), figures, LaTeX tables, and `SUMMARY.md` | 154 files, 134.1 MB |
+| `experiments/` | one script per experiment (E1-E19), the other members of the family, shared helpers, and the table and figure generators | 54 files, 2.7 MB |
+| `results/` | cached measurement rows (`<id>.json`), rendered reports with their checks (`<id>.md`), per-query vectors (`*_vectors.npz`), figures, LaTeX tables, and `SUMMARY.md` | 169 files, 135.9 MB |
 | `benchmarks/` | the benchmark release: 26 networks, property files, query sets, exporter | 89 files, 3.6 MB |
 | `lean/` | Lean 4 / mathlib development of the core lemmas | 11 files, 49 kB |
 | `tests/` | pytest suite (soundness, exactness, consistency) | 4 files, 30 kB |

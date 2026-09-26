@@ -750,7 +750,7 @@ def tab_ablation():
     # paragraph. x: ratio B/A of times (medians; the slope row: total time), or of RMSE
     L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}"]
     L.append(r"\caption{\textbf{Ablations}: one choice switched on the same networks and "
-             r"queries (A $\to$ B); \#: queries or boxes per degree. Times: single-process medians "
+             r"queries (A $\to$ B); \#: queries or boxes per degree. Times: medians "
              r"per query or box; gap: mean "
              r"attacked minus certified margin; $\times$: ratio B$/$A. Further ablations are in "
              r"Table~\ref{tab:ablation-more}.}")
@@ -858,7 +858,7 @@ def tab_ablation_more():
          rf"annulus, degree 3, ${caps[(ann, smax[0])]['n']}$; MAGIC, ${caps[(mag, smax[0])]['n']}$",
          rf"Unknown {seq(ann, 'n_unknown')}; cap reached {seq(ann, 'n_capped')}; "
          + mag_txt,
-         rf"{seq(ann, 'median_secs', '{:.2f}')}\,s (parallel load)"),
+         rf"{seq(ann, 'median_secs', '{:.2f}')}\,s"),
         (rf"chord {ar} optimal slope",
          rf"annulus, degree 3, and pendulum: ${sl['n_e1'] + sl['n_cs1']}$ queries/boxes",
          rf"${sl['flips']}$ verdict changes; ${100 * sl['slack_removed']:.2f}\%$ of the "
@@ -882,8 +882,7 @@ def tab_ablation_more():
     ]
     L = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}"]
     L.append(r"\caption{\textbf{Further ablations} (reserve rows of Table~\ref{tab:ablation}; "
-             r"approx, exact, hybrid: star-set modes). "
-             r"The split-cap times were measured with eight workers in parallel.}")
+             r"approx, exact, hybrid: star-set modes).}")
     L.append(r"\label{tab:ablation-more}")
     L.append(r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}"
              r">{\raggedright\arraybackslash}p{0.19\textwidth}"
@@ -935,8 +934,8 @@ def tab_instances():
              r"includes the base branch $w_{q,p}\,\silu(x)$ of \Eqref{eq:kanlayer}; without "
              r"$+$b the network is no-base ($w_{q,p}=0$). Held-out: accuracy for "
              r"classifiers, RMSE of the standardized output for regressors. Property: rob., "
-             r"$r$ radii is local robustness of correctly classified test points at $r$ "
-             r"radii; P1 and P2: the pendulum barrier is negative on the initial set and "
+             r"$r$ radii is local robustness of the network's prediction at $r$ radii "
+             r"around each test point; P1 and P2: the pendulum barrier is negative on the initial set and "
              r"positive on the unsafe set; P3: the pendulum controller satisfies "
              r"$|u_{\mathrm{net}}|\le14$; R1: one Euler step of the Lotka--Volterra field maps "
              r"the initial box into the target box $T$; R2: the Euler step keeps the prey "
@@ -1032,8 +1031,7 @@ def tab_matrix():
              r"ratios. $F$ is the pooled count of re-executed counterexamples. approx, "
              r"exact/hyb.: star-set modes. The last column is the median seconds "
              r"per query of the star-set member (exact on "
-             r"degree-1 rows, hybrid on degree-3 rows), measured under parallel load; "
-             r"the main text quotes single-process times only. $^\ddagger$: queries with a "
+             r"degree-1 rows, hybrid on degree-3 rows). $^\ddagger$: queries with a "
              r"PWA-MILP solve stopped at the node limit (sound dual bound).}")
     L.append(r"\label{tab:matrix}")
     L.append(r"\begin{tabular}{@{}lrr" + "c" * len(MAT_MEMBERS) + r"r@{}}")

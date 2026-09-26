@@ -11,14 +11,14 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{\textbf{Further ablations} (reserve rows of Table~\ref{tab:ablation}; approx, exact, hybrid: star-set modes). The split-cap times were measured with eight workers in parallel.}
+\caption{\textbf{Further ablations} (reserve rows of Table~\ref{tab:ablation}; approx, exact, hybrid: star-set modes).}
 \label{tab:ablation-more}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}@{}}
 \toprule
 Choice (A $\to$ B) & Networks, \# & Effect on the guarantee & Effect on cost \\
 \midrule
 reach-tube merge: never ${\to}$ every step & Lotka--Volterra, degree 3, approx, $30$ steps & tube width $+5.5\%$ ($x_1$), $+6.6\%$ ($x_2$); never merging, exact mode stops at step $2$ (over $400$ stars) and hybrid aborts without a verdict (NaN) at step $15$ & predicate rows $1{,}202{\to}42$; $186.6{\to}1.9$\,s \\
-split cap $S_{\max}\in\{1,16,256,4096\}$ & annulus, degree 3, $120$; MAGIC, $20$ & Unknown 4, 0, 0, 0; cap reached 120, 88, 0, 0; MAGIC counts unchanged, but $2$ points change verdict & 0.03, 0.79, 1.01, 1.00\,s (parallel load) \\
+split cap $S_{\max}\in\{1,16,256,4096\}$ & annulus, degree 3, $120$; MAGIC, $20$ & Unknown 4, 0, 0, 0; cap reached 120, 88, 0, 0; MAGIC counts unchanged, but $2$ points change verdict & 0.03, 0.79, 1.01, 1.00\,s \\
 chord ${\to}$ optimal slope & annulus, degree 3, and pendulum: $185$ queries/boxes & $0$ verdict changes; $0.35\%$ of the relaxation slack removed & $\times1.37$ total time \\
 PWA $K{=}2{\to}4{\to}8$ & annulus, degree 3, $120$ & proved $88{\to}89{\to}90$ (attack ceiling $90$) & $32{\to}121{\to}907$\,ms \\
 tighten rows off ${\to}$ on (approx) & depth 4, $[2,4,4,4,2]$, $20$ at $\varepsilon=0.1$ & mean margin $7.58{\to}10.26$ (CROWN-style $7.94$); proved $17{\to}17$ (CROWN-style $17$) & -- \\

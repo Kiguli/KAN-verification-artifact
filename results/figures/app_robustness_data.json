@@ -1,0 +1,2992 @@
+{
+ "meta": {
+  "script": "experiments/fig_app_robustness.py",
+  "figure": "Appendix B figure \\label{fig:app-robustness}: local robustness, 2-30 inputs, per task, regime and radius",
+  "size_in": [
+   5.5,
+   4.25
+  ],
+  "palette": "experiments/gen_hero_tikz.py COLORS (Figure 2)",
+  "members": {
+   "pwl": [
+    "exact = star-exact",
+    "approx = star-approx",
+    "IBP = ibp-elide",
+    "CROWN = bab-beta-crown",
+    "MILP = exact-milp"
+   ],
+   "cubic": [
+    "hybrid = star-hybrid",
+    "approx = star-approx",
+    "IBP = ibp-elide",
+    "CROWN = bab-beta-crown",
+    "PWA-MILP = pwa-milp-K4"
+   ]
+  },
+  "crown": "CROWN is beta-CROWN (e19_native_crown member bab-beta-crown), as in Table 2's CROWN column; IBP is IBP with final-layer elision (ibp-elide)",
+  "y_axis": "fraction of the radius's queries (markers: proved ROBUST; grey bar: without a re-executed counterexample); lower limit shared by the two regimes of a task",
+  "y_lower_limits": {
+   "e1-annulus": {
+    "lower": -0.04,
+    "tick_step": 0.5
+   },
+   "cs5-moons": {
+    "lower": 0.5,
+    "tick_step": 0.25
+   },
+   "cs5b-tab4": {
+    "lower": 0.85,
+    "tick_step": 0.1
+   },
+   "drybean": {
+    "lower": 0.7,
+    "tick_step": 0.1
+   },
+   "magic": {
+    "lower": 0.35,
+    "tick_step": 0.25
+   },
+   "wdbc": {
+    "lower": 0.9,
+    "tick_step": 0.05
+   }
+  },
+  "table2_sums": {
+   "annulus/pwl": {
+    "F": 220,
+    "exact": 440,
+    "approx": 349,
+    "IBP": 251,
+    "CROWN": 440,
+    "MILP": 440,
+    "#": 660,
+    "ceiling": 440
+   },
+   "annulus/cubic": {
+    "F": 209,
+    "hybrid": 450,
+    "approx": 435,
+    "IBP": 408,
+    "CROWN": 451,
+    "PWA-MILP": 441,
+    "#": 660,
+    "ceiling": 451
+   },
+   "moons/pwl": {
+    "F": 5,
+    "exact": 495,
+    "approx": 471,
+    "IBP": 424,
+    "CROWN": 495,
+    "MILP": 495,
+    "#": 500,
+    "ceiling": 495
+   },
+   "moons/cubic": {
+    "F": 9,
+    "hybrid": 491,
+    "approx": 489,
+    "IBP": 483,
+    "CROWN": 491,
+    "PWA-MILP": 491,
+    "#": 500,
+    "ceiling": 491
+   },
+   "gauss4/pwl": {
+    "F": 4,
+    "exact": 116,
+    "approx": 115,
+    "IBP": 112,
+    "CROWN": 116,
+    "MILP": 116,
+    "#": 120,
+    "ceiling": 116
+   },
+   "gauss4/cubic": {
+    "F": 5,
+    "hybrid": 115,
+    "approx": 115,
+    "IBP": 114,
+    "CROWN": 115,
+    "PWA-MILP": 115,
+    "#": 120,
+    "ceiling": 115
+   },
+   "uci/pwl": {
+    "F": 58,
+    "exact": 422,
+    "approx": 398,
+    "IBP": 369,
+    "CROWN": 422,
+    "MILP": 422,
+    "#": 480,
+    "ceiling": 422
+   },
+   "uci/cubic": {
+    "F": 18,
+    "hybrid": 456,
+    "approx": 454,
+    "IBP": 431,
+    "CROWN": 462,
+    "PWA-MILP": 442,
+    "#": 480,
+    "ceiling": 462
+   }
+  },
+  "note": "every plotted value, with the row filter it was computed from"
+ },
+ "items": {
+  "e1-annulus-pwl/eps=0.02/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-pwl/eps=0.02/F": {
+   "value": 6,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-pwl/eps=0.02/ceiling": {
+   "value": 114,
+   "source": "n - F of this radius",
+   "plotted": 0.95,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-pwl/eps=0.05/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=attack] with eps=0.05",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-pwl/eps=0.05/F": {
+   "value": 12,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl] with eps=0.05",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-pwl/eps=0.05/ceiling": {
+   "value": 108,
+   "source": "n - F of this radius",
+   "plotted": 0.9,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-pwl/eps=0.1/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=attack] with eps=0.1",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-pwl/eps=0.1/F": {
+   "value": 32,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl] with eps=0.1",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-pwl/eps=0.1/ceiling": {
+   "value": 88,
+   "source": "n - F of this radius",
+   "plotted": 0.7333333333333333,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-pwl/eps=0.15/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=attack] with eps=0.15",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-pwl/eps=0.15/F": {
+   "value": 48,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl] with eps=0.15",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-pwl/eps=0.15/ceiling": {
+   "value": 72,
+   "source": "n - F of this radius",
+   "plotted": 0.6,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-pwl/eps=0.2/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=attack] with eps=0.2",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-pwl/eps=0.2/F": {
+   "value": 70,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl] with eps=0.2",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-pwl/eps=0.2/ceiling": {
+   "value": 50,
+   "source": "n - F of this radius",
+   "plotted": 0.4166666666666667,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-pwl/eps=0.3/n": {
+   "value": 60,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=attack] with eps=0.3",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-pwl/eps=0.3/F": {
+   "value": 52,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl] with eps=0.3",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 60
+  },
+  "e1-annulus-pwl/eps=0.3/ceiling": {
+   "value": 8,
+   "source": "n - F of this radius",
+   "plotted": 0.13333333333333333,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-pwl/eps=0.02/exact": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-exact] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "e1-annulus-pwl/eps=0.05/exact": {
+   "value": 108,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-exact] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "e1-annulus-pwl/eps=0.1/exact": {
+   "value": 88,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-exact] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.7333333333333333,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "e1-annulus-pwl/eps=0.15/exact": {
+   "value": 72,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-exact] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "e1-annulus-pwl/eps=0.2/exact": {
+   "value": 50,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-exact] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.4166666666666667,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "e1-annulus-pwl/eps=0.3/exact": {
+   "value": 8,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-exact] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.13333333333333333,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "e1-annulus-pwl/eps=0.02/approx": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-pwl/eps=0.05/approx": {
+   "value": 108,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-approx] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-pwl/eps=0.1/approx": {
+   "value": 74,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-approx] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6166666666666667,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-pwl/eps=0.15/approx": {
+   "value": 45,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-approx] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.375,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-pwl/eps=0.2/approx": {
+   "value": 8,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-approx] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.06666666666666667,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-pwl/eps=0.3/approx": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=star-approx] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.0,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-pwl/eps=0.02/IBP": {
+   "value": 113,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9416666666666667,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-pwl/eps=0.05/IBP": {
+   "value": 88,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=ibp-elide] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.7333333333333333,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-pwl/eps=0.1/IBP": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=ibp-elide] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.3333333333333333,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-pwl/eps=0.15/IBP": {
+   "value": 9,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=ibp-elide] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.075,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-pwl/eps=0.2/IBP": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=ibp-elide] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.008333333333333333,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-pwl/eps=0.3/IBP": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=ibp-elide] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.0,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-pwl/eps=0.02/CROWN": {
+   "value": 114,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-pwl/eps=0.05/CROWN": {
+   "value": 108,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown] with eps=0.05, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-pwl/eps=0.1/CROWN": {
+   "value": 88,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown] with eps=0.1, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.7333333333333333,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-pwl/eps=0.15/CROWN": {
+   "value": 72,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown] with eps=0.15, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-pwl/eps=0.2/CROWN": {
+   "value": 50,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown] with eps=0.2, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.4166666666666667,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-pwl/eps=0.3/CROWN": {
+   "value": 8,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown] with eps=0.3, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.13333333333333333,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-pwl/eps=0.02/MILP": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=exact-milp] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "e1-annulus-pwl/eps=0.05/MILP": {
+   "value": 108,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=exact-milp] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "e1-annulus-pwl/eps=0.1/MILP": {
+   "value": 88,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=exact-milp] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.7333333333333333,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "e1-annulus-pwl/eps=0.15/MILP": {
+   "value": 72,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=exact-milp] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "e1-annulus-pwl/eps=0.2/MILP": {
+   "value": 50,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=exact-milp] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.4166666666666667,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "e1-annulus-pwl/eps=0.3/MILP": {
+   "value": 8,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-pwl, member=exact-milp] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.13333333333333333,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "e1-annulus-cubic/eps=0.02/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-cubic/eps=0.02/F": {
+   "value": 6,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-cubic/eps=0.02/ceiling": {
+   "value": 114,
+   "source": "n - F of this radius",
+   "plotted": 0.95,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-cubic/eps=0.05/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=attack] with eps=0.05",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-cubic/eps=0.05/F": {
+   "value": 11,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic] with eps=0.05",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-cubic/eps=0.05/ceiling": {
+   "value": 109,
+   "source": "n - F of this radius",
+   "plotted": 0.9083333333333333,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-cubic/eps=0.1/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=attack] with eps=0.1",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-cubic/eps=0.1/F": {
+   "value": 29,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic] with eps=0.1",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-cubic/eps=0.1/ceiling": {
+   "value": 91,
+   "source": "n - F of this radius",
+   "plotted": 0.7583333333333333,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-cubic/eps=0.15/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=attack] with eps=0.15",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-cubic/eps=0.15/F": {
+   "value": 47,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic] with eps=0.15",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-cubic/eps=0.15/ceiling": {
+   "value": 73,
+   "source": "n - F of this radius",
+   "plotted": 0.6083333333333333,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-cubic/eps=0.2/n": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=attack] with eps=0.2",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-cubic/eps=0.2/F": {
+   "value": 66,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic] with eps=0.2",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 120
+  },
+  "e1-annulus-cubic/eps=0.2/ceiling": {
+   "value": 54,
+   "source": "n - F of this radius",
+   "plotted": 0.45,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-cubic/eps=0.3/n": {
+   "value": 60,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=attack] with eps=0.3",
+   "reducer": "count(qid)"
+  },
+  "e1-annulus-cubic/eps=0.3/F": {
+   "value": 50,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic] with eps=0.3",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 60
+  },
+  "e1-annulus-cubic/eps=0.3/ceiling": {
+   "value": 10,
+   "source": "n - F of this radius",
+   "plotted": 0.16666666666666666,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "e1-annulus-cubic/eps=0.02/hybrid": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-hybrid] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "e1-annulus-cubic/eps=0.05/hybrid": {
+   "value": 109,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-hybrid] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9083333333333333,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "e1-annulus-cubic/eps=0.1/hybrid": {
+   "value": 90,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-hybrid] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.75,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "e1-annulus-cubic/eps=0.15/hybrid": {
+   "value": 73,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-hybrid] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6083333333333333,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "e1-annulus-cubic/eps=0.2/hybrid": {
+   "value": 54,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-hybrid] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.45,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "e1-annulus-cubic/eps=0.3/hybrid": {
+   "value": 10,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-hybrid] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.16666666666666666,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "e1-annulus-cubic/eps=0.02/approx": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-cubic/eps=0.05/approx": {
+   "value": 109,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-approx] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9083333333333333,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-cubic/eps=0.1/approx": {
+   "value": 87,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-approx] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.725,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-cubic/eps=0.15/approx": {
+   "value": 70,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-approx] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.5833333333333334,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-cubic/eps=0.2/approx": {
+   "value": 48,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-approx] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.4,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-cubic/eps=0.3/approx": {
+   "value": 7,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=star-approx] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.11666666666666667,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "e1-annulus-cubic/eps=0.02/IBP": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-cubic/eps=0.05/IBP": {
+   "value": 107,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=ibp-elide] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.8916666666666667,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-cubic/eps=0.1/IBP": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=ibp-elide] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6666666666666666,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-cubic/eps=0.15/IBP": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=ibp-elide] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.475,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-cubic/eps=0.2/IBP": {
+   "value": 43,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=ibp-elide] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.35833333333333334,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-cubic/eps=0.3/IBP": {
+   "value": 7,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=ibp-elide] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.11666666666666667,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "e1-annulus-cubic/eps=0.02/CROWN": {
+   "value": 114,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-cubic/eps=0.05/CROWN": {
+   "value": 109,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] with eps=0.05, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9083333333333333,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-cubic/eps=0.1/CROWN": {
+   "value": 91,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] with eps=0.1, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.7583333333333333,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-cubic/eps=0.15/CROWN": {
+   "value": 73,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] with eps=0.15, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.6083333333333333,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-cubic/eps=0.2/CROWN": {
+   "value": 54,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] with eps=0.2, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.45,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-cubic/eps=0.3/CROWN": {
+   "value": 10,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] with eps=0.3, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.16666666666666666,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e1-annulus-cubic/eps=0.02/PWA-MILP": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=pwa-milp-K4] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.95,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "e1-annulus-cubic/eps=0.05/PWA-MILP": {
+   "value": 109,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=pwa-milp-K4] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.9083333333333333,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "e1-annulus-cubic/eps=0.1/PWA-MILP": {
+   "value": 89,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=pwa-milp-K4] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.7416666666666667,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "e1-annulus-cubic/eps=0.15/PWA-MILP": {
+   "value": 71,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=pwa-milp-K4] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.5916666666666667,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "e1-annulus-cubic/eps=0.2/PWA-MILP": {
+   "value": 50,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=pwa-milp-K4] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 120,
+   "plotted": 0.4166666666666667,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "e1-annulus-cubic/eps=0.3/PWA-MILP": {
+   "value": 8,
+   "source": "results/e15_matrix.json rows[kind=query, instance=e1-annulus-cubic, member=pwa-milp-K4] with eps=0.3",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 60,
+   "plotted": 0.13333333333333333,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5-moons-pwl/eps=0.02/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-pwl/eps=0.02/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-pwl/eps=0.02/ceiling": {
+   "value": 100,
+   "source": "n - F of this radius",
+   "plotted": 1.0,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-pwl/eps=0.05/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=attack] with eps=0.05",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-pwl/eps=0.05/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl] with eps=0.05",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-pwl/eps=0.05/ceiling": {
+   "value": 100,
+   "source": "n - F of this radius",
+   "plotted": 1.0,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-pwl/eps=0.1/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=attack] with eps=0.1",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-pwl/eps=0.1/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl] with eps=0.1",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-pwl/eps=0.1/ceiling": {
+   "value": 100,
+   "source": "n - F of this radius",
+   "plotted": 1.0,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-pwl/eps=0.15/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=attack] with eps=0.15",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-pwl/eps=0.15/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl] with eps=0.15",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-pwl/eps=0.15/ceiling": {
+   "value": 99,
+   "source": "n - F of this radius",
+   "plotted": 0.99,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-pwl/eps=0.2/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=attack] with eps=0.2",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-pwl/eps=0.2/F": {
+   "value": 4,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl] with eps=0.2",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-pwl/eps=0.2/ceiling": {
+   "value": 96,
+   "source": "n - F of this radius",
+   "plotted": 0.96,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-pwl/eps=0.02/exact": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-exact] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5-moons-pwl/eps=0.05/exact": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-exact] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5-moons-pwl/eps=0.1/exact": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-exact] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5-moons-pwl/eps=0.15/exact": {
+   "value": 99,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-exact] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.99,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5-moons-pwl/eps=0.2/exact": {
+   "value": 96,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-exact] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.96,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5-moons-pwl/eps=0.02/approx": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-pwl/eps=0.05/approx": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-approx] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-pwl/eps=0.1/approx": {
+   "value": 99,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-approx] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.99,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-pwl/eps=0.15/approx": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-approx] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-pwl/eps=0.2/approx": {
+   "value": 75,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=star-approx] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.75,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-pwl/eps=0.02/IBP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-pwl/eps=0.05/IBP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=ibp-elide] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-pwl/eps=0.1/IBP": {
+   "value": 99,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=ibp-elide] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.99,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-pwl/eps=0.15/IBP": {
+   "value": 73,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=ibp-elide] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.73,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-pwl/eps=0.2/IBP": {
+   "value": 52,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=ibp-elide] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.52,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-pwl/eps=0.02/CROWN": {
+   "value": 100,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-pwl, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-pwl/eps=0.05/CROWN": {
+   "value": 100,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-pwl, member=bab-beta-crown] with eps=0.05, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-pwl/eps=0.1/CROWN": {
+   "value": 100,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-pwl, member=bab-beta-crown] with eps=0.1, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-pwl/eps=0.15/CROWN": {
+   "value": 99,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-pwl, member=bab-beta-crown] with eps=0.15, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.99,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-pwl/eps=0.2/CROWN": {
+   "value": 96,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-pwl, member=bab-beta-crown] with eps=0.2, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.96,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-pwl/eps=0.02/MILP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=exact-milp] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5-moons-pwl/eps=0.05/MILP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=exact-milp] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5-moons-pwl/eps=0.1/MILP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=exact-milp] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5-moons-pwl/eps=0.15/MILP": {
+   "value": 99,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=exact-milp] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.99,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5-moons-pwl/eps=0.2/MILP": {
+   "value": 96,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-pwl, member=exact-milp] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.96,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5-moons-cubic/eps=0.02/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-cubic/eps=0.02/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-cubic/eps=0.02/ceiling": {
+   "value": 100,
+   "source": "n - F of this radius",
+   "plotted": 1.0,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-cubic/eps=0.05/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=attack] with eps=0.05",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-cubic/eps=0.05/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic] with eps=0.05",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-cubic/eps=0.05/ceiling": {
+   "value": 100,
+   "source": "n - F of this radius",
+   "plotted": 1.0,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-cubic/eps=0.1/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=attack] with eps=0.1",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-cubic/eps=0.1/F": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic] with eps=0.1",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-cubic/eps=0.1/ceiling": {
+   "value": 97,
+   "source": "n - F of this radius",
+   "plotted": 0.97,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-cubic/eps=0.15/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=attack] with eps=0.15",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-cubic/eps=0.15/F": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic] with eps=0.15",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-cubic/eps=0.15/ceiling": {
+   "value": 97,
+   "source": "n - F of this radius",
+   "plotted": 0.97,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-cubic/eps=0.2/n": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=attack] with eps=0.2",
+   "reducer": "count(qid)"
+  },
+  "cs5-moons-cubic/eps=0.2/F": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic] with eps=0.2",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 100
+  },
+  "cs5-moons-cubic/eps=0.2/ceiling": {
+   "value": 97,
+   "source": "n - F of this radius",
+   "plotted": 0.97,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5-moons-cubic/eps=0.02/hybrid": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-hybrid] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5-moons-cubic/eps=0.05/hybrid": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-hybrid] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5-moons-cubic/eps=0.1/hybrid": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-hybrid] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5-moons-cubic/eps=0.15/hybrid": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-hybrid] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5-moons-cubic/eps=0.2/hybrid": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-hybrid] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5-moons-cubic/eps=0.02/approx": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-cubic/eps=0.05/approx": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-approx] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-cubic/eps=0.1/approx": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-approx] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-cubic/eps=0.15/approx": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-approx] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-cubic/eps=0.2/approx": {
+   "value": 95,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=star-approx] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.95,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5-moons-cubic/eps=0.02/IBP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-cubic/eps=0.05/IBP": {
+   "value": 99,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=ibp-elide] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.99,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-cubic/eps=0.1/IBP": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=ibp-elide] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-cubic/eps=0.15/IBP": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=ibp-elide] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-cubic/eps=0.2/IBP": {
+   "value": 90,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=ibp-elide] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.9,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5-moons-cubic/eps=0.02/CROWN": {
+   "value": 100,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-cubic, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-cubic/eps=0.05/CROWN": {
+   "value": 100,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-cubic, member=bab-beta-crown] with eps=0.05, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-cubic/eps=0.1/CROWN": {
+   "value": 97,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-cubic, member=bab-beta-crown] with eps=0.1, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-cubic/eps=0.15/CROWN": {
+   "value": 97,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-cubic, member=bab-beta-crown] with eps=0.15, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-cubic/eps=0.2/CROWN": {
+   "value": 97,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5-moons-cubic, member=bab-beta-crown] with eps=0.2, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5-moons-cubic/eps=0.02/PWA-MILP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=pwa-milp-K4] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5-moons-cubic/eps=0.05/PWA-MILP": {
+   "value": 100,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=pwa-milp-K4] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 1.0,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5-moons-cubic/eps=0.1/PWA-MILP": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=pwa-milp-K4] with eps=0.1",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5-moons-cubic/eps=0.15/PWA-MILP": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=pwa-milp-K4] with eps=0.15",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5-moons-cubic/eps=0.2/PWA-MILP": {
+   "value": 97,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5-moons-cubic, member=pwa-milp-K4] with eps=0.2",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 100,
+   "plotted": 0.97,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5b-tab4-pwl/eps=0.01/n": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "cs5b-tab4-pwl/eps=0.01/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 40
+  },
+  "cs5b-tab4-pwl/eps=0.01/ceiling": {
+   "value": 40,
+   "source": "n - F of this radius",
+   "plotted": 1.0,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5b-tab4-pwl/eps=0.02/n": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "cs5b-tab4-pwl/eps=0.02/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 40
+  },
+  "cs5b-tab4-pwl/eps=0.02/ceiling": {
+   "value": 39,
+   "source": "n - F of this radius",
+   "plotted": 0.975,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5b-tab4-pwl/eps=0.05/n": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=attack] with eps=0.05",
+   "reducer": "count(qid)"
+  },
+  "cs5b-tab4-pwl/eps=0.05/F": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl] with eps=0.05",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 40
+  },
+  "cs5b-tab4-pwl/eps=0.05/ceiling": {
+   "value": 37,
+   "source": "n - F of this radius",
+   "plotted": 0.925,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5b-tab4-pwl/eps=0.01/exact": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=star-exact] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 1.0,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5b-tab4-pwl/eps=0.02/exact": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=star-exact] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5b-tab4-pwl/eps=0.05/exact": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=star-exact] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "cs5b-tab4-pwl/eps=0.01/approx": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 1.0,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5b-tab4-pwl/eps=0.02/approx": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5b-tab4-pwl/eps=0.05/approx": {
+   "value": 36,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=star-approx] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.9,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5b-tab4-pwl/eps=0.01/IBP": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5b-tab4-pwl/eps=0.02/IBP": {
+   "value": 38,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.95,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5b-tab4-pwl/eps=0.05/IBP": {
+   "value": 35,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=ibp-elide] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.875,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5b-tab4-pwl/eps=0.01/CROWN": {
+   "value": 40,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5b-tab4-pwl, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 1.0,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5b-tab4-pwl/eps=0.02/CROWN": {
+   "value": 39,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5b-tab4-pwl, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5b-tab4-pwl/eps=0.05/CROWN": {
+   "value": 37,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5b-tab4-pwl, member=bab-beta-crown] with eps=0.05, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5b-tab4-pwl/eps=0.01/MILP": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=exact-milp] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 1.0,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5b-tab4-pwl/eps=0.02/MILP": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=exact-milp] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5b-tab4-pwl/eps=0.05/MILP": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-pwl, member=exact-milp] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "cs5b-tab4-cubic/eps=0.01/n": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "cs5b-tab4-cubic/eps=0.01/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 40
+  },
+  "cs5b-tab4-cubic/eps=0.01/ceiling": {
+   "value": 39,
+   "source": "n - F of this radius",
+   "plotted": 0.975,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5b-tab4-cubic/eps=0.02/n": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "cs5b-tab4-cubic/eps=0.02/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 40
+  },
+  "cs5b-tab4-cubic/eps=0.02/ceiling": {
+   "value": 39,
+   "source": "n - F of this radius",
+   "plotted": 0.975,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5b-tab4-cubic/eps=0.05/n": {
+   "value": 40,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=attack] with eps=0.05",
+   "reducer": "count(qid)"
+  },
+  "cs5b-tab4-cubic/eps=0.05/F": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic] with eps=0.05",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 40
+  },
+  "cs5b-tab4-cubic/eps=0.05/ceiling": {
+   "value": 37,
+   "source": "n - F of this radius",
+   "plotted": 0.925,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "cs5b-tab4-cubic/eps=0.01/hybrid": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=star-hybrid] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5b-tab4-cubic/eps=0.02/hybrid": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=star-hybrid] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5b-tab4-cubic/eps=0.05/hybrid": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=star-hybrid] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "cs5b-tab4-cubic/eps=0.01/approx": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5b-tab4-cubic/eps=0.02/approx": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5b-tab4-cubic/eps=0.05/approx": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=star-approx] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "cs5b-tab4-cubic/eps=0.01/IBP": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5b-tab4-cubic/eps=0.02/IBP": {
+   "value": 38,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.95,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5b-tab4-cubic/eps=0.05/IBP": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=ibp-elide] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "cs5b-tab4-cubic/eps=0.01/CROWN": {
+   "value": 39,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5b-tab4-cubic, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5b-tab4-cubic/eps=0.02/CROWN": {
+   "value": 39,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5b-tab4-cubic, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5b-tab4-cubic/eps=0.05/CROWN": {
+   "value": 37,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=cs5b-tab4-cubic, member=bab-beta-crown] with eps=0.05, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "cs5b-tab4-cubic/eps=0.01/PWA-MILP": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=pwa-milp-K4] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5b-tab4-cubic/eps=0.02/PWA-MILP": {
+   "value": 39,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=pwa-milp-K4] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.975,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "cs5b-tab4-cubic/eps=0.05/PWA-MILP": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=cs5b-tab4-cubic, member=pwa-milp-K4] with eps=0.05",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 40,
+   "plotted": 0.925,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 0
+  },
+  "drybean-pwl/eps=0.01/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "drybean-pwl/eps=0.01/F": {
+   "value": 4,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "drybean-pwl/eps=0.01/ceiling": {
+   "value": 76,
+   "source": "n - F of this radius",
+   "plotted": 0.95,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "drybean-pwl/eps=0.02/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "drybean-pwl/eps=0.02/F": {
+   "value": 9,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "drybean-pwl/eps=0.02/ceiling": {
+   "value": 71,
+   "source": "n - F of this radius",
+   "plotted": 0.8875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "drybean-pwl/eps=0.01/exact": {
+   "value": 76,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=star-exact] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.95,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "drybean-pwl/eps=0.02/exact": {
+   "value": 71,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=star-exact] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.8875,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "drybean-pwl/eps=0.01/approx": {
+   "value": 76,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.95,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "drybean-pwl/eps=0.02/approx": {
+   "value": 62,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.775,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "drybean-pwl/eps=0.01/IBP": {
+   "value": 72,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "drybean-pwl/eps=0.02/IBP": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.7125,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "drybean-pwl/eps=0.01/CROWN": {
+   "value": 76,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=drybean-pwl, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.95,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "drybean-pwl/eps=0.02/CROWN": {
+   "value": 71,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=drybean-pwl, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.8875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "drybean-pwl/eps=0.01/MILP": {
+   "value": 76,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=exact-milp] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.95,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "drybean-pwl/eps=0.02/MILP": {
+   "value": 71,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-pwl, member=exact-milp] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.8875,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "drybean-cubic/eps=0.01/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "drybean-cubic/eps=0.01/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "drybean-cubic/eps=0.01/ceiling": {
+   "value": 79,
+   "source": "n - F of this radius",
+   "plotted": 0.9875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "drybean-cubic/eps=0.02/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "drybean-cubic/eps=0.02/F": {
+   "value": 2,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "drybean-cubic/eps=0.02/ceiling": {
+   "value": 78,
+   "source": "n - F of this radius",
+   "plotted": 0.975,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "drybean-cubic/eps=0.01/hybrid": {
+   "value": 78,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=star-hybrid] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.975,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "drybean-cubic/eps=0.02/hybrid": {
+   "value": 78,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=star-hybrid] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.975,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "drybean-cubic/eps=0.01/approx": {
+   "value": 78,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.975,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "drybean-cubic/eps=0.02/approx": {
+   "value": 77,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9625,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "drybean-cubic/eps=0.01/IBP": {
+   "value": 77,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9625,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "drybean-cubic/eps=0.02/IBP": {
+   "value": 74,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.925,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "drybean-cubic/eps=0.01/CROWN": {
+   "value": 79,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=drybean-cubic, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "drybean-cubic/eps=0.02/CROWN": {
+   "value": 78,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=drybean-cubic, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.975,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "drybean-cubic/eps=0.01/PWA-MILP": {
+   "value": 77,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=pwa-milp-K4] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9625,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 78
+  },
+  "drybean-cubic/eps=0.02/PWA-MILP": {
+   "value": 75,
+   "source": "results/e15_matrix.json rows[kind=query, instance=drybean-cubic, member=pwa-milp-K4] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9375,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 78
+  },
+  "magic-pwl/eps=0.01/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "magic-pwl/eps=0.01/F": {
+   "value": 14,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "magic-pwl/eps=0.01/ceiling": {
+   "value": 66,
+   "source": "n - F of this radius",
+   "plotted": 0.825,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "magic-pwl/eps=0.02/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "magic-pwl/eps=0.02/F": {
+   "value": 25,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "magic-pwl/eps=0.02/ceiling": {
+   "value": 55,
+   "source": "n - F of this radius",
+   "plotted": 0.6875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "magic-pwl/eps=0.01/exact": {
+   "value": 66,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=star-exact] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.825,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "magic-pwl/eps=0.02/exact": {
+   "value": 55,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=star-exact] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.6875,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "magic-pwl/eps=0.01/approx": {
+   "value": 60,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.75,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "magic-pwl/eps=0.02/approx": {
+   "value": 46,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.575,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "magic-pwl/eps=0.01/IBP": {
+   "value": 55,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.6875,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "magic-pwl/eps=0.02/IBP": {
+   "value": 32,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.4,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "magic-pwl/eps=0.01/CROWN": {
+   "value": 66,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=magic-pwl, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.825,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "magic-pwl/eps=0.02/CROWN": {
+   "value": 55,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=magic-pwl, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.6875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "magic-pwl/eps=0.01/MILP": {
+   "value": 66,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=exact-milp] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.825,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "magic-pwl/eps=0.02/MILP": {
+   "value": 55,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-pwl, member=exact-milp] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.6875,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "magic-cubic/eps=0.01/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "magic-cubic/eps=0.01/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "magic-cubic/eps=0.01/ceiling": {
+   "value": 79,
+   "source": "n - F of this radius",
+   "plotted": 0.9875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "magic-cubic/eps=0.02/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "magic-cubic/eps=0.02/F": {
+   "value": 12,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "magic-cubic/eps=0.02/ceiling": {
+   "value": 68,
+   "source": "n - F of this radius",
+   "plotted": 0.85,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "magic-cubic/eps=0.01/hybrid": {
+   "value": 76,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=star-hybrid] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.95,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "magic-cubic/eps=0.02/hybrid": {
+   "value": 66,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=star-hybrid] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.825,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "magic-cubic/eps=0.01/approx": {
+   "value": 76,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.95,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "magic-cubic/eps=0.02/approx": {
+   "value": 65,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.8125,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "magic-cubic/eps=0.01/IBP": {
+   "value": 66,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.825,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "magic-cubic/eps=0.02/IBP": {
+   "value": 56,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.7,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "magic-cubic/eps=0.01/CROWN": {
+   "value": 79,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=magic-cubic, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "magic-cubic/eps=0.02/CROWN": {
+   "value": 68,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=magic-cubic, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.85,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "magic-cubic/eps=0.01/PWA-MILP": {
+   "value": 71,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=pwa-milp-K4] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.8875,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 79
+  },
+  "magic-cubic/eps=0.02/PWA-MILP": {
+   "value": 61,
+   "source": "results/e15_matrix.json rows[kind=query, instance=magic-cubic, member=pwa-milp-K4] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.7625,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 79
+  },
+  "wdbc-pwl/eps=0.01/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "wdbc-pwl/eps=0.01/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "wdbc-pwl/eps=0.01/ceiling": {
+   "value": 79,
+   "source": "n - F of this radius",
+   "plotted": 0.9875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "wdbc-pwl/eps=0.02/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "wdbc-pwl/eps=0.02/F": {
+   "value": 5,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "wdbc-pwl/eps=0.02/ceiling": {
+   "value": 75,
+   "source": "n - F of this radius",
+   "plotted": 0.9375,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "wdbc-pwl/eps=0.01/exact": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=star-exact] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "wdbc-pwl/eps=0.02/exact": {
+   "value": 75,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=star-exact] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9375,
+   "member": "star-exact",
+   "drawn_as": "exact"
+  },
+  "wdbc-pwl/eps=0.01/approx": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "wdbc-pwl/eps=0.02/approx": {
+   "value": 75,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9375,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "wdbc-pwl/eps=0.01/IBP": {
+   "value": 78,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.975,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "wdbc-pwl/eps=0.02/IBP": {
+   "value": 75,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9375,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "wdbc-pwl/eps=0.01/CROWN": {
+   "value": 79,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=wdbc-pwl, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "wdbc-pwl/eps=0.02/CROWN": {
+   "value": 75,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=wdbc-pwl, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9375,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "wdbc-pwl/eps=0.01/MILP": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=exact-milp] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "wdbc-pwl/eps=0.02/MILP": {
+   "value": 75,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-pwl, member=exact-milp] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9375,
+   "member": "exact-milp",
+   "drawn_as": "MILP"
+  },
+  "wdbc-cubic/eps=0.01/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=attack] with eps=0.01",
+   "reducer": "count(qid)"
+  },
+  "wdbc-cubic/eps=0.01/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic] with eps=0.01",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "wdbc-cubic/eps=0.01/ceiling": {
+   "value": 79,
+   "source": "n - F of this radius",
+   "plotted": 0.9875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "wdbc-cubic/eps=0.02/n": {
+   "value": 80,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=attack] with eps=0.02",
+   "reducer": "count(qid)"
+  },
+  "wdbc-cubic/eps=0.02/F": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic] with eps=0.02",
+   "field": "verdict, cex_confirmed",
+   "reducer": "count(qid with some row FALSIFIED and cex_confirmed), any member or the attack (the pooled F of Table 2)",
+   "denominator": 80
+  },
+  "wdbc-cubic/eps=0.02/ceiling": {
+   "value": 79,
+   "source": "n - F of this radius",
+   "plotted": 0.9875,
+   "drawn_as": "grey ceiling bar; tinted rectangle above it: F/n"
+  },
+  "wdbc-cubic/eps=0.01/hybrid": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=star-hybrid] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "wdbc-cubic/eps=0.02/hybrid": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=star-hybrid] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "star-hybrid",
+   "drawn_as": "hybrid"
+  },
+  "wdbc-cubic/eps=0.01/approx": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=star-approx] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "wdbc-cubic/eps=0.02/approx": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=star-approx] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "star-approx",
+   "drawn_as": "approx"
+  },
+  "wdbc-cubic/eps=0.01/IBP": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=ibp-elide] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "wdbc-cubic/eps=0.02/IBP": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=ibp-elide] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "ibp-elide",
+   "drawn_as": "IBP"
+  },
+  "wdbc-cubic/eps=0.01/CROWN": {
+   "value": 79,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=wdbc-cubic, member=bab-beta-crown] with eps=0.01, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "wdbc-cubic/eps=0.02/CROWN": {
+   "value": 79,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=wdbc-cubic, member=bab-beta-crown] with eps=0.02, matched by qid to e15_matrix query rows",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "bab-beta-crown",
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "wdbc-cubic/eps=0.01/PWA-MILP": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=pwa-milp-K4] with eps=0.01",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 42
+  },
+  "wdbc-cubic/eps=0.02/PWA-MILP": {
+   "value": 79,
+   "source": "results/e15_matrix.json rows[kind=query, instance=wdbc-cubic, member=pwa-milp-K4] with eps=0.02",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 80,
+   "plotted": 0.9875,
+   "member": "pwa-milp-K4",
+   "drawn_as": "PWA-MILP",
+   "queries_capped": 49
+  },
+  "table2/annulus/pwl": {
+   "value": {
+    "F": 220,
+    "exact": 440,
+    "approx": 349,
+    "IBP": 251,
+    "CROWN": 440,
+    "MILP": 440,
+    "#": 660,
+    "ceiling": 440
+   },
+   "source": "results/tab_section6.json items bench/annulus/pwl/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/annulus/cubic": {
+   "value": {
+    "F": 209,
+    "hybrid": 450,
+    "approx": 435,
+    "IBP": 408,
+    "CROWN": 451,
+    "PWA-MILP": 441,
+    "#": 660,
+    "ceiling": 451
+   },
+   "source": "results/tab_section6.json items bench/annulus/cubic/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/moons/pwl": {
+   "value": {
+    "F": 5,
+    "exact": 495,
+    "approx": 471,
+    "IBP": 424,
+    "CROWN": 495,
+    "MILP": 495,
+    "#": 500,
+    "ceiling": 495
+   },
+   "source": "results/tab_section6.json items bench/moons/pwl/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/moons/cubic": {
+   "value": {
+    "F": 9,
+    "hybrid": 491,
+    "approx": 489,
+    "IBP": 483,
+    "CROWN": 491,
+    "PWA-MILP": 491,
+    "#": 500,
+    "ceiling": 491
+   },
+   "source": "results/tab_section6.json items bench/moons/cubic/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/gauss4/pwl": {
+   "value": {
+    "F": 4,
+    "exact": 116,
+    "approx": 115,
+    "IBP": 112,
+    "CROWN": 116,
+    "MILP": 116,
+    "#": 120,
+    "ceiling": 116
+   },
+   "source": "results/tab_section6.json items bench/gauss4/pwl/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/gauss4/cubic": {
+   "value": {
+    "F": 5,
+    "hybrid": 115,
+    "approx": 115,
+    "IBP": 114,
+    "CROWN": 115,
+    "PWA-MILP": 115,
+    "#": 120,
+    "ceiling": 115
+   },
+   "source": "results/tab_section6.json items bench/gauss4/cubic/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/uci/pwl": {
+   "value": {
+    "F": 58,
+    "exact": 422,
+    "approx": 398,
+    "IBP": 369,
+    "CROWN": 422,
+    "MILP": 422,
+    "#": 480,
+    "ceiling": 422
+   },
+   "source": "results/tab_section6.json items bench/uci/pwl/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  },
+  "table2/uci/cubic": {
+   "value": {
+    "F": 18,
+    "hybrid": 456,
+    "approx": 454,
+    "IBP": 431,
+    "CROWN": 462,
+    "PWA-MILP": 442,
+    "#": 480,
+    "ceiling": 462
+   },
+   "source": "results/tab_section6.json items bench/uci/cubic/*",
+   "note": "sums of this figure's per-radius counts over the Table 2 row's instances; asserted equal to Table 2's cells"
+  }
+ }
+}
