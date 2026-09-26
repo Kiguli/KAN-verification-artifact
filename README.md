@@ -30,29 +30,29 @@ writes a provenance file recording every plotted value with its source row.
 fraction of queries each member proves at each radius, against the attack
 ceiling (`experiments/fig_app_robustness.py`).
 
-![Local robustness per radius](results/figures/app_robustness.png)
+<img src="results/figures/app_robustness.png" alt="Local robustness per radius" width="600">
 
 **Output range** on CS4 (Feynman I.16.6, |N| <= 1) and CS2 (the pykan example,
 certified enclosure), box by box (`experiments/fig_app_range.py`).
 
-![Output range box by box](results/figures/app_range.png)
+<img src="results/figures/app_range.png" alt="Output range box by box" width="600">
 
 **Barrier conditions** on CS1 (the KAN4CBC pendulum): the Lie-derivative
 condition leaf by leaf, discharged for the degree-3 barrier and violated in 8
 leaves of the degree-1 barrier (`experiments/fig_app_barrier.py`).
 
-![Lie-derivative condition leaf by leaf](results/figures/app_barrier.png)
+<img src="results/figures/app_barrier.png" alt="Lie-derivative condition leaf by leaf" width="600">
 
 **Monotone ordering** on CS2: certified slab maxima against the next slab's
 minima, for touching and separated slabs (`experiments/fig_app_monotone.py`).
 
-![Monotone ordering](results/figures/app_monotone.png)
+<img src="results/figures/app_monotone.png" alt="Monotone ordering" width="600">
 
 **One-step reachability and reach tubes** on CS3 (the Lotka--Volterra KAN-ODE):
 the certified Euler image against the target box, prey positivity, and a
 30-step reach tube (`experiments/fig_app_reach.py`).
 
-![One-step reachability and reach tubes](results/figures/app_reach.png)
+<img src="results/figures/app_reach.png" alt="One-step reachability and reach tubes" width="600">
 
 ## The method family
 
