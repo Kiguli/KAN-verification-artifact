@@ -1,0 +1,153 @@
+{
+ "schema": "kan-benchmark/v2",
+ "task": "e1-annulus",
+ "group": "annulus",
+ "arm": "pwl",
+ "type": "cls",
+ "input_dim": 2,
+ "output_dim": 2,
+ "domain": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -1.0,
+   1.0
+  ]
+ ],
+ "normalisation": {
+  "input": {
+   "x_center": [
+    0.0,
+    0.0
+   ],
+   "x_halfspan": [
+    1.0,
+    1.0
+   ],
+   "formula": "u = (x - x_center) / x_halfspan; the network reads u"
+  },
+  "output": {
+   "mu": null,
+   "sd": null,
+   "formula": "logits, no output map"
+  }
+ },
+ "notes": "Release v2: every property carries its concrete query set -- the exact points, labels and radii (classification) or boxes, thresholds and output maps (regression) behind the paper's Table 2 -- and the input/output normalisation.",
+ "properties": [
+  {
+   "id": "local-robustness",
+   "kind": "robust",
+   "description": "For each query (x0 = points[q_point], eps = q_eps): argmax f is the clean prediction 'label' on every x with ||x - x0||_inf <= eps.",
+   "n_points": 120,
+   "n_queries": 660,
+   "radii": [
+    0.02,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+   ],
+   "units": "normalised input units u",
+   "input_clip": null,
+   "label_rule": "label = argmax f(x0) (the network's clean prediction; every experiment verified the prediction); the ground truth is 'true_label'",
+   "point_selection": "E1 (experiments/e1_exactness.py): default_rng(20).choice(600, 120) of the training split; the first 60 also at eps=0.30",
+   "queries_file": "e1-annulus-pwl_queries.npz",
+   "queries_arrays": {
+    "x0": "(P, n) float64 query centres (network input coordinates)",
+    "true_label": "(P,) int64 ground-truth class",
+    "label": "(P,) int64 property label = clean prediction",
+    "idx": "(P,) int64 index into the source split",
+    "q_point": "(Q,) int64 point of each query",
+    "q_eps": "(Q,) float64 L-inf radius of each query"
+   }
+  }
+ ],
+ "reference": {
+  "source": "results/e15_matrix.json kind=query|box",
+  "written": "2026-09-24 15:27",
+  "members": {
+   "crown": {
+    "ROBUST": 322,
+    "FALSIFIED": 220,
+    "UNKNOWN": 118,
+    "n": 660
+   },
+   "crown-best": {
+    "ROBUST": 323,
+    "FALSIFIED": 220,
+    "UNKNOWN": 117,
+    "n": 660
+   },
+   "crown-elide": {
+    "ROBUST": 323,
+    "FALSIFIED": 220,
+    "UNKNOWN": 117,
+    "n": 660
+   },
+   "crown-ibp": {
+    "ROBUST": 322,
+    "FALSIFIED": 220,
+    "UNKNOWN": 118,
+    "n": 660
+   },
+   "exact-milp": {
+    "ROBUST": 440,
+    "FALSIFIED": 220,
+    "n": 660
+   },
+   "ibp": {
+    "ROBUST": 250,
+    "FALSIFIED": 220,
+    "UNKNOWN": 190,
+    "n": 660
+   },
+   "ibp-elide": {
+    "ROBUST": 251,
+    "FALSIFIED": 220,
+    "UNKNOWN": 189,
+    "n": 660
+   },
+   "star-approx": {
+    "ROBUST": 349,
+    "FALSIFIED": 220,
+    "UNKNOWN": 91,
+    "n": 660
+   },
+   "star-exact": {
+    "ROBUST": 440,
+    "FALSIFIED": 220,
+    "n": 660
+   }
+  },
+  "arrays": "ref_<member>_verdict / ref_<member>_bound in e1-annulus-pwl_queries.npz, aligned with the query order (robustness) or the box order (box properties); bound = certified margin (robustness) or the certified value of the property's functional",
+  "semantics": "ROBUST/PROVED: certified; FALSIFIED: a counterexample re-executed on the network; UNKNOWN: neither"
+ },
+ "training": {
+  "seed": 0,
+  "train": 1.0,
+  "test": 0.008333333333333304
+ },
+ "layers": [
+  {
+   "n_in": 2,
+   "n_out": 6,
+   "grid_min": -1.6,
+   "grid_max": 1.6,
+   "num_cells": 4,
+   "degree": 1,
+   "use_base": false
+  },
+  {
+   "n_in": 6,
+   "n_out": 2,
+   "grid_min": -1.6,
+   "grid_max": 1.6,
+   "num_cells": 4,
+   "degree": 1,
+   "use_base": false
+  }
+ ]
+}

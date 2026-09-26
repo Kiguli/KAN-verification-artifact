@@ -1,0 +1,998 @@
+{
+ "meta": {
+  "script": "experiments/fig_section6.py",
+  "figure": "paper Figure 2 (\\label{fig:competitors}\\label{fig:results})",
+  "size_in": [
+   5.5,
+   2.33
+  ],
+  "palette": "experiments/gen_hero_tikz.py COLORS",
+  "crown": "CROWN is beta-CROWN (e19_native_crown member bab-beta-crown), as in Table 2's CROWN column; not drawn in (b), which has no beta-CROWN row",
+  "note": "every plotted value, with the row filter it was computed from"
+ },
+ "items": {
+  "a/pwl/IBP+elide/R": {
+   "value": 251,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=pwl, method=ibp-elide]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 660
+  },
+  "a/pwl/IBP+elide/F": {
+   "value": 220,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=pwl, method=ibp-elide]",
+   "field": "verdict",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660
+  },
+  "a/pwl/IBP+elide/F_attack_only": {
+   "value": 220,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=pwl, method=ibp-elide]",
+   "field": "witness_source (e13) | has_cex & cex_confirmed (e1)",
+   "reducer": "count(FALSIFIED with the witness from the attack only)"
+  },
+  "a/pwl/IBP+elide/U": {
+   "value": 189,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=pwl, method=ibp-elide]",
+   "field": "verdict",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "e15_check": "e15_matrix agg instance=e1-annulus-pwl member=ibp-elide: equal"
+  },
+  "a/pwl/beta-CROWN/R": {
+   "value": 440,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 660,
+   "drawn_as": "CROWN (Table 2's CROWN column)",
+   "query_check": "same 660 (pos, idx, eps, label) as e1_exactness query rows arm=pwl (modes exact, approx) and e13_crown query rows query_set=E1 method=ibp-elide; attack_margin equal to e1_exactness"
+  },
+  "a/pwl/beta-CROWN/F": {
+   "value": 220,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown]",
+   "field": "verdict",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660,
+   "note": "every one cex_confirmed (re-executed)"
+  },
+  "a/pwl/beta-CROWN/F_attack_only": {
+   "value": 220,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown]",
+   "field": "witness_source",
+   "reducer": "count(FALSIFIED with witness_source=attack)",
+   "own_sources": [],
+   "note": "bab_margin checks the shared attack point before bounding: the attack supplied the counterexample and the BaB search did not run on these queries"
+  },
+  "a/pwl/beta-CROWN/U": {
+   "value": 0,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown]",
+   "field": "verdict",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "agg_check": "e19_native_crown agg instance=e1-annulus-pwl member=bab-beta-crown: equal"
+  },
+  "a/pwl/approx/R": {
+   "value": 349,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=approx]",
+   "field": "status",
+   "reducer": "count(ROBUST)",
+   "denominator": 660
+  },
+  "a/pwl/approx/F": {
+   "value": 220,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=approx]",
+   "field": "status",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660
+  },
+  "a/pwl/approx/F_attack_only": {
+   "value": 0,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=approx]",
+   "field": "witness_source (e13) | has_cex & cex_confirmed (e1)",
+   "reducer": "count(FALSIFIED with the witness from the attack only)"
+  },
+  "a/pwl/approx/U": {
+   "value": 91,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=approx]",
+   "field": "status",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "e15_check": "e15_matrix agg instance=e1-annulus-pwl member=star-approx: equal"
+  },
+  "a/pwl/exact/R": {
+   "value": 440,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=exact]",
+   "field": "status",
+   "reducer": "count(ROBUST)",
+   "denominator": 660
+  },
+  "a/pwl/exact/F": {
+   "value": 220,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=exact]",
+   "field": "status",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660
+  },
+  "a/pwl/exact/F_attack_only": {
+   "value": 0,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=exact]",
+   "field": "witness_source (e13) | has_cex & cex_confirmed (e1)",
+   "reducer": "count(FALSIFIED with the witness from the attack only)"
+  },
+  "a/pwl/exact/U": {
+   "value": 0,
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=exact]",
+   "field": "status",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "e15_check": "e15_matrix agg instance=e1-annulus-pwl member=star-exact: equal"
+  },
+  "a/cubic/IBP+elide/R": {
+   "value": 408,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=cubic, method=ibp-elide]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 660
+  },
+  "a/cubic/IBP+elide/F": {
+   "value": 209,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=cubic, method=ibp-elide]",
+   "field": "verdict",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660
+  },
+  "a/cubic/IBP+elide/F_attack_only": {
+   "value": 209,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=cubic, method=ibp-elide]",
+   "field": "witness_source (e13) | has_cex & cex_confirmed (e1)",
+   "reducer": "count(FALSIFIED with the witness from the attack only)"
+  },
+  "a/cubic/IBP+elide/U": {
+   "value": 43,
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=cubic, method=ibp-elide]",
+   "field": "verdict",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "e15_check": "e15_matrix agg instance=e1-annulus-cubic member=ibp-elide: equal"
+  },
+  "a/cubic/beta-CROWN/R": {
+   "value": 451,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 660,
+   "drawn_as": "CROWN (Table 2's CROWN column)",
+   "query_check": "same 660 (pos, idx, eps, label) as e1_exactness query rows arm=cubic (modes hybrid, approx) and e13_crown query rows query_set=E1 method=ibp-elide; attack_margin equal to e1_exactness"
+  },
+  "a/cubic/beta-CROWN/F": {
+   "value": 209,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown]",
+   "field": "verdict",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660,
+   "note": "every one cex_confirmed (re-executed)"
+  },
+  "a/cubic/beta-CROWN/F_attack_only": {
+   "value": 209,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown]",
+   "field": "witness_source",
+   "reducer": "count(FALSIFIED with witness_source=attack)",
+   "own_sources": [],
+   "note": "bab_margin checks the shared attack point before bounding: the attack supplied the counterexample and the BaB search did not run on these queries"
+  },
+  "a/cubic/beta-CROWN/U": {
+   "value": 0,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown]",
+   "field": "verdict",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "agg_check": "e19_native_crown agg instance=e1-annulus-cubic member=bab-beta-crown: equal"
+  },
+  "a/cubic/approx/R": {
+   "value": 435,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=approx]",
+   "field": "status",
+   "reducer": "count(ROBUST)",
+   "denominator": 660
+  },
+  "a/cubic/approx/F": {
+   "value": 209,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=approx]",
+   "field": "status",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660
+  },
+  "a/cubic/approx/F_attack_only": {
+   "value": 0,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=approx]",
+   "field": "witness_source (e13) | has_cex & cex_confirmed (e1)",
+   "reducer": "count(FALSIFIED with the witness from the attack only)"
+  },
+  "a/cubic/approx/U": {
+   "value": 16,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=approx]",
+   "field": "status",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "e15_check": "e15_matrix agg instance=e1-annulus-cubic member=star-approx: equal"
+  },
+  "a/cubic/hybrid/R": {
+   "value": 450,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=hybrid]",
+   "field": "status",
+   "reducer": "count(ROBUST)",
+   "denominator": 660
+  },
+  "a/cubic/hybrid/F": {
+   "value": 209,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=hybrid]",
+   "field": "status",
+   "reducer": "count(FALSIFIED)",
+   "denominator": 660
+  },
+  "a/cubic/hybrid/F_attack_only": {
+   "value": 0,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=hybrid]",
+   "field": "witness_source (e13) | has_cex & cex_confirmed (e1)",
+   "reducer": "count(FALSIFIED with the witness from the attack only)"
+  },
+  "a/cubic/hybrid/U": {
+   "value": 1,
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=hybrid]",
+   "field": "status",
+   "reducer": "count(UNKNOWN)",
+   "denominator": 660,
+   "e15_check": "e15_matrix agg instance=e1-annulus-cubic member=star-hybrid: equal"
+  },
+  "b/query": {
+   "value": {
+    "x0": [
+     0.55,
+     0.35
+    ],
+    "eps": 0.15,
+    "label": 0,
+    "instance": "e1-annulus-pwl",
+    "coords": "(u, v) = (y0 - y1, y0 + y1); the decision boundary is u = 0"
+   },
+   "source": "results/e15_matrix.json rows[kind=fig_a, item=meta]"
+  },
+  "b/samples_shown": {
+   "value": 3000,
+   "source": "results/e15_matrix.json rows[kind=fig_a, item=samples]",
+   "field": "n",
+   "of": 20000,
+   "u_min": -13.452496,
+   "u_max": 42.15738
+  },
+  "b/ibp_u": {
+   "value": [
+    -24.762601481479074,
+    46.3234413587148
+   ],
+   "source": "results/e15_matrix.json rows[kind=fig_a, item=ibp]",
+   "field": "u_lo,u_hi"
+  },
+  "b/crown": {
+   "value": null,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-pwl, member=bab-beta-crown]",
+   "note": "not drawn: CROWN is beta-CROWN, which returns a verdict and a counterexample but no set; this query (x0, eps above) is not among these rows (checked against e1_exactness x0), and the plain-CROWN box of e15_matrix fig_a item=crown is no longer the figure's CROWN",
+   "n_matching_rows": 0
+  },
+  "b/approx_stars": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=fig_a, item=star-approx]",
+   "field": "stars_out",
+   "u_min": -21.47144267
+  },
+  "b/exact_stars": {
+   "value": 25,
+   "source": "results/e15_matrix.json rows[kind=fig_a, item=star-exact]",
+   "field": "stars_out",
+   "u_min": -13.5121185,
+   "f1_poly_max_abs_diff": 0.0
+  },
+  "b/milp_margin_min": {
+   "value": -13.51211850177773,
+   "source": "results/e15_matrix.json rows[kind=fig_a, item=exact-milp]",
+   "field": "margin_min",
+   "reexecuted_u": -13.512118501777243
+  },
+  "c/ibp-elide": {
+   "value": {
+    "proved": 82,
+    "median_secs": 0.00827630001003854
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=ibp-elide]",
+   "field": "n_robust, median_secs",
+   "denominator": 120
+  },
+  "c/pwa-milp-K2": {
+   "value": {
+    "proved": 88,
+    "median_secs": 0.031762649974552915
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K2]",
+   "field": "n_robust, median_secs",
+   "denominator": 120
+  },
+  "c/pwa-milp-K4": {
+   "value": {
+    "proved": 89,
+    "median_secs": 0.12078200001269579
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K4]",
+   "field": "n_robust, median_secs",
+   "denominator": 120
+  },
+  "c/pwa-milp-K8": {
+   "value": {
+    "proved": 90,
+    "median_secs": 0.9069488999666646
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K8]",
+   "field": "n_robust, median_secs",
+   "denominator": 120
+  },
+  "c/star-approx": {
+   "value": {
+    "proved": 88,
+    "median_secs": 0.024205049965530634
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=star-approx]",
+   "field": "n_robust, median_secs",
+   "denominator": 120
+  },
+  "c/star-hybrid": {
+   "value": {
+    "proved": 90,
+    "median_secs": 0.49491879998822697
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=star-hybrid]",
+   "field": "n_robust, median_secs",
+   "denominator": 120
+  },
+  "c/bab-beta-crown": {
+   "value": {
+    "proved": 90,
+    "median_secs": 0.055384500010404736
+   },
+   "source": "results/e19_native_crown.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown] restricted to the 120 (idx, pos, eps) of e10_competitors query rows bench=B1; secs: results/e19_panel_c_timing.json rows[kind=query, instance=e1-annulus-cubic, member=bab-beta-crown]",
+   "field": "verdict (E19), secs (single-process re-timing)",
+   "reducer": "count(ROBUST), median(secs)",
+   "denominator": 120,
+   "drawn_as": "CROWN (Table 2's CROWN column)",
+   "timing_verdicts_equal_e19": true,
+   "n_witness_attack": 30,
+   "median_secs_excluding_attack_witness": 0.05592620000243187,
+   "e19_median_secs_parallel": 0.08960309997200966,
+   "timing_command": "python experiments/e19_panel_c_timing.py"
+  },
+  "c/ceiling": {
+   "value": 90,
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=star-hybrid]",
+   "field": "n - verdicts.FALSIFIED",
+   "note": "queries with no re-executed counterexample; every falsified query carries a confirmed witness (E10 C-gates)"
+  },
+  "d/B_grid": {
+   "value": {
+    "n": 121,
+    "encoding": "z[i] = row x1 = x[i], columns x2 = x"
+   },
+   "source": "results/e11_lie.json rows[kind=grid, arm=cubic]",
+   "field": "x, z",
+   "net_check": "e5/e11/e11c cs1-barrier cubic net rows equal on seed,test,raw_test,mu,sd,params"
+  },
+  "d/P1_proved": {
+   "value": 1,
+   "source": "results/e5_cs1_pendulum.json rows[kind=box, case=cs1-barrier, arm=cubic, mode=hybrid, prop=P1]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 1
+  },
+  "d/P2_proved": {
+   "value": 64,
+   "source": "results/e5_cs1_pendulum.json rows[kind=box, case=cs1-barrier, arm=cubic, mode=hybrid, prop=P2]",
+   "field": "verdict",
+   "reducer": "count(PROVED)",
+   "denominator": 64,
+   "approx_check": "mode=approx: 65/65 PROVED too"
+  },
+  "d/lie_roots": {
+   "value": {
+    "n": 34,
+    "discharged": 34
+   },
+   "source": "results/e11c_lie_deep.json rows[kind=node] depth=0 (+ terminal leaves: status_nat in {PROVED,OFF_BAND})",
+   "reducer": "count",
+   "agg_check": "equals agg[variant=nat] n_band, n_roots_discharged; same boxes as e11_lie grid_box arm=cubic band"
+  },
+  "d/lie_leaves": {
+   "value": {
+    "proved": 112,
+    "off_band": 180,
+    "failed": 0,
+    "unresolved": 0,
+    "nodes": 378,
+    "depth_used": 3,
+    "by_depth": {
+     "0": 1,
+     "1": 31,
+     "2": 37,
+     "3": 43
+    }
+   },
+   "source": "results/e11c_lie_deep.json rows[kind=node] status_nat",
+   "reducer": "count",
+   "note": "drawn only with D_SHOW_LEAVES (off): the PROVED terminal leaves; the panel draws the 34 discharged band boxes"
+  },
+  "d/worst_sup_L": {
+   "value": -8.70890666955794e-05,
+   "source": "results/e11c_lie_deep.json rows[kind=node] status_nat=PROVED",
+   "field": "L_hi",
+   "reducer": "max",
+   "agg_check": "equals agg[variant=nat].worst_sup_L"
+  },
+  "d/levelset": {
+   "value": {
+    "n_points": 394,
+    "all_in_proved_leaf": true,
+    "L_max": -0.03975223348581751
+   },
+   "source": "results/e11c_lie_deep.json rows[kind=levelset, tree=nat]",
+   "field": "n_points, all_proved, L_max"
+  },
+  "e/mnist-d1-cubic/star-approx/1": {
+   "value": 49,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=star-approx, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/star-approx/2": {
+   "value": 45,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=star-approx, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/star-approx/4": {
+   "value": 28,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=star-approx, eps255=4]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/star-approx/8": {
+   "value": 7,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=star-approx, eps255=8]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/ibp-elide/1": {
+   "value": 49,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=ibp-elide, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/ibp-elide/2": {
+   "value": 45,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=ibp-elide, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/ibp-elide/4": {
+   "value": 28,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=ibp-elide, eps255=4]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/ibp-elide/8": {
+   "value": 8,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=ibp-elide, eps255=8]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/bab-beta-crown/1": {
+   "value": 49,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-cubic, member=bab-beta-crown] with eps255=1 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-cubic/bab-beta-crown/2": {
+   "value": 45,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-cubic, member=bab-beta-crown] with eps255=2 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-cubic/bab-beta-crown/4": {
+   "value": 28,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-cubic, member=bab-beta-crown] with eps255=4 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-cubic/bab-beta-crown/8": {
+   "value": 8,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-cubic, member=bab-beta-crown] with eps255=8 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-cubic/attack/1": {
+   "value": 49,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=attack, eps255=1]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/attack/2": {
+   "value": 45,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=attack, eps255=2]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/attack/4": {
+   "value": 28,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=attack, eps255=4]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-cubic/attack/8": {
+   "value": 8,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member=attack, eps255=8]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/star-approx/1": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=star-approx, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/star-approx/2": {
+   "value": 17,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=star-approx, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/star-approx/4": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=star-approx, eps255=4]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/star-approx/8": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=star-approx, eps255=8]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/ibp-elide/1": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=ibp-elide, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/ibp-elide/2": {
+   "value": 17,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=ibp-elide, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/ibp-elide/4": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=ibp-elide, eps255=4]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/ibp-elide/8": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=ibp-elide, eps255=8]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/bab-beta-crown/1": {
+   "value": 37,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-pwl, member=bab-beta-crown] with eps255=1 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-pwl/bab-beta-crown/2": {
+   "value": 17,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-pwl, member=bab-beta-crown] with eps255=2 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-pwl/bab-beta-crown/4": {
+   "value": 3,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-pwl, member=bab-beta-crown] with eps255=4 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-pwl/bab-beta-crown/8": {
+   "value": 0,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-d1-pwl, member=bab-beta-crown] with eps255=8 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-d1-pwl/attack/1": {
+   "value": 37,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=attack, eps255=1]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/attack/2": {
+   "value": 17,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=attack, eps255=2]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/attack/4": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=attack, eps255=4]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-d1-pwl/attack/8": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member=attack, eps255=8]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/star-approx/1": {
+   "value": 43,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=star-approx, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/star-approx/2": {
+   "value": 34,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=star-approx, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/star-approx/4": {
+   "value": 20,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=star-approx, eps255=4]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/star-approx/8": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=star-approx, eps255=8]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/ibp-elide/1": {
+   "value": 43,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=ibp-elide, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/ibp-elide/2": {
+   "value": 34,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=ibp-elide, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/ibp-elide/4": {
+   "value": 20,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=ibp-elide, eps255=4]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/ibp-elide/8": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=ibp-elide, eps255=8]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/bab-beta-crown/1": {
+   "value": 43,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=fashion-fckan-cubic, member=bab-beta-crown] with eps255=1 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/fashion-fckan-cubic/bab-beta-crown/2": {
+   "value": 34,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=fashion-fckan-cubic, member=bab-beta-crown] with eps255=2 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/fashion-fckan-cubic/bab-beta-crown/4": {
+   "value": 20,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=fashion-fckan-cubic, member=bab-beta-crown] with eps255=4 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/fashion-fckan-cubic/bab-beta-crown/8": {
+   "value": 1,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=fashion-fckan-cubic, member=bab-beta-crown] with eps255=8 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 50,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/fashion-fckan-cubic/attack/1": {
+   "value": 43,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=attack, eps255=1]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/attack/2": {
+   "value": 34,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=attack, eps255=2]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/attack/4": {
+   "value": 20,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=attack, eps255=4]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/fashion-fckan-cubic/attack/8": {
+   "value": 1,
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member=attack, eps255=8]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 50
+  },
+  "e/mnist-depth2-cubic/star-approx/1": {
+   "value": 24,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member=star-approx, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 25
+  },
+  "e/mnist-depth2-cubic/star-approx/2": {
+   "value": 23,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member=star-approx, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 25
+  },
+  "e/mnist-depth2-cubic/ibp-elide/1": {
+   "value": 23,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member=ibp-elide, eps255=1]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 25
+  },
+  "e/mnist-depth2-cubic/ibp-elide/2": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member=ibp-elide, eps255=2]",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 25
+  },
+  "e/mnist-depth2-cubic/bab-beta-crown/1": {
+   "value": 24,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-depth2-cubic, member=bab-beta-crown] with eps255=1 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 25,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-depth2-cubic/bab-beta-crown/2": {
+   "value": 23,
+   "source": "results/e19_native_crown.json rows[kind=query, instance=mnist-depth2-cubic, member=bab-beta-crown] with eps255=2 (eps255 of the e15_matrix row of the same qid)",
+   "field": "verdict",
+   "reducer": "count(ROBUST)",
+   "denominator": 25,
+   "drawn_as": "CROWN (Table 2's CROWN column)"
+  },
+  "e/mnist-depth2-cubic/attack/1": {
+   "value": 24,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member=attack, eps255=1]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 25
+  },
+  "e/mnist-depth2-cubic/attack/2": {
+   "value": 23,
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member=attack, eps255=2]",
+   "field": "attack_margin",
+   "reducer": "count(attack_margin>0)",
+   "denominator": 25
+  },
+  "f/m_stars": {
+   "value": {
+    "m": [
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "median": [
+     117.5,
+     117.5,
+     117.5,
+     117.5,
+     117.5,
+     117.5
+    ],
+    "min": [
+     78,
+     78,
+     78,
+     78,
+     78,
+     78
+    ],
+    "max": [
+     145,
+     145,
+     145,
+     145,
+     145,
+     145
+    ],
+    "n": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   },
+   "source": "results/e3_structure.json rows[kind=query, panel=A, family=[2, 6, m]]",
+   "field": "stars_out",
+   "reducer": "median/min/max by sweep_val"
+  },
+  "f/G_stars": {
+   "value": {
+    "G": [
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "median": [
+     4,
+     9,
+     122,
+     1013,
+     9939
+    ],
+    "min": [
+     2,
+     4,
+     78,
+     779,
+     9939
+    ],
+    "max": [
+     8,
+     13,
+     145,
+     1223,
+     9939
+    ],
+    "n": [
+     5,
+     5,
+     5,
+     3,
+     1
+    ]
+   },
+   "source": "results/e3_structure.json rows[kind=query, panel=B, family=[2, 6, 2]]",
+   "field": "stars_out",
+   "reducer": "median/min/max by sweep_val"
+  },
+  "f/m_time_ratio": {
+   "value": 1.099806426433506,
+   "source": "results/e3_structure.json rows[kind=query, panel=A, family=[2, 6, m]]",
+   "field": "secs",
+   "reducer": "max over points of max/min over m"
+  },
+  "f/G_secs": {
+   "value": {
+    "G": [
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "min": [
+     0.04207169997971505,
+     0.07907380000688136,
+     1.0136439999914728,
+     10.792498000024352,
+     115.04562639998039
+    ],
+    "max": [
+     0.09360130003187805,
+     0.24409320001723245,
+     1.8375529000186361,
+     16.3940331999911,
+     115.04562639998039
+    ]
+   },
+   "source": "results/e3_structure.json rows[kind=query, panel=B, family=[2, 6, 2]]",
+   "field": "secs",
+   "reducer": "min/max by sweep_val"
+  },
+  "f/m_edges": {
+   "value": {
+    "m": [
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "edges": [
+     24.0,
+     36.0,
+     60.0,
+     108.0,
+     204.0,
+     396.0
+    ]
+   },
+   "source": "results/e3_structure.json rows[kind=query, panel=A, family=[2, 6, m]]",
+   "field": "edges_total"
+  }
+ }
+}

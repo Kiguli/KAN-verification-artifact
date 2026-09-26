@@ -1,0 +1,288 @@
+{
+ "schema": "kan-benchmark/v2",
+ "task": "magic",
+ "group": "uci",
+ "arm": "cubic",
+ "type": "cls",
+ "input_dim": 10,
+ "output_dim": 2,
+ "domain": [
+  [
+   -0.9667175633382539,
+   4.822661467488179
+  ],
+  [
+   -0.9129239032598969,
+   8.431184513703222
+  ],
+  [
+   -1.6015407103795767,
+   2.6307367360423464
+  ],
+  [
+   -1.8046716878354345,
+   2.5761272142554583
+  ],
+  [
+   -1.584156235763061,
+   3.4257812069116578
+  ],
+  [
+   -1.7202809369419194,
+   6.395489524391799
+  ],
+  [
+   -5.047360532765508,
+   1.5352006109209653
+  ],
+  [
+   -2.994367052880584,
+   6.868223650514816
+  ],
+  [
+   -1.0355457810288953,
+   2.4592168104876095
+  ],
+  [
+   -2.362382277741071,
+   1.912524140221595
+  ]
+ ],
+ "normalisation": {
+  "input": {
+   "x_center": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_halfspan": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "formula": "the network reads standardised features x_std = (x_phys - mu) / sd (see 'feature_standardisation')"
+  },
+  "feature_standardisation": {
+   "mu": "array 'mu' of the queries sidecar",
+   "sd": "array 'sd' of the queries sidecar",
+   "formula": "x_std = (x_phys - mu) / sd, fitted on the training split only; a radius r is r * sd[j] on feature j"
+  },
+  "output": {
+   "mu": null,
+   "sd": null,
+   "formula": "logits"
+  }
+ },
+ "notes": "Release v2: every property carries its concrete query set -- the exact points, labels and radii (classification) or boxes, thresholds and output maps (regression) behind the paper's Table 2 -- and the input/output normalisation. Inputs are STANDARDISED features, not physical units: x_std = (x_phys - mu) / (sd + 1e-12) with mu, sd taken from the TRAINING split only. Every radius below is an L-inf radius in those units, i.e. in training standard deviations per feature; mu and sd ship in the sidecar so the physical radius per feature is r * sd. The domain is the bounding box of the released search points widened by the largest radius, so every property box is inside it.",
+ "properties": [
+  {
+   "id": "local-robustness",
+   "kind": "robust",
+   "description": "For each query (x0 = points[q_point], eps = q_eps): argmax f is the clean prediction 'label' on every x with ||x - x0||_inf <= eps.",
+   "n_points": 80,
+   "n_queries": 160,
+   "radii": [
+    0.01,
+    0.02
+   ],
+   "units": "training standard deviations per feature",
+   "input_clip": null,
+   "label_rule": "label = argmax f(x0) (the network's clean prediction; every experiment verified the prediction); the ground truth is 'true_label'",
+   "point_selection": "E12c (experiments/e12c_tabular.py): the 80 released search points (default_rng(2424)) at the two ladder rungs 0.0025*2**(j/2) nearest 0.01 and 0.02 training standard deviations (j = 4, 6)",
+   "queries_file": "magic-cubic_queries.npz",
+   "queries_arrays": {
+    "x0": "(P, n) float64 query centres (network input coordinates)",
+    "true_label": "(P,) int64 ground-truth class",
+    "label": "(P,) int64 property label = clean prediction",
+    "idx": "(P,) int64 index into the source split",
+    "q_point": "(Q,) int64 point of each query",
+    "q_eps": "(Q,) float64 L-inf radius of each query",
+    "mu": "(n,) training mean of each raw feature",
+    "sd": "(n,) training std (+1e-12) of each raw feature"
+   }
+  },
+  {
+   "id": "certified-radius",
+   "description": "For each released search point x0, the largest ladder rung r with argmax f constant on {x : ||x - x0||_inf <= r}, searched over the rungs in 'eps'. E12c's own r_cert (and the radius r_break at which a re-executed witness misclassifies) are in the sidecar.",
+   "eps": [
+    0.0025,
+    0.003535533905932738,
+    0.005,
+    0.007071067811865476,
+    0.01,
+    0.014142135623730952
+   ],
+   "ladder": "0.0025 * 2**(j/2), j = 0, 1, ...; r_max for this dataset is 0.04000",
+   "units": "L-inf, standardised feature units (see 'standardization')",
+   "n_points": 80,
+   "points_file": "magic-cubic_points.npz",
+   "points_arrays": {
+    "idx": "index into the standardised test split",
+    "x0": "(n, n_features) standardised search points",
+    "label": "ground-truth class",
+    "pred": "clean prediction of this net",
+    "eps": "the ladder rungs E12c searched for this arm",
+    "mu": "(n_features,) training mean, physical units",
+    "sd": "(n_features,) training std + 1e-12",
+    "feature_names": "(n_features,) UCI names",
+    "classes": "output class names, in label order",
+    "ref_r_cert": "(n,) E12c certified radius, reference only",
+    "ref_r_break": "(n,) E12c witness radius, NaN if none was found up to the top rung",
+    "ref_censored": "(n,) True if no witness was found"
+   },
+   "point_selection": "E12c draws 80 test points with seed 2424; the same 80, in the same order.",
+   "kind": "ladder"
+  }
+ ],
+ "reference": {
+  "source": "results/e15_matrix.json kind=query|box",
+  "written": "2026-09-24 15:27",
+  "members": {
+   "crown": {
+    "ROBUST": 139,
+    "FALSIFIED": 13,
+    "UNKNOWN": 8,
+    "n": 160
+   },
+   "crown-best": {
+    "ROBUST": 140,
+    "FALSIFIED": 13,
+    "UNKNOWN": 7,
+    "n": 160
+   },
+   "crown-elide": {
+    "ROBUST": 140,
+    "FALSIFIED": 13,
+    "UNKNOWN": 7,
+    "n": 160
+   },
+   "crown-ibp": {
+    "ROBUST": 139,
+    "FALSIFIED": 13,
+    "UNKNOWN": 8,
+    "n": 160
+   },
+   "ibp": {
+    "ROBUST": 121,
+    "FALSIFIED": 13,
+    "UNKNOWN": 26,
+    "n": 160
+   },
+   "ibp-elide": {
+    "ROBUST": 122,
+    "FALSIFIED": 13,
+    "UNKNOWN": 25,
+    "n": 160
+   },
+   "pwa-milp-K4": {
+    "ROBUST": 132,
+    "FALSIFIED": 13,
+    "UNKNOWN": 15,
+    "n": 160
+   },
+   "star-approx": {
+    "ROBUST": 141,
+    "FALSIFIED": 13,
+    "UNKNOWN": 6,
+    "n": 160
+   },
+   "star-hybrid": {
+    "ROBUST": 142,
+    "FALSIFIED": 13,
+    "UNKNOWN": 5,
+    "n": 160
+   }
+  },
+  "arrays": "ref_<member>_verdict / ref_<member>_bound in magic-cubic_queries.npz, aligned with the query order (robustness) or the box order (box properties); bound = certified margin (robustness) or the certified value of the property's functional",
+  "semantics": "ROBUST/PROVED: certified; FALSIFIED: a counterexample re-executed on the network; UNKNOWN: neither"
+ },
+ "training": {
+  "seed": 0,
+  "train": 0.92625,
+  "test": 0.857,
+  "metric": "accuracy",
+  "epochs": 300,
+  "lr": 0.05,
+  "batch": 256,
+  "note": "not retrained here; loaded from the E12c cache"
+ },
+ "layers": [
+  {
+   "n_in": 10,
+   "n_out": 10,
+   "grid_min": -3.0,
+   "grid_max": 3.0,
+   "num_cells": 5,
+   "degree": 3,
+   "use_base": true
+  },
+  {
+   "n_in": 10,
+   "n_out": 2,
+   "grid_min": -3.0,
+   "grid_max": 3.0,
+   "num_cells": 5,
+   "degree": 3,
+   "use_base": true
+  }
+ ],
+ "source": {
+  "family": "MAGIC Gamma Telescope in the [n_features, k, n_classes] shape of Poeta, Giobergia, Pastor, Cerquitelli & Baralis, 'A Benchmarking Study of Kolmogorov-Arnold Networks on Tabular Data', arXiv:2406.14529",
+  "scope": "same datasets and same layer shape as that benchmarking study; the networks are our own, trained in kanverify's parameterisation, and the certified radii are E12c's contribution, not Poeta et al.'s",
+  "experiment": "E12c",
+  "results": "results/e12c_tabular.json",
+  "net_cache": "data/tabular/nets/magic_cubic_k10_s0.npz",
+  "weights_sha256": "73bf1718373abc8f095347629f94071484542eee572310e90eb31e2da4b2da14",
+  "e12c_tag": "magic_cubic_k10_s0",
+  "k": 10,
+  "mode": "hybrid",
+  "test_acc": 0.857
+ },
+ "dataset": {
+  "name": "magic",
+  "title": "MAGIC Gamma Telescope",
+  "source": "UCI",
+  "file": "magic04.data",
+  "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/magic/magic04.data",
+  "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a",
+  "n_rows": 19020,
+  "n_features": 10,
+  "classes": [
+   "g",
+   "h"
+  ],
+  "split": {
+   "seed": 1234,
+   "rule": "np.random.default_rng(1234).permutation(n); first n_train rows train, next n_test rows test",
+   "n_train": 4000,
+   "n_test": 1000
+  }
+ },
+ "standardization": {
+  "kind": "z-score, per feature",
+  "formula": "x_std = (x_phys - mu) / sd",
+  "fitted_on": "training split only",
+  "sd": "sd = X_train.std(0) + 1e-12",
+  "epsilon": 1e-12,
+  "radius_units": "one training standard deviation per feature; physical radius on feature j is r * sd[j]",
+  "arrays": {
+   "mu": "(n_features,) in the sidecar",
+   "sd": "(n_features,) in the sidecar"
+  },
+  "off_grid_test_fraction": 0.0166
+ }
+}

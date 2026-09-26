@@ -1,0 +1,546 @@
+{
+ "meta": {
+  "experiment": "e4_zero_tail",
+  "claim": "Proposition 1 (theory sec. 8.5)",
+  "mode": "exact",
+  "max_stars": 20000,
+  "n_samples": 20000,
+  "sample_seed": 0,
+  "e1_pwl": {
+   "seed": 0,
+   "train": 1.0,
+   "test": 0.008333333333333304,
+   "all_test": [
+    0.008333333333333304
+   ],
+   "params": 120
+  },
+  "f2": {
+   "knots": [
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "poly": [
+    [
+     2.0816681711721685e-17,
+     0.8
+    ],
+    [
+     0.4,
+     -1.2000000000000002
+    ],
+    [
+     -0.20000000000000004,
+     -1.4000000000000001
+    ],
+    [
+     -0.9000000000000004,
+     1.8000000000000014
+    ]
+   ],
+   "xlim": [
+    -1.2,
+    2.6
+   ],
+   "relax": {
+    "cell": 2,
+    "l": 0.5,
+    "u": 1.0,
+    "slope": -1.4000000000000001,
+    "off_lo": 0.5,
+    "off_hi": 0.5,
+    "gap": 0.0,
+    "lo": -0.9000000000000001,
+    "hi": -0.20000000000000007
+   },
+   "box": [
+    1.6,
+    2.1
+   ],
+   "tau": 0.1,
+   "cert_kanverify": [
+    0.0,
+    0.0
+   ],
+   "cert_extrap": [
+    0.1800000000000006,
+    1.080000000000001
+   ],
+   "samp": [
+    0.0,
+    0.0
+   ]
+  },
+  "written": "2026-08-07 12:31",
+  "numpy": "2.2.6"
+ },
+ "rows": [
+  {
+   "kind": "instance",
+   "instance": "I1",
+   "propagator": "kanverify-exact",
+   "box_kind": "out-of-grid",
+   "box": "[1.6, 2.1]",
+   "box_lo": [
+    1.6
+   ],
+   "box_hi": [
+    2.1
+   ],
+   "tau": 0.1,
+   "cert_lo": 0.0,
+   "cert_hi": 0.0,
+   "samp_lo": 0.0,
+   "samp_hi": 0.0,
+   "samp_uniform_lo": 0.0,
+   "samp_uniform_hi": 0.0,
+   "sound": true,
+   "width_ratio": 0.0,
+   "verdict": "VIOLATED",
+   "lp_min": 0.0,
+   "witness": [
+    1.6
+   ],
+   "witness_z": 0.0,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.002735899994149804,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I1",
+   "propagator": "extrapolating",
+   "box_kind": "out-of-grid",
+   "box": "[1.6, 2.1]",
+   "box_lo": [
+    1.6
+   ],
+   "box_hi": [
+    2.1
+   ],
+   "tau": 0.1,
+   "cert_lo": 0.1800000000000006,
+   "cert_hi": 1.080000000000001,
+   "samp_lo": 0.0,
+   "samp_hi": 0.0,
+   "samp_uniform_lo": 0.0,
+   "samp_uniform_hi": 0.0,
+   "sound": false,
+   "width_ratio": 900000000000.0004,
+   "verdict": "ROBUST",
+   "lp_min": 0.1800000000000006,
+   "witness": [
+    1.6
+   ],
+   "witness_z": 0.0,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.001994499994907528,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I1",
+   "propagator": "kanverify-exact",
+   "box_kind": "in-grid",
+   "box": "[0.1, 0.4]",
+   "box_lo": [
+    0.1
+   ],
+   "box_hi": [
+    0.4
+   ],
+   "tau": 0.1,
+   "cert_lo": -0.08000000000000007,
+   "cert_hi": 0.28,
+   "samp_lo": -0.08000000000000004,
+   "samp_hi": 0.28,
+   "samp_uniform_lo": -0.07999883601964965,
+   "samp_uniform_hi": 0.2799714200975338,
+   "sound": true,
+   "width_ratio": 1.0,
+   "verdict": "VIOLATED",
+   "lp_min": -0.08000000000000007,
+   "witness": [
+    0.4
+   ],
+   "witness_z": -0.08000000000000004,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.0015604000072926283,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I1",
+   "propagator": "extrapolating",
+   "box_kind": "in-grid",
+   "box": "[0.1, 0.4]",
+   "box_lo": [
+    0.1
+   ],
+   "box_hi": [
+    0.4
+   ],
+   "tau": 0.1,
+   "cert_lo": -0.08000000000000007,
+   "cert_hi": 0.28,
+   "samp_lo": -0.08000000000000004,
+   "samp_hi": 0.28,
+   "samp_uniform_lo": -0.07999883601964965,
+   "samp_uniform_hi": 0.2799714200975338,
+   "sound": true,
+   "width_ratio": 1.0,
+   "verdict": "VIOLATED",
+   "lp_min": -0.08000000000000007,
+   "witness": [
+    0.4
+   ],
+   "witness_z": -0.08000000000000004,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.0015758000081405044,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I2",
+   "propagator": "kanverify-exact",
+   "box_kind": "out-of-grid",
+   "box": "[1.7, 2.2] x [0.1, 0.4]",
+   "box_lo": [
+    1.7,
+    0.1
+   ],
+   "box_hi": [
+    2.2,
+    0.4
+   ],
+   "tau": 0.0,
+   "cert_lo": -0.15000000000000005,
+   "cert_hi": 0.04999999999999999,
+   "samp_lo": -0.15000000000000002,
+   "samp_hi": 0.05,
+   "samp_uniform_lo": -0.1499937600465289,
+   "samp_uniform_hi": 0.0499783986398137,
+   "sound": true,
+   "width_ratio": 1.0000000000000002,
+   "verdict": "VIOLATED",
+   "lp_min": -0.15000000000000005,
+   "witness": [
+    1.7,
+    0.4
+   ],
+   "witness_z": -0.15000000000000002,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.00312630005646497,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I2",
+   "propagator": "extrapolating",
+   "box_kind": "out-of-grid",
+   "box": "[1.7, 2.2] x [0.1, 0.4]",
+   "box_lo": [
+    1.7,
+    0.1
+   ],
+   "box_hi": [
+    2.2,
+    0.4
+   ],
+   "tau": 0.0,
+   "cert_lo": 0.2100000000000004,
+   "cert_hi": 1.3100000000000014,
+   "samp_lo": -0.15000000000000002,
+   "samp_hi": 0.05,
+   "samp_uniform_lo": -0.1499937600465289,
+   "samp_uniform_hi": 0.0499783986398137,
+   "sound": false,
+   "width_ratio": 5.500000000000004,
+   "verdict": "ROBUST",
+   "lp_min": 0.2100000000000004,
+   "witness": [
+    1.7,
+    0.4
+   ],
+   "witness_z": -0.15000000000000002,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.0032665999606251717,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I2",
+   "propagator": "kanverify-exact",
+   "box_kind": "in-grid",
+   "box": "[0.1, 0.4] x [0.1, 0.4]",
+   "box_lo": [
+    0.1,
+    0.1
+   ],
+   "box_hi": [
+    0.4,
+    0.4
+   ],
+   "tau": 0.0,
+   "cert_lo": -0.2300000000000001,
+   "cert_hi": 0.33,
+   "samp_lo": -0.23000000000000007,
+   "samp_hi": 0.33000000000000007,
+   "samp_uniform_lo": -0.2266390773713742,
+   "samp_uniform_hi": 0.3267633548887374,
+   "sound": true,
+   "width_ratio": 0.9999999999999998,
+   "verdict": "VIOLATED",
+   "lp_min": -0.2300000000000001,
+   "witness": [
+    0.4,
+    0.4
+   ],
+   "witness_z": -0.23000000000000007,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.002906500012613833,
+   "split_truncated": false
+  },
+  {
+   "kind": "instance",
+   "instance": "I2",
+   "propagator": "extrapolating",
+   "box_kind": "in-grid",
+   "box": "[0.1, 0.4] x [0.1, 0.4]",
+   "box_lo": [
+    0.1,
+    0.1
+   ],
+   "box_hi": [
+    0.4,
+    0.4
+   ],
+   "tau": 0.0,
+   "cert_lo": -0.2300000000000001,
+   "cert_hi": 0.33,
+   "samp_lo": -0.23000000000000007,
+   "samp_hi": 0.33000000000000007,
+   "samp_uniform_lo": -0.2266390773713742,
+   "samp_uniform_hi": 0.3267633548887374,
+   "sound": true,
+   "width_ratio": 0.9999999999999998,
+   "verdict": "VIOLATED",
+   "lp_min": -0.2300000000000001,
+   "witness": [
+    0.4,
+    0.4
+   ],
+   "witness_z": -0.23000000000000007,
+   "stars": 1,
+   "exact": true,
+   "secs": 0.003227599954698235,
+   "split_truncated": false
+  },
+  {
+   "kind": "trained",
+   "instance": "E1-pwl",
+   "propagator": "kanverify-exact",
+   "box": "[1, 2]^2",
+   "box_lo": [
+    1.0,
+    1.0
+   ],
+   "box_hi": [
+    2.0,
+    2.0
+   ],
+   "x0": [
+    1.5,
+    1.5
+   ],
+   "eps": 0.5,
+   "label": 0,
+   "status": "FALSIFIED",
+   "margin": -37.629309119586,
+   "cert_lo": [
+    -18.59316135295508,
+    -0.9519366930541899
+   ],
+   "cert_hi": [
+    1.14526107086615,
+    19.036147766630933
+   ],
+   "samp_lo": [
+    -18.435793668897006,
+    -0.9465240868740562
+   ],
+   "samp_hi": [
+    1.138209464410203,
+    18.886953834445013
+   ],
+   "sound": true,
+   "width_ratio": 1.0080975557441303,
+   "attack_margin": -36.316781140238625,
+   "verdict_sound": true,
+   "cex_confirmed": true,
+   "stars": 58,
+   "per_layer": [
+    4,
+    58
+   ],
+   "exact": true,
+   "split_truncated": false,
+   "secs": 0.7375051999697462,
+   "train": 1.0,
+   "test": 0.008333333333333304,
+   "seed": 0,
+   "layer_ranges": [
+    {
+     "layer": 0,
+     "in_lo": [
+      1.0,
+      1.0
+     ],
+     "in_hi": [
+      2.0,
+      2.0
+     ],
+     "grid": [
+      -1.6,
+      1.6
+     ],
+     "support": [
+      -2.4000000000000004,
+      2.4
+     ],
+     "n_out_of_grid": 2,
+     "n_out_of_support": 0
+    },
+    {
+     "layer": 1,
+     "in_lo": [
+      -2.337486025878336,
+      1.2199346582966788,
+      -2.466261508997555,
+      1.5323580389040385,
+      1.4602985040680085,
+      -2.7607099482463267
+     ],
+     "in_hi": [
+      -1.114165852585912,
+      2.658139749577768,
+      -1.2331307544987773,
+      3.4300320147510464,
+      3.2357726447421844,
+      -1.3739405218169993
+     ],
+     "grid": [
+      -1.6,
+      1.6
+     ],
+     "support": [
+      -2.4000000000000004,
+      2.4
+     ],
+     "n_out_of_grid": 6,
+     "n_out_of_support": 5
+    }
+   ]
+  },
+  {
+   "kind": "check",
+   "name": "G-I1 in-grid agreement",
+   "detail": "largest absolute disagreement between the two propagators' certified endpoints on the in-grid box [0.1, 0.4]; must be <= 1e-9",
+   "value": 0.0,
+   "threshold": 1e-09,
+   "passed": true,
+   "binding": false
+  },
+  {
+   "kind": "check",
+   "name": "G-I2 in-grid agreement",
+   "detail": "largest absolute disagreement between the two propagators' certified endpoints on the in-grid box [0.1, 0.4] x [0.1, 0.4]; must be <= 1e-9",
+   "value": 0.0,
+   "threshold": 1e-09,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "S-I1 kanverify sound",
+   "detail": "containment slack on the out-of-grid box (certified must enclose sampled, so this must be <= 0 up to the 1e-7 tolerance in C.certified_vs_attainable)",
+   "value": 0.0,
+   "threshold": 1e-07,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "S-I2 kanverify sound",
+   "detail": "containment slack on the out-of-grid box (certified must enclose sampled, so this must be <= 0 up to the 1e-7 tolerance in C.certified_vs_attainable)",
+   "value": 1.3877787807814457e-17,
+   "threshold": 1e-07,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "F-I1 extrapolating UNSOUND",
+   "detail": "same containment slack for the extrapolating propagator; must be > 0, i.e. its certified interval does NOT contain the sampled one (this is the finding, not a failure)",
+   "value": 0.1800000000000006,
+   "threshold": 0.0,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "F-I2 extrapolating UNSOUND",
+   "detail": "same containment slack for the extrapolating propagator; must be > 0, i.e. its certified interval does NOT contain the sampled one (this is the finding, not a failure)",
+   "value": 0.36000000000000043,
+   "threshold": 0.0,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "P-I1 false ROBUST",
+   "detail": "extrapolating verdict is ROBUST with certified lower bound +0.18000 >= tau=0.1, yet a forward pass at its own LP minimiser gives z=0.00000 < tau; value is that z",
+   "value": 0.0,
+   "threshold": 0.1,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "P-I2 false ROBUST",
+   "detail": "extrapolating verdict is ROBUST with certified lower bound +0.21000 >= tau=0, yet a forward pass at its own LP minimiser gives z=-0.15000 < tau; value is that z",
+   "value": -0.15000000000000002,
+   "threshold": 0.0,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "T trained-net sound",
+   "detail": "C.certified_vs_attainable on the E1 pwl net at x0=[1.5,1.5], eps=0.5 (box escapes the grid); value is the certified/sampled width ratio, sound must be True",
+   "value": 1.0080975557441303,
+   "threshold": null,
+   "passed": true,
+   "binding": true
+  },
+  {
+   "kind": "check",
+   "name": "T trained-net verdict sound",
+   "detail": "C.check_verdict: certified margin <= attack margin, witness (if any) confirmed; value is the attack margin",
+   "value": -36.316781140238625,
+   "threshold": null,
+   "passed": true,
+   "binding": true
+  }
+ ]
+}

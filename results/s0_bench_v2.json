@@ -1,0 +1,1575 @@
+{
+ "meta": {
+  "id": "s0_bench_v2",
+  "schema": "kan-benchmark/v2",
+  "n_instances": 26,
+  "gates": {
+   "S0-a sha256": {
+    "passed": true,
+    "n": 26,
+    "n_recorded": 17,
+    "n_retrain": 9,
+    "failures": []
+   },
+   "S0-b schema": {
+    "passed": true,
+    "failures": {}
+   },
+   "S0-c classification carries concrete queries": {
+    "passed": true,
+    "failures": [],
+    "n_cls": 16
+   },
+   "S0-d transcription equals owner rows": {
+    "passed": true,
+    "failures": {}
+   },
+   "S0-e reference re-run from released files": {
+    "passed": true,
+    "tol": 1e-09,
+    "worst_absdiff": 0.0,
+    "n": 77,
+    "failures": []
+   }
+  },
+  "wall_secs": 142.52677829994354,
+  "command": "python benchmarks/export.py --v2",
+  "written": "2026-09-24 14:42",
+  "numpy": "2.2.6"
+ },
+ "rows": [
+  {
+   "kind": "reexport",
+   "name": "cs5b-tab4-cubic",
+   "seed": 0,
+   "test": 0.05666666666666664,
+   "note": "v1 shipped the seed-1 net train_best(0,1,2) prefers; CS5 verified seed 0"
+  },
+  {
+   "kind": "net",
+   "name": "e1-annulus-pwl",
+   "weights_sha256": "2a92ba4c779d57c93c9ac801a5004a7ce428e6f5bd7efba5d34b7ad535b4b56e",
+   "recorded_sha256": "2a92ba4c779d57c93c9ac801a5004a7ce428e6f5bd7efba5d34b7ad535b4b56e",
+   "seed": 0,
+   "source": "e13_crown.json kind=net query_set=E1 arm=pwl",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "e1-annulus-cubic",
+   "weights_sha256": "26b4409f8010a8bfba4bc5745b270680daff406c3da2dfddd03220576d0aa08a",
+   "recorded_sha256": "26b4409f8010a8bfba4bc5745b270680daff406c3da2dfddd03220576d0aa08a",
+   "seed": 0,
+   "source": "e13_crown.json kind=net query_set=E1 arm=cubic",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "cs1-barrier-pwl",
+   "weights_sha256": "74d2d9f71557bfe2b8f2c3f44eb2d45544936c6aab575eec432d3b5488aff58b",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs1_pendulum.json meta.nets[cs1-barrier/pwl]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "74d2d9f71557bfe2b8f2c3f44eb2d45544936c6aab575eec432d3b5488aff58b",
+   "retrain_heldout": 0.006236124113697457,
+   "recorded_heldout": 0.006236124113697457
+  },
+  {
+   "kind": "net",
+   "name": "cs1-barrier-cubic",
+   "weights_sha256": "f22c9f89ed76d47eee6ed983eac4ded8c7062556ecf9158e85e1d71e22c3f62d",
+   "recorded_sha256": "f22c9f89ed76d47eee6ed983eac4ded8c7062556ecf9158e85e1d71e22c3f62d",
+   "seed": 1,
+   "source": "e13_crown.json kind=net query_set=B2 case=cs1-barrier",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "cs1-ctrl-pwl",
+   "weights_sha256": "f75817ba3e87fea9dd42715e837580e77afb01237d5e57f9c4195aaf7bcd9f67",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs1_pendulum.json meta.nets[cs1-ctrl/pwl]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "f75817ba3e87fea9dd42715e837580e77afb01237d5e57f9c4195aaf7bcd9f67",
+   "retrain_heldout": 0.0015746552002327534,
+   "recorded_heldout": 0.0015746552002327534
+  },
+  {
+   "kind": "net",
+   "name": "cs1-ctrl-cubic",
+   "weights_sha256": "b14555d32bfa062878014a52fdb2b4f57d3e5edbdb084f000fcefe48bbbc4a1d",
+   "recorded_sha256": "b14555d32bfa062878014a52fdb2b4f57d3e5edbdb084f000fcefe48bbbc4a1d",
+   "seed": 0,
+   "source": "e13_crown.json kind=net query_set=B2 case=cs1-ctrl",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "cs2-toy-pwl",
+   "weights_sha256": "7c10228d294d3fbf64ab03c349840026fd4ab682c1058dadb48216ea426189cf",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs2_toy.json meta.nets[pwl G=16]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "7c10228d294d3fbf64ab03c349840026fd4ab682c1058dadb48216ea426189cf",
+   "retrain_heldout": 0.013599274497214925,
+   "recorded_heldout": 0.013599274497214925
+  },
+  {
+   "kind": "net",
+   "name": "cs2-toy-cubic",
+   "weights_sha256": "a336295706dcb8ac5fa069191982103e03da5e0b07428d59370d6059b4b7a745",
+   "recorded_sha256": "a336295706dcb8ac5fa069191982103e03da5e0b07428d59370d6059b4b7a745",
+   "seed": 2,
+   "source": "e13_crown.json kind=net query_set=B3 case=cs2-toy",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "cs3-lv-pwl",
+   "weights_sha256": "5886c0afebef8e771445d3f824f8e8ffca7dd6054f754c1c890f380ddfd24d6e",
+   "recorded_sha256": "5886c0afebef8e771445d3f824f8e8ffca7dd6054f754c1c890f380ddfd24d6e",
+   "seed": 2,
+   "source": "e14_reachtube.json kind=net arm=pwl",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "cs3-lv-cubic",
+   "weights_sha256": "a6939763435612d200bfba08fa27f81f55b2c68f7194dae354682175b9f12db6",
+   "recorded_sha256": "a6939763435612d200bfba08fa27f81f55b2c68f7194dae354682175b9f12db6",
+   "seed": 0,
+   "source": "e14_reachtube.json kind=net arm=cubic",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "cs4-feynman-pwl",
+   "weights_sha256": "cafecfc35fff0858323b4b6e5d5c89ceb5908125e97dcdb61f4eeab5611c117d",
+   "recorded_sha256": null,
+   "seed": 1,
+   "source": "e5_cs4_feynman.json meta.nets[cs4-feynman/pwl]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "cafecfc35fff0858323b4b6e5d5c89ceb5908125e97dcdb61f4eeab5611c117d",
+   "retrain_heldout": 0.006192722008566091,
+   "recorded_heldout": 0.006192722008566091
+  },
+  {
+   "kind": "net",
+   "name": "cs4-feynman-cubic",
+   "weights_sha256": "4469231a069f4a8b9a16001eea96274eede453fa93129cf67430cb7f5f24487e",
+   "recorded_sha256": null,
+   "seed": 1,
+   "source": "e5_cs4_feynman.json meta.nets[cs4-feynman/cubic]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "4469231a069f4a8b9a16001eea96274eede453fa93129cf67430cb7f5f24487e",
+   "retrain_heldout": 0.00400398979371036,
+   "recorded_heldout": 0.00400398979371036
+  },
+  {
+   "kind": "net",
+   "name": "cs5-moons-pwl",
+   "weights_sha256": "92ef2015977d3822c3d8d4cf9d49fb7ef116232755f323c34a20e792d4f8cc75",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs5_tabular.json meta.nets[moons/pwl]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "92ef2015977d3822c3d8d4cf9d49fb7ef116232755f323c34a20e792d4f8cc75",
+   "retrain_heldout": 0.0,
+   "recorded_heldout": 0.0
+  },
+  {
+   "kind": "net",
+   "name": "cs5-moons-cubic",
+   "weights_sha256": "2ba5a2a6f010503ce308e8c0e548e5dd177df14eb6d91a7a37951d215c3a3390",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs5_tabular.json meta.nets[moons/cubic]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "2ba5a2a6f010503ce308e8c0e548e5dd177df14eb6d91a7a37951d215c3a3390",
+   "retrain_heldout": 0.0,
+   "recorded_heldout": 0.0
+  },
+  {
+   "kind": "net",
+   "name": "cs5b-tab4-pwl",
+   "weights_sha256": "4a60ab820c85314c5edc2118075b92c50d4c4deecb48aa50b349519d4dbc3bb6",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs5_tabular.json meta.nets[tab4/pwl]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "4a60ab820c85314c5edc2118075b92c50d4c4deecb48aa50b349519d4dbc3bb6",
+   "retrain_heldout": 0.06000000000000005,
+   "recorded_heldout": 0.06000000000000005
+  },
+  {
+   "kind": "net",
+   "name": "cs5b-tab4-cubic",
+   "weights_sha256": "64b9291585f79076848bccdaab8f3ae2511e7adbaf90f9def64a918d388673a9",
+   "recorded_sha256": null,
+   "seed": 0,
+   "source": "e5_cs5_tabular.json meta.nets[tab4/cubic]",
+   "method": "no sha recorded: retrained at the recorded seed; sha of the retrain and its held-out score vs the recorded score",
+   "passed": true,
+   "retrain_sha256": "64b9291585f79076848bccdaab8f3ae2511e7adbaf90f9def64a918d388673a9",
+   "retrain_heldout": 0.05666666666666664,
+   "recorded_heldout": 0.05666666666666664
+  },
+  {
+   "kind": "net",
+   "name": "mnist-d1-cubic",
+   "weights_sha256": "b7d046a65b1e324969fe53bc35eb47e08fa8aca7712b9045000d5e1639e371af",
+   "recorded_sha256": "b7d046a65b1e324969fe53bc35eb47e08fa8aca7712b9045000d5e1639e371af",
+   "seed": 0,
+   "source": "e9_mnist.json kind=arm arm=cubic",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "mnist-d1-pwl",
+   "weights_sha256": "fad9b165a048659e4db12a273c3dd1d24b3a56579be37c4cf975d6a5d7044071",
+   "recorded_sha256": "fad9b165a048659e4db12a273c3dd1d24b3a56579be37c4cf975d6a5d7044071",
+   "seed": 0,
+   "source": "e9_mnist.json kind=arm arm=pwl",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "fashion-fckan-cubic",
+   "weights_sha256": "142d275d4a6ee86ce454680c021b5d7d3adf69b55b84b817d6c96d88ef6c35e5",
+   "recorded_sha256": "142d275d4a6ee86ce454680c021b5d7d3adf69b55b84b817d6c96d88ef6c35e5",
+   "seed": 0,
+   "source": "e12a_fashion.json kind=arm",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "mnist-depth2-cubic",
+   "weights_sha256": "a2dc233508c4f64f4b87b0ac35ee41870a638704ba6859b7082189e00caba9ae",
+   "recorded_sha256": "a2dc233508c4f64f4b87b0ac35ee41870a638704ba6859b7082189e00caba9ae",
+   "seed": 0,
+   "source": "e12b_depth2.json meta.weights_sha256[B]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "magic-pwl",
+   "weights_sha256": "ef8de27bfb3103e8d3ff20f26776d8a03b948ec76060c6b0bcfce889235ca8ec",
+   "recorded_sha256": "ef8de27bfb3103e8d3ff20f26776d8a03b948ec76060c6b0bcfce889235ca8ec",
+   "seed": null,
+   "source": "e12c_tabular.json meta.weights_sha256[magic/pwl]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "magic-cubic",
+   "weights_sha256": "73bf1718373abc8f095347629f94071484542eee572310e90eb31e2da4b2da14",
+   "recorded_sha256": "73bf1718373abc8f095347629f94071484542eee572310e90eb31e2da4b2da14",
+   "seed": null,
+   "source": "e12c_tabular.json meta.weights_sha256[magic/cubic]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "drybean-pwl",
+   "weights_sha256": "3018e7e05fc098c13eb4044677fff749acb2e62393929d34e9eec1b453062532",
+   "recorded_sha256": "3018e7e05fc098c13eb4044677fff749acb2e62393929d34e9eec1b453062532",
+   "seed": null,
+   "source": "e12c_tabular.json meta.weights_sha256[drybean/pwl]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "drybean-cubic",
+   "weights_sha256": "7cb235fb6bfc1fc737217e2abfda4a29a35353985597c99248b2a19e189be64c",
+   "recorded_sha256": "7cb235fb6bfc1fc737217e2abfda4a29a35353985597c99248b2a19e189be64c",
+   "seed": null,
+   "source": "e12c_tabular.json meta.weights_sha256[drybean/cubic]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "wdbc-pwl",
+   "weights_sha256": "5f38e069c0cf5945c2ed428f4947394f141452cc7da8030dda1b449aaf4b4770",
+   "recorded_sha256": "5f38e069c0cf5945c2ed428f4947394f141452cc7da8030dda1b449aaf4b4770",
+   "seed": null,
+   "source": "e12c_tabular.json meta.weights_sha256[wdbc/pwl]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "net",
+   "name": "wdbc-cubic",
+   "weights_sha256": "062561a73cb6f6f3082bd9ad57495157c8098d1e7c7ddfa7f3a6b1b76c8c9ce8",
+   "recorded_sha256": "062561a73cb6f6f3082bd9ad57495157c8098d1e7c7ddfa7f3a6b1b76c8c9ce8",
+   "seed": null,
+   "source": "e12c_tabular.json meta.weights_sha256[wdbc/cubic]",
+   "method": "recorded weights_sha256",
+   "passed": true
+  },
+  {
+   "kind": "transcription",
+   "name": "e1-annulus-pwl",
+   "source": "e1_exactness.json kind=query arm=pwl mode=exact",
+   "n_queries": 660,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "e1-annulus-cubic",
+   "source": "e1_exactness.json kind=query arm=cubic mode=hybrid",
+   "n_queries": 660,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs1-barrier-pwl",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "n_queries": 65,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs1-barrier-cubic",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "n_queries": 65,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs1-ctrl-pwl",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "n_queries": 64,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs1-ctrl-cubic",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "n_queries": 64,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs2-toy-pwl",
+   "source": "e5_cs2_toy.json kind=q1_box config=pwl G=16 / exact",
+   "n_queries": 36,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs2-toy-cubic",
+   "source": "e5_cs2_toy.json kind=q1_box config=cubic G=5 / hybrid",
+   "n_queries": 36,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs3-lv-pwl",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=pwl mode=exact (serialised outward-rounded to 6 decimals)",
+   "n_queries": 21,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs3-lv-cubic",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=cubic mode=hybrid (serialised outward-rounded to 6 decimals)",
+   "n_queries": 21,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs4-feynman-pwl",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=pwl mode=exact",
+   "n_queries": 64,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs4-feynman-cubic",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=cubic mode=hybrid",
+   "n_queries": 64,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs5-moons-pwl",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=pwl mode=exact",
+   "n_queries": 500,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs5-moons-cubic",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=cubic mode=hybrid",
+   "n_queries": 500,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs5b-tab4-pwl",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=pwl mode=exact",
+   "n_queries": 120,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "cs5b-tab4-cubic",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=cubic mode=hybrid",
+   "n_queries": 120,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "mnist-d1-cubic",
+   "source": "e9_mnist.json kind=query arm=cubic tighten=True",
+   "n_queries": 200,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "mnist-d1-pwl",
+   "source": "e9_mnist.json kind=query arm=pwl tighten=True",
+   "n_queries": 200,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "fashion-fckan-cubic",
+   "source": "e12a_fashion.json kind=query",
+   "n_queries": 200,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "mnist-depth2-cubic",
+   "source": "e12b_depth2.json kind=query",
+   "n_queries": 50,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "magic-pwl",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "n_queries": 160,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "magic-cubic",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "n_queries": 160,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "drybean-pwl",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "n_queries": 160,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "drybean-cubic",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "n_queries": 160,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "wdbc-pwl",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "n_queries": 160,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "transcription",
+   "name": "wdbc-cubic",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "n_queries": 160,
+   "n_mismatch": 0
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "e1-annulus-pwl",
+   "qid": "p0@0.02",
+   "mode": "exact",
+   "source": "e1_exactness.json kind=query arm=pwl mode=exact",
+   "recorded": 5.077712297955799,
+   "rerun": 5.077712297955799,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "e1-annulus-pwl",
+   "qid": "p90@0.1",
+   "mode": "exact",
+   "source": "e1_exactness.json kind=query arm=pwl mode=exact",
+   "recorded": 13.483224940999222,
+   "rerun": 13.483224940999222,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "e1-annulus-pwl",
+   "qid": "p59@0.3",
+   "mode": "exact",
+   "source": "e1_exactness.json kind=query arm=pwl mode=exact",
+   "recorded": -14.118108607980968,
+   "rerun": -14.118108607980968,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "e1-annulus-cubic",
+   "qid": "p0@0.02",
+   "mode": "hybrid",
+   "source": "e1_exactness.json kind=query arm=cubic mode=hybrid",
+   "recorded": 10.067794447544864,
+   "rerun": 10.067794447544864,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "e1-annulus-cubic",
+   "qid": "p90@0.1",
+   "mode": "hybrid",
+   "source": "e1_exactness.json kind=query arm=cubic mode=hybrid",
+   "recorded": 31.016799795017036,
+   "rerun": 31.016799795017036,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "e1-annulus-cubic",
+   "qid": "p59@0.3",
+   "mode": "hybrid",
+   "source": "e1_exactness.json kind=query arm=cubic mode=hybrid",
+   "recorded": -51.96318452482307,
+   "rerun": -51.96318452482307,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-barrier-pwl",
+   "qid": "P1-0",
+   "mode": "exact",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "recorded": [
+    -0.0476294142686674,
+    -0.01074001086618992
+   ],
+   "rerun": [
+    -0.0476294142686674,
+    -0.01074001086618992
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-barrier-pwl",
+   "qid": "P2-31",
+   "mode": "exact",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "recorded": [
+    0.4611140501416906,
+    0.5885119643245451
+   ],
+   "rerun": [
+    0.4611140501416906,
+    0.5885119643245451
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-barrier-pwl",
+   "qid": "P2-63",
+   "mode": "exact",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "recorded": [
+    0.44336818412987733,
+    0.5899596854491166
+   ],
+   "rerun": [
+    0.44336818412987733,
+    0.5899596854491166
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-barrier-cubic",
+   "qid": "P1-0",
+   "mode": "hybrid",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "recorded": [
+    -0.05832672719222348,
+    -0.006425905539618415
+   ],
+   "rerun": [
+    -0.05832672719222348,
+    -0.006425905539618415
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-barrier-cubic",
+   "qid": "P2-31",
+   "mode": "hybrid",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "recorded": [
+    0.45923165151154766,
+    0.5915556945254938
+   ],
+   "rerun": [
+    0.45923165151154766,
+    0.5915556945254938
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-barrier-cubic",
+   "qid": "P2-63",
+   "mode": "hybrid",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "recorded": [
+    0.4381262861777624,
+    0.5991900347713752
+   ],
+   "rerun": [
+    0.4381262861777624,
+    0.5991900347713752
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-ctrl-pwl",
+   "qid": "P3-0",
+   "mode": "exact",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "recorded": [
+    10.156609233201301,
+    13.22119002939975
+   ],
+   "rerun": [
+    10.156609233201301,
+    13.22119002939975
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-ctrl-pwl",
+   "qid": "P3-32",
+   "mode": "exact",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "recorded": [
+    -0.3395304634421742,
+    3.1411902027836
+   ],
+   "rerun": [
+    -0.3395304634421742,
+    3.1411902027836
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-ctrl-pwl",
+   "qid": "P3-63",
+   "mode": "exact",
+   "source": "e5_cs1_pendulum.json kind=box arm=pwl mode=exact",
+   "recorded": [
+    -13.193014230293384,
+    -10.144502278722278
+   ],
+   "rerun": [
+    -13.193014230293384,
+    -10.144502278722278
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-ctrl-cubic",
+   "qid": "P3-0",
+   "mode": "hybrid",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "recorded": [
+    10.023346581593726,
+    13.212129250442132
+   ],
+   "rerun": [
+    10.023346581593726,
+    13.212129250442132
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-ctrl-cubic",
+   "qid": "P3-32",
+   "mode": "hybrid",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "recorded": [
+    -0.36071266826853465,
+    3.1605419254605405
+   ],
+   "rerun": [
+    -0.36071266826853465,
+    3.1605419254605405
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs1-ctrl-cubic",
+   "qid": "P3-63",
+   "mode": "hybrid",
+   "source": "e5_cs1_pendulum.json kind=box arm=cubic mode=hybrid",
+   "recorded": [
+    -13.244830574742691,
+    -10.039838490623746
+   ],
+   "rerun": [
+    -13.244830574742691,
+    -10.039838490623746
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs2-toy-pwl",
+   "qid": "Q1-0",
+   "mode": "exact",
+   "source": "e5_cs2_toy.json kind=q1_box config=pwl G=16 / exact",
+   "recorded": [
+    0.6632495879302602,
+    2.736691817754035
+   ],
+   "rerun": [
+    0.6632495879302602,
+    2.736691817754035
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs2-toy-pwl",
+   "qid": "Q1-18",
+   "mode": "exact",
+   "source": "e5_cs2_toy.json kind=q1_box config=pwl G=16 / exact",
+   "recorded": [
+    1.563910869676632,
+    6.444960616088638
+   ],
+   "rerun": [
+    1.563910869676632,
+    6.444960616088638
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs2-toy-pwl",
+   "qid": "Q1-35",
+   "mode": "exact",
+   "source": "e5_cs2_toy.json kind=q1_box config=pwl G=16 / exact",
+   "recorded": [
+    1.570070358971754,
+    6.4667421395098525
+   ],
+   "rerun": [
+    1.570070358971754,
+    6.4667421395098525
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs2-toy-cubic",
+   "qid": "Q1-0",
+   "mode": "hybrid",
+   "source": "e5_cs2_toy.json kind=q1_box config=cubic G=5 / hybrid",
+   "recorded": [
+    0.6273789888174257,
+    2.7281944751746803
+   ],
+   "rerun": [
+    0.6273789888174257,
+    2.7281944751746803
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs2-toy-cubic",
+   "qid": "Q1-18",
+   "mode": "hybrid",
+   "source": "e5_cs2_toy.json kind=q1_box config=cubic G=5 / hybrid",
+   "recorded": [
+    1.550418298568446,
+    6.480006943059814
+   ],
+   "rerun": [
+    1.550418298568446,
+    6.480006943059814
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs2-toy-cubic",
+   "qid": "Q1-35",
+   "mode": "hybrid",
+   "source": "e5_cs2_toy.json kind=q1_box config=cubic G=5 / hybrid",
+   "recorded": [
+    1.5538929192992463,
+    6.499782215746554
+   ],
+   "rerun": [
+    1.5538929192992463,
+    6.499782215746554
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs3-lv-pwl",
+   "qid": "R1-0",
+   "mode": "exact",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=pwl mode=exact (serialised outward-rounded to 6 decimals)",
+   "recorded": [
+    0.903492,
+    0.88111,
+    1.106372,
+    1.07908
+   ],
+   "rerun": [
+    0.903492,
+    0.88111,
+    1.106372,
+    1.07908
+   ],
+   "absdiff": 0.0,
+   "rounding": "outward to 6 decimals, as the owner serialised it",
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs3-lv-pwl",
+   "qid": "R2-9",
+   "mode": "exact",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=pwl mode=exact (serialised outward-rounded to 6 decimals)",
+   "recorded": [
+    0.049574
+   ],
+   "rerun": [
+    0.049574
+   ],
+   "absdiff": 0.0,
+   "rounding": "outward to 6 decimals, as the owner serialised it",
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs3-lv-pwl",
+   "qid": "R2-19",
+   "mode": "exact",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=pwl mode=exact (serialised outward-rounded to 6 decimals)",
+   "recorded": [
+    0.048703
+   ],
+   "rerun": [
+    0.048703
+   ],
+   "absdiff": 0.0,
+   "rounding": "outward to 6 decimals, as the owner serialised it",
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs3-lv-cubic",
+   "qid": "R1-0",
+   "mode": "hybrid",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=cubic mode=hybrid (serialised outward-rounded to 6 decimals)",
+   "recorded": [
+    0.903354,
+    0.880829,
+    1.106797,
+    1.07934
+   ],
+   "rerun": [
+    0.903354,
+    0.880829,
+    1.106797,
+    1.07934
+   ],
+   "absdiff": 0.0,
+   "rounding": "outward to 6 decimals, as the owner serialised it",
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs3-lv-cubic",
+   "qid": "R2-9",
+   "mode": "hybrid",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=cubic mode=hybrid (serialised outward-rounded to 6 decimals)",
+   "recorded": [
+    0.049622
+   ],
+   "rerun": [
+    0.049622
+   ],
+   "absdiff": 0.0,
+   "rounding": "outward to 6 decimals, as the owner serialised it",
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs3-lv-cubic",
+   "qid": "R2-19",
+   "mode": "hybrid",
+   "source": "e5_cs3_lv.json kind=r1/r2 arm=cubic mode=hybrid (serialised outward-rounded to 6 decimals)",
+   "recorded": [
+    0.048456
+   ],
+   "rerun": [
+    0.048456
+   ],
+   "absdiff": 0.0,
+   "rounding": "outward to 6 decimals, as the owner serialised it",
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs4-feynman-pwl",
+   "qid": "V1-0",
+   "mode": "exact",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=pwl mode=exact",
+   "recorded": [
+    -0.9788999032281404,
+    -0.8826163657694294
+   ],
+   "rerun": [
+    -0.9788999032281404,
+    -0.8826163657694294
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs4-feynman-pwl",
+   "qid": "V1-32",
+   "mode": "exact",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=pwl mode=exact",
+   "recorded": [
+    -0.7985372684063874,
+    -0.4518458733570881
+   ],
+   "rerun": [
+    -0.7985372684063874,
+    -0.4518458733570881
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs4-feynman-pwl",
+   "qid": "V1-63",
+   "mode": "exact",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=pwl mode=exact",
+   "recorded": [
+    0.8836806942043183,
+    0.9739959003922323
+   ],
+   "rerun": [
+    0.8836806942043183,
+    0.9739959003922323
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs4-feynman-cubic",
+   "qid": "V1-0",
+   "mode": "hybrid",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=cubic mode=hybrid",
+   "recorded": [
+    -0.9753538874198759,
+    -0.8750045278747474
+   ],
+   "rerun": [
+    -0.9753538874198759,
+    -0.8750045278747474
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs4-feynman-cubic",
+   "qid": "V1-32",
+   "mode": "hybrid",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=cubic mode=hybrid",
+   "recorded": [
+    -0.7940279632566036,
+    -0.4496804238582235
+   ],
+   "rerun": [
+    -0.7940279632566036,
+    -0.4496804238582235
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs4-feynman-cubic",
+   "qid": "V1-63",
+   "mode": "hybrid",
+   "source": "e5_cs4_feynman.json kind=v1_box widths=[2,5,1] arm=cubic mode=hybrid",
+   "recorded": [
+    0.8781753837768903,
+    0.9882687525493219
+   ],
+   "rerun": [
+    0.8781753837768903,
+    0.9882687525493219
+   ],
+   "absdiff": 0.0,
+   "rounding": null,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5-moons-pwl",
+   "qid": "p0@0.02",
+   "mode": "exact",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=pwl mode=exact",
+   "recorded": 10.01680579822326,
+   "rerun": 10.01680579822326,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5-moons-pwl",
+   "qid": "p50@0.1",
+   "mode": "exact",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=pwl mode=exact",
+   "recorded": 7.984446393969758,
+   "rerun": 7.984446393969758,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5-moons-pwl",
+   "qid": "p99@0.2",
+   "mode": "exact",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=pwl mode=exact",
+   "recorded": 4.151614097028364,
+   "rerun": 4.151614097028364,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5-moons-cubic",
+   "qid": "p0@0.02",
+   "mode": "hybrid",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=cubic mode=hybrid",
+   "recorded": 13.695860738408626,
+   "rerun": 13.695860738408626,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5-moons-cubic",
+   "qid": "p50@0.1",
+   "mode": "hybrid",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=cubic mode=hybrid",
+   "recorded": 21.19645969884278,
+   "rerun": 21.19645969884278,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5-moons-cubic",
+   "qid": "p99@0.2",
+   "mode": "hybrid",
+   "source": "e5_cs5_tabular.json kind=query net=moons arm=cubic mode=hybrid",
+   "recorded": 8.220400637015603,
+   "rerun": 8.220400637015603,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5b-tab4-pwl",
+   "qid": "p0@0.01",
+   "mode": "exact",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=pwl mode=exact",
+   "recorded": 14.742383162867363,
+   "rerun": 14.742383162867363,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5b-tab4-pwl",
+   "qid": "p20@0.02",
+   "mode": "exact",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=pwl mode=exact",
+   "recorded": 12.631283412907706,
+   "rerun": 12.631283412907706,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5b-tab4-pwl",
+   "qid": "p39@0.05",
+   "mode": "exact",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=pwl mode=exact",
+   "recorded": 10.656607192296985,
+   "rerun": 10.656607192296985,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5b-tab4-cubic",
+   "qid": "p0@0.01",
+   "mode": "hybrid",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=cubic mode=hybrid",
+   "recorded": 37.21292398686144,
+   "rerun": 37.21292398686144,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5b-tab4-cubic",
+   "qid": "p20@0.02",
+   "mode": "hybrid",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=cubic mode=hybrid",
+   "recorded": 18.52377915835407,
+   "rerun": 18.52377915835407,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "cs5b-tab4-cubic",
+   "qid": "p39@0.05",
+   "mode": "hybrid",
+   "source": "e5_cs5_tabular.json kind=query net=tab4 arm=cubic mode=hybrid",
+   "recorded": 18.95533301309075,
+   "rerun": 18.95533301309075,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-d1-cubic",
+   "qid": "p0@0.00392156862745098",
+   "mode": "approx",
+   "source": "e9_mnist.json kind=query arm=cubic tighten=True",
+   "recorded": 8.922656980061086,
+   "rerun": 8.922656980061086,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-d1-cubic",
+   "qid": "p0@0.01568627450980392",
+   "mode": "approx",
+   "source": "e9_mnist.json kind=query arm=cubic tighten=True",
+   "recorded": 4.705808089008061,
+   "rerun": 4.705808089008061,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-d1-cubic",
+   "qid": "p49@0.03137254901960784",
+   "mode": "approx",
+   "source": "e9_mnist.json kind=query arm=cubic tighten=True",
+   "recorded": -0.16833938085590122,
+   "rerun": -0.16833938085590122,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-d1-pwl",
+   "qid": "p0@0.00392156862745098",
+   "mode": "approx",
+   "source": "e9_mnist.json kind=query arm=pwl tighten=True",
+   "recorded": 6.680900556784513,
+   "rerun": 6.680900556784513,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-d1-pwl",
+   "qid": "p0@0.01568627450980392",
+   "mode": "approx",
+   "source": "e9_mnist.json kind=query arm=pwl tighten=True",
+   "recorded": -5.45441352130476,
+   "rerun": -5.45441352130476,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-d1-pwl",
+   "qid": "p49@0.03137254901960784",
+   "mode": "approx",
+   "source": "e9_mnist.json kind=query arm=pwl tighten=True",
+   "recorded": -23.097760356683867,
+   "rerun": -23.097760356683867,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "fashion-fckan-cubic",
+   "qid": "p0@0.00392156862745098",
+   "mode": "approx",
+   "source": "e12a_fashion.json kind=query",
+   "recorded": 5.274470881915667,
+   "rerun": 5.274470881915667,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "fashion-fckan-cubic",
+   "qid": "p0@0.01568627450980392",
+   "mode": "approx",
+   "source": "e12a_fashion.json kind=query",
+   "recorded": -2.536118059936196,
+   "rerun": -2.536118059936196,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "fashion-fckan-cubic",
+   "qid": "p49@0.03137254901960784",
+   "mode": "approx",
+   "source": "e12a_fashion.json kind=query",
+   "recorded": -11.419047705539793,
+   "rerun": -11.419047705539793,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-depth2-cubic",
+   "qid": "p0@0.00392156862745098",
+   "mode": "approx",
+   "source": "e12b_depth2.json kind=query",
+   "recorded": 5.549170405644572,
+   "rerun": 5.549170405644572,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-depth2-cubic",
+   "qid": "p0@0.00784313725490196",
+   "mode": "approx",
+   "source": "e12b_depth2.json kind=query",
+   "recorded": 4.7975090800112685,
+   "rerun": 4.7975090800112685,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "mnist-depth2-cubic",
+   "qid": "p24@0.00784313725490196",
+   "mode": "approx",
+   "source": "e12b_depth2.json kind=query",
+   "recorded": 1.6993079759125638,
+   "rerun": 1.6993079759125638,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "magic-pwl",
+   "qid": "p20@0.01",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.3033836912817005,
+   "rerun": 0.3033836912817005,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "magic-pwl",
+   "qid": "p27@0.01",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.9540209637664248,
+   "rerun": 0.9540209637664248,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "magic-pwl",
+   "qid": "p34@0.01",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.18583493250773842,
+   "rerun": 0.18583493250773842,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "magic-cubic",
+   "qid": "p44@0.01",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.14389065587119187,
+   "rerun": 0.14389065587119187,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "magic-cubic",
+   "qid": "p49@0.01",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.20754474956543967,
+   "rerun": 0.20754474956543967,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "magic-cubic",
+   "qid": "p60@0.01",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=magic arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.027653786269144165,
+   "rerun": 0.027653786269144165,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "drybean-pwl",
+   "qid": "p9@0.01",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.160469086868968,
+   "rerun": 0.160469086868968,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "drybean-pwl",
+   "qid": "p8@0.02",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.2130974626704274,
+   "rerun": 0.2130974626704274,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "drybean-pwl",
+   "qid": "p10@0.02",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.3503507334719771,
+   "rerun": 0.3503507334719771,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "drybean-cubic",
+   "qid": "p9@0.02",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.27196245476875314,
+   "rerun": 0.27196245476875314,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "drybean-cubic",
+   "qid": "p73@0.02",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=drybean arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 0.07310541372263268,
+   "rerun": 0.07310541372263268,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "wdbc-pwl",
+   "qid": "p0@0.02",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 9.290818314751558,
+   "rerun": 9.290818314751558,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "wdbc-pwl",
+   "qid": "p1@0.02",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 11.63027232723235,
+   "rerun": 11.63027232723235,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "wdbc-pwl",
+   "qid": "p2@0.02",
+   "mode": "exact",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=pwl (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 10.379817790175085,
+   "rerun": 10.379817790175085,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "wdbc-cubic",
+   "qid": "p0@0.02",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 24.05411466558391,
+   "rerun": 24.05411466558391,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "wdbc-cubic",
+   "qid": "p1@0.02",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 10.581932754519856,
+   "rerun": 10.581932754519856,
+   "absdiff": 0.0,
+   "passed": true
+  },
+  {
+   "kind": "reference_rerun",
+   "name": "wdbc-cubic",
+   "qid": "p2@0.02",
+   "mode": "hybrid",
+   "source": "e12c_tabular.json kind=point dataset=wdbc arm=cubic (margin_at_cert where r_cert_pred is the query radius)",
+   "recorded": 18.503039342232515,
+   "rerun": 18.503039342232515,
+   "absdiff": 0.0,
+   "passed": true
+  }
+ ]
+}

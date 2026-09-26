@@ -1,0 +1,162 @@
+{
+ "schema": "kan-benchmark/v2",
+ "task": "cs5b-tab4",
+ "group": "gauss4",
+ "arm": "pwl",
+ "type": "cls",
+ "input_dim": 4,
+ "output_dim": 3,
+ "domain": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -1.0,
+   1.0
+  ]
+ ],
+ "normalisation": {
+  "input": {
+   "x_center": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_halfspan": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "formula": "u = (x - x_center) / x_halfspan; the network reads u"
+  },
+  "output": {
+   "mu": null,
+   "sd": null,
+   "formula": "logits, no output map"
+  }
+ },
+ "notes": "Release v2: every property carries its concrete query set -- the exact points, labels and radii (classification) or boxes, thresholds and output maps (regression) behind the paper's Table 2 -- and the input/output normalisation.",
+ "properties": [
+  {
+   "id": "local-robustness",
+   "kind": "robust",
+   "description": "For each query (x0 = points[q_point], eps = q_eps): argmax f is the clean prediction 'label' on every x with ||x - x0||_inf <= eps.",
+   "n_points": 40,
+   "n_queries": 120,
+   "radii": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "units": "normalised input units u",
+   "input_clip": null,
+   "label_rule": "label = argmax f(x0) (the network's clean prediction; every experiment verified the prediction); the ground truth is 'true_label'",
+   "point_selection": "CS5 (experiments/e5_cs5_tabular.py): default_rng(51).choice(300, 40) of the held-out split",
+   "queries_file": "cs5b-tab4-pwl_queries.npz",
+   "queries_arrays": {
+    "x0": "(P, n) float64 query centres (network input coordinates)",
+    "true_label": "(P,) int64 ground-truth class",
+    "label": "(P,) int64 property label = clean prediction",
+    "idx": "(P,) int64 index into the source split",
+    "q_point": "(Q,) int64 point of each query",
+    "q_eps": "(Q,) float64 L-inf radius of each query"
+   }
+  }
+ ],
+ "reference": {
+  "source": "results/e15_matrix.json kind=query|box",
+  "written": "2026-09-24 15:27",
+  "members": {
+   "crown": {
+    "ROBUST": 115,
+    "FALSIFIED": 4,
+    "UNKNOWN": 1,
+    "n": 120
+   },
+   "crown-best": {
+    "ROBUST": 115,
+    "FALSIFIED": 4,
+    "UNKNOWN": 1,
+    "n": 120
+   },
+   "crown-elide": {
+    "ROBUST": 115,
+    "FALSIFIED": 4,
+    "UNKNOWN": 1,
+    "n": 120
+   },
+   "crown-ibp": {
+    "ROBUST": 115,
+    "FALSIFIED": 4,
+    "UNKNOWN": 1,
+    "n": 120
+   },
+   "exact-milp": {
+    "ROBUST": 116,
+    "FALSIFIED": 4,
+    "n": 120
+   },
+   "ibp": {
+    "ROBUST": 111,
+    "FALSIFIED": 4,
+    "UNKNOWN": 5,
+    "n": 120
+   },
+   "ibp-elide": {
+    "ROBUST": 112,
+    "FALSIFIED": 4,
+    "UNKNOWN": 4,
+    "n": 120
+   },
+   "star-approx": {
+    "ROBUST": 115,
+    "FALSIFIED": 4,
+    "UNKNOWN": 1,
+    "n": 120
+   },
+   "star-exact": {
+    "ROBUST": 116,
+    "FALSIFIED": 4,
+    "n": 120
+   }
+  },
+  "arrays": "ref_<member>_verdict / ref_<member>_bound in cs5b-tab4-pwl_queries.npz, aligned with the query order (robustness) or the box order (box properties); bound = certified margin (robustness) or the certified value of the property's functional",
+  "semantics": "ROBUST/PROVED: certified; FALSIFIED: a counterexample re-executed on the network; UNKNOWN: neither"
+ },
+ "training": {
+  "seed": 0,
+  "train": 1.0,
+  "test": 0.06000000000000005
+ },
+ "layers": [
+  {
+   "n_in": 4,
+   "n_out": 6,
+   "grid_min": -3.0,
+   "grid_max": 3.0,
+   "num_cells": 8,
+   "degree": 1,
+   "use_base": false
+  },
+  {
+   "n_in": 6,
+   "n_out": 3,
+   "grid_min": -3.0,
+   "grid_max": 3.0,
+   "num_cells": 8,
+   "degree": 1,
+   "use_base": false
+  }
+ ]
+}

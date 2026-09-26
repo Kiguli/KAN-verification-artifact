@@ -1,0 +1,368 @@
+{
+ "schema": "kan-benchmark/v2",
+ "task": "cs3-lv",
+ "group": "lv",
+ "arm": "cubic",
+ "type": "reg",
+ "input_dim": 2,
+ "output_dim": 2,
+ "domain": [
+  [
+   0.04999999999999982,
+   4.0
+  ],
+  [
+   0.04999999999999982,
+   4.0
+  ]
+ ],
+ "normalisation": {
+  "input": {
+   "x_center": [
+    2.025,
+    2.025
+   ],
+   "x_halfspan": [
+    1.975,
+    1.975
+   ],
+   "formula": "u = (x - x_center) / x_halfspan; the network reads u"
+  },
+  "output": {
+   "mu": [
+    -1.0618924288217921,
+    -1.9762110544362577
+   ],
+   "sd": [
+    2.7937814903495672,
+    2.9558481486473926
+   ],
+   "formula": "y = mu + sd * z; z is the network output, y the physical quantity every threshold below is stated in"
+  }
+ },
+ "notes": "Release v2: every property carries its concrete query set -- the exact points, labels and radii (classification) or boxes, thresholds and output maps (regression) behind the paper's Table 2 -- and the input/output normalisation.",
+ "properties": [
+  {
+   "id": "R1",
+   "kind": "box",
+   "rule": "euler_in_T",
+   "threshold": null,
+   "output": null,
+   "description": "One explicit Euler step S(x) = x + dt N(x), dt = 0.01, of the learned Lotka-Volterra field maps the box [0.9,1.1]^2 into T = [0.85,1.15]^2 (physical units).",
+   "n_boxes": 1,
+   "box_units": "normalised network input u (see normalisation.input)",
+   "boxes": [
+    {
+     "idx": 0,
+     "lo": [
+      -0.5696202531645569,
+      -0.5696202531645569
+     ],
+     "hi": [
+      -0.4683544303797467,
+      -0.4683544303797467
+     ]
+    }
+   ],
+   "dt": 0.01,
+   "euler": "S(x) = x + dt * (mu + sd * z(u)), x = x_center + x_halfspan * u (physical)",
+   "target_T": {
+    "lo": [
+     0.85,
+     0.85
+    ],
+    "hi": [
+     1.15,
+     1.15
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "kind": "box",
+   "rule": "euler_prey_pos",
+   "threshold": 0.0,
+   "output": 0,
+   "description": "The Euler step keeps the prey population positive: inf S_0(x) > 0 on each of 20 boxes splitting [0.05,0.15] x [0.1,4.0] along y.",
+   "n_boxes": 20,
+   "box_units": "normalised network input u (see normalisation.input)",
+   "boxes": [
+    {
+     "idx": 0,
+     "lo": [
+      -0.9999999999999999,
+      -0.9746835443037973
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.8759493670886076
+     ]
+    },
+    {
+     "idx": 1,
+     "lo": [
+      -0.9999999999999999,
+      -0.8759493670886076
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.7772151898734176
+     ]
+    },
+    {
+     "idx": 2,
+     "lo": [
+      -0.9999999999999999,
+      -0.7772151898734176
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.6784810126582278
+     ]
+    },
+    {
+     "idx": 3,
+     "lo": [
+      -0.9999999999999999,
+      -0.6784810126582278
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.579746835443038
+     ]
+    },
+    {
+     "idx": 4,
+     "lo": [
+      -0.9999999999999999,
+      -0.579746835443038
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.48101265822784794
+     ]
+    },
+    {
+     "idx": 5,
+     "lo": [
+      -0.9999999999999999,
+      -0.48101265822784794
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.38227848101265816
+     ]
+    },
+    {
+     "idx": 6,
+     "lo": [
+      -0.9999999999999999,
+      -0.38227848101265816
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.28354430379746826
+     ]
+    },
+    {
+     "idx": 7,
+     "lo": [
+      -0.9999999999999999,
+      -0.28354430379746826
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.18481012658227836
+     ]
+    },
+    {
+     "idx": 8,
+     "lo": [
+      -0.9999999999999999,
+      -0.18481012658227836
+     ],
+     "hi": [
+      -0.9493670886075949,
+      -0.08607594936708846
+     ]
+    },
+    {
+     "idx": 9,
+     "lo": [
+      -0.9999999999999999,
+      -0.08607594936708846
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.012658227848101444
+     ]
+    },
+    {
+     "idx": 10,
+     "lo": [
+      -0.9999999999999999,
+      0.012658227848101444
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.11139240506329123
+     ]
+    },
+    {
+     "idx": 11,
+     "lo": [
+      -0.9999999999999999,
+      0.11139240506329123
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.21012658227848102
+     ]
+    },
+    {
+     "idx": 12,
+     "lo": [
+      -0.9999999999999999,
+      0.21012658227848102
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.30886075949367103
+     ]
+    },
+    {
+     "idx": 13,
+     "lo": [
+      -0.9999999999999999,
+      0.30886075949367103
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.4075949367088608
+     ]
+    },
+    {
+     "idx": 14,
+     "lo": [
+      -0.9999999999999999,
+      0.4075949367088608
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.5063291139240509
+     ]
+    },
+    {
+     "idx": 15,
+     "lo": [
+      -0.9999999999999999,
+      0.5063291139240509
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.6050632911392406
+     ]
+    },
+    {
+     "idx": 16,
+     "lo": [
+      -0.9999999999999999,
+      0.6050632911392406
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.7037974683544304
+     ]
+    },
+    {
+     "idx": 17,
+     "lo": [
+      -0.9999999999999999,
+      0.7037974683544304
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.8025316455696204
+     ]
+    },
+    {
+     "idx": 18,
+     "lo": [
+      -0.9999999999999999,
+      0.8025316455696204
+     ],
+     "hi": [
+      -0.9493670886075949,
+      0.9012658227848103
+     ]
+    },
+    {
+     "idx": 19,
+     "lo": [
+      -0.9999999999999999,
+      0.9012658227848103
+     ],
+     "hi": [
+      -0.9493670886075949,
+      1.0
+     ]
+    }
+   ],
+   "dt": 0.01,
+   "euler": "S(x) = x + dt * (mu + sd * z(u)), x = x_center + x_halfspan * u (physical)"
+  }
+ ],
+ "reference": {
+  "source": "results/e15_matrix.json kind=query|box",
+  "written": "2026-09-24 15:27",
+  "members": {
+   "crown": {
+    "PROVED": 21,
+    "n": 21
+   },
+   "ibp": {
+    "PROVED": 21,
+    "n": 21
+   },
+   "pwa-milp-K4": {
+    "PROVED": 21,
+    "n": 21
+   },
+   "star-approx": {
+    "PROVED": 21,
+    "n": 21
+   },
+   "star-hybrid": {
+    "PROVED": 21,
+    "n": 21
+   }
+  },
+  "arrays": "ref_<member>_verdict / ref_<member>_bound in cs3-lv-cubic_queries.npz (box instances: written here too), aligned with the query order (robustness) or the box order (box properties); bound = certified margin (robustness) or the certified value of the property's functional",
+  "semantics": "ROBUST/PROVED: certified; FALSIFIED: a counterexample re-executed on the network; UNKNOWN: neither"
+ },
+ "training": {
+  "seed": 0,
+  "train": 0.00338901037209578,
+  "test": 0.0034571283444367567
+ },
+ "layers": [
+  {
+   "n_in": 2,
+   "n_out": 10,
+   "grid_min": -1.6,
+   "grid_max": 1.6,
+   "num_cells": 5,
+   "degree": 3,
+   "use_base": true
+  },
+  {
+   "n_in": 10,
+   "n_out": 2,
+   "grid_min": -1.6,
+   "grid_max": 1.6,
+   "num_cells": 5,
+   "degree": 3,
+   "use_base": true
+  }
+ ]
+}

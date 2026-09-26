@@ -1,0 +1,1224 @@
+{
+ "meta": {
+  "script": "experiments/tab_e19.py",
+  "tables": [
+   "tab_native_crown.tex"
+  ],
+  "checks": {
+   "annulus/pwl/ceiling": true,
+   "annulus/pwl/star-exact = Table 2 = E19 table row": true,
+   "annulus/pwl/crown = Table 2 = E19 table row": true,
+   "annulus/pwl/alpha-crown = E19 table row": true,
+   "annulus/pwl/bab-beta-crown = E19 table row": true,
+   "annulus/cubic/ceiling": true,
+   "annulus/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "annulus/cubic/crown = Table 2 = E19 table row": true,
+   "annulus/cubic/alpha-crown = E19 table row": true,
+   "annulus/cubic/bab-beta-crown = E19 table row": true,
+   "moons/pwl/ceiling": true,
+   "moons/pwl/star-exact = Table 2 = E19 table row": true,
+   "moons/pwl/crown = Table 2 = E19 table row": true,
+   "moons/pwl/alpha-crown = E19 table row": true,
+   "moons/pwl/bab-beta-crown = E19 table row": true,
+   "moons/cubic/ceiling": true,
+   "moons/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "moons/cubic/crown = Table 2 = E19 table row": true,
+   "moons/cubic/alpha-crown = E19 table row": true,
+   "moons/cubic/bab-beta-crown = E19 table row": true,
+   "gauss4/pwl/ceiling": true,
+   "gauss4/pwl/star-exact = Table 2 = E19 table row": true,
+   "gauss4/pwl/crown = Table 2 = E19 table row": true,
+   "gauss4/pwl/alpha-crown = E19 table row": true,
+   "gauss4/pwl/bab-beta-crown = E19 table row": true,
+   "gauss4/cubic/ceiling": true,
+   "gauss4/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "gauss4/cubic/crown = Table 2 = E19 table row": true,
+   "gauss4/cubic/alpha-crown = E19 table row": true,
+   "gauss4/cubic/bab-beta-crown = E19 table row": true,
+   "uci/pwl/ceiling": true,
+   "uci/pwl/star-exact = Table 2 = E19 table row": true,
+   "uci/pwl/crown = Table 2 = E19 table row": true,
+   "uci/pwl/alpha-crown = E19 table row": true,
+   "uci/pwl/bab-beta-crown = E19 table row": true,
+   "uci/cubic/ceiling": true,
+   "uci/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "uci/cubic/crown = Table 2 = E19 table row": true,
+   "uci/cubic/alpha-crown = E19 table row": true,
+   "uci/cubic/bab-beta-crown = E19 table row": true,
+   "mnist-d1/pwl/ceiling": true,
+   "mnist-d1/pwl/star-exact = Table 2 = E19 table row": true,
+   "mnist-d1/pwl/crown = Table 2 = E19 table row": true,
+   "mnist-d1/pwl/alpha-crown = E19 table row": true,
+   "mnist-d1/pwl/bab-beta-crown = E19 table row": true,
+   "mnist-d1/cubic/ceiling": true,
+   "mnist-d1/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "mnist-d1/cubic/crown = Table 2 = E19 table row": true,
+   "mnist-d1/cubic/alpha-crown = E19 table row": true,
+   "mnist-d1/cubic/bab-beta-crown = E19 table row": true,
+   "fashion/cubic/ceiling": true,
+   "fashion/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "fashion/cubic/crown = Table 2 = E19 table row": true,
+   "fashion/cubic/alpha-crown = E19 table row": true,
+   "fashion/cubic/bab-beta-crown = E19 table row": true,
+   "mnist-d2/cubic/ceiling": true,
+   "mnist-d2/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "mnist-d2/cubic/crown = Table 2 = E19 table row": true,
+   "mnist-d2/cubic/alpha-crown = E19 table row": true,
+   "mnist-d2/cubic/bab-beta-crown = E19 table row": true,
+   "pendulum/pwl/ceiling": true,
+   "pendulum/pwl/star-exact = Table 2 = E19 table row": true,
+   "pendulum/pwl/crown = Table 2 = E19 table row": true,
+   "pendulum/pwl/alpha-crown = E19 table row": true,
+   "pendulum/pwl/bab-beta-crown = E19 table row": true,
+   "pendulum/cubic/ceiling": true,
+   "pendulum/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "pendulum/cubic/crown = Table 2 = E19 table row": true,
+   "pendulum/cubic/alpha-crown = E19 table row": true,
+   "pendulum/cubic/bab-beta-crown = E19 table row": true,
+   "pykan/pwl/ceiling": true,
+   "pykan/pwl/star-exact = Table 2 = E19 table row": true,
+   "pykan/pwl/crown = Table 2 = E19 table row": true,
+   "pykan/pwl/alpha-crown = E19 table row": true,
+   "pykan/pwl/bab-beta-crown = E19 table row": true,
+   "pykan/cubic/ceiling": true,
+   "pykan/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "pykan/cubic/crown = Table 2 = E19 table row": true,
+   "pykan/cubic/alpha-crown = E19 table row": true,
+   "pykan/cubic/bab-beta-crown = E19 table row": true,
+   "lv/pwl/ceiling": true,
+   "lv/pwl/star-exact = Table 2 = E19 table row": true,
+   "lv/pwl/crown = Table 2 = E19 table row": true,
+   "lv/pwl/alpha-crown = E19 table row": true,
+   "lv/pwl/bab-beta-crown = E19 table row": true,
+   "lv/cubic/ceiling": true,
+   "lv/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "lv/cubic/crown = Table 2 = E19 table row": true,
+   "lv/cubic/alpha-crown = E19 table row": true,
+   "lv/cubic/bab-beta-crown = E19 table row": true,
+   "feynman/pwl/ceiling": true,
+   "feynman/pwl/star-exact = Table 2 = E19 table row": true,
+   "feynman/pwl/crown = Table 2 = E19 table row": true,
+   "feynman/pwl/alpha-crown = E19 table row": true,
+   "feynman/pwl/bab-beta-crown = E19 table row": true,
+   "feynman/cubic/ceiling": true,
+   "feynman/cubic/star-hybrid = Table 2 = E19 table row": true,
+   "feynman/cubic/crown = Table 2 = E19 table row": true,
+   "feynman/cubic/alpha-crown = E19 table row": true,
+   "feynman/cubic/bab-beta-crown = E19 table row": true
+  },
+  "note": "every table cell: value, source file, row filter, field, reducer; the repeated Table 2 cells are cross-checked against results/tab_section6.json and the E19 kind=table rows"
+ },
+ "items": {
+  "native/annulus/N": {
+   "value": 660,
+   "source": "Table 2 cell bench/annulus/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/annulus/pwl/ceiling": {
+   "value": 440,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {e1-annulus-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/annulus/pwl/star": {
+   "value": 440,
+   "source": "Table 2 cell bench/annulus/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=annulus, arm=pwl].star-exact"
+  },
+  "native/annulus/pwl/crown": {
+   "value": 323,
+   "source": "Table 2 cell bench/annulus/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=annulus, arm=pwl].crown-best"
+  },
+  "native/annulus/pwl/alpha-crown": {
+   "value": 378,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={e1-annulus-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-pwl}, member=alpha-crown]"
+  },
+  "native/annulus/pwl/alpha-crown/median_secs": {
+   "value": 0.08044384996173903,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.08044384996173903,
+   "median_over_rows_not_falsified_by_attack": 0.08042285003466532
+  },
+  "native/annulus/pwl/bab-beta-crown": {
+   "value": 440,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={e1-annulus-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-pwl}, member=bab-beta-crown]"
+  },
+  "native/annulus/pwl/bab-beta-crown/median_secs": {
+   "value": 0.056829949957318604,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.056829949957318604,
+   "median_over_rows_not_falsified_by_attack": 0.07589695003116503
+  },
+  "native/annulus/cubic/ceiling": {
+   "value": 451,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {e1-annulus-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/annulus/cubic/star": {
+   "value": 450,
+   "source": "Table 2 cell bench/annulus/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=annulus, arm=cubic].star-hybrid"
+  },
+  "native/annulus/cubic/crown": {
+   "value": 423,
+   "source": "Table 2 cell bench/annulus/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=annulus, arm=cubic].crown-best"
+  },
+  "native/annulus/cubic/alpha-crown": {
+   "value": 444,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={e1-annulus-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-cubic}, member=alpha-crown]"
+  },
+  "native/annulus/cubic/alpha-crown/median_secs": {
+   "value": 0.09383545001037419,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.09383545001037419,
+   "median_over_rows_not_falsified_by_attack": 0.09379680000711232
+  },
+  "native/annulus/cubic/bab-beta-crown": {
+   "value": 451,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={e1-annulus-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-cubic}, member=bab-beta-crown]"
+  },
+  "native/annulus/cubic/bab-beta-crown/median_secs": {
+   "value": 0.0819846999947913,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={e1-annulus-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.0819846999947913,
+   "median_over_rows_not_falsified_by_attack": 0.09637859999202192
+  },
+  "native/moons/N": {
+   "value": 500,
+   "source": "Table 2 cell bench/moons/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/moons/pwl/ceiling": {
+   "value": 495,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5-moons-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/moons/pwl/star": {
+   "value": 495,
+   "source": "Table 2 cell bench/moons/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=moons, arm=pwl].star-exact"
+  },
+  "native/moons/pwl/crown": {
+   "value": 439,
+   "source": "Table 2 cell bench/moons/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=moons, arm=pwl].crown-best"
+  },
+  "native/moons/pwl/alpha-crown": {
+   "value": 489,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5-moons-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-pwl}, member=alpha-crown]"
+  },
+  "native/moons/pwl/alpha-crown/median_secs": {
+   "value": 0.0771356500335969,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.0771356500335969,
+   "median_over_rows_not_falsified_by_attack": 0.07711479999125004
+  },
+  "native/moons/pwl/bab-beta-crown": {
+   "value": 495,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5-moons-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-pwl}, member=bab-beta-crown]"
+  },
+  "native/moons/pwl/bab-beta-crown/median_secs": {
+   "value": 0.08114654995733872,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.08114654995733872,
+   "median_over_rows_not_falsified_by_attack": 0.0812586999963969
+  },
+  "native/moons/cubic/ceiling": {
+   "value": 491,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5-moons-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/moons/cubic/star": {
+   "value": 491,
+   "source": "Table 2 cell bench/moons/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=moons, arm=cubic].star-hybrid"
+  },
+  "native/moons/cubic/crown": {
+   "value": 487,
+   "source": "Table 2 cell bench/moons/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=moons, arm=cubic].crown-best"
+  },
+  "native/moons/cubic/alpha-crown": {
+   "value": 490,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5-moons-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-cubic}, member=alpha-crown]"
+  },
+  "native/moons/cubic/alpha-crown/median_secs": {
+   "value": 0.0972194000496529,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.0972194000496529,
+   "median_over_rows_not_falsified_by_attack": 0.0972194000496529
+  },
+  "native/moons/cubic/bab-beta-crown": {
+   "value": 491,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5-moons-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-cubic}, member=bab-beta-crown]"
+  },
+  "native/moons/cubic/bab-beta-crown/median_secs": {
+   "value": 0.08863494999241084,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5-moons-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.08863494999241084,
+   "median_over_rows_not_falsified_by_attack": 0.08877200004644692
+  },
+  "native/gauss4/N": {
+   "value": 120,
+   "source": "Table 2 cell bench/gauss4/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/gauss4/pwl/ceiling": {
+   "value": 116,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5b-tab4-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/gauss4/pwl/star": {
+   "value": 116,
+   "source": "Table 2 cell bench/gauss4/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=gauss4, arm=pwl].star-exact"
+  },
+  "native/gauss4/pwl/crown": {
+   "value": 115,
+   "source": "Table 2 cell bench/gauss4/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=gauss4, arm=pwl].crown-best"
+  },
+  "native/gauss4/pwl/alpha-crown": {
+   "value": 116,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5b-tab4-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-pwl}, member=alpha-crown]"
+  },
+  "native/gauss4/pwl/alpha-crown/median_secs": {
+   "value": 0.08377604995621368,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.08377604995621368,
+   "median_over_rows_not_falsified_by_attack": 0.08387089997995645
+  },
+  "native/gauss4/pwl/bab-beta-crown": {
+   "value": 116,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5b-tab4-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-pwl}, member=bab-beta-crown]"
+  },
+  "native/gauss4/pwl/bab-beta-crown/median_secs": {
+   "value": 0.07498169998871163,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.07498169998871163,
+   "median_over_rows_not_falsified_by_attack": 0.07531570002902299
+  },
+  "native/gauss4/cubic/ceiling": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5b-tab4-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/gauss4/cubic/star": {
+   "value": 115,
+   "source": "Table 2 cell bench/gauss4/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=gauss4, arm=cubic].star-hybrid"
+  },
+  "native/gauss4/cubic/crown": {
+   "value": 115,
+   "source": "Table 2 cell bench/gauss4/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=gauss4, arm=cubic].crown-best"
+  },
+  "native/gauss4/cubic/alpha-crown": {
+   "value": 115,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5b-tab4-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-cubic}, member=alpha-crown]"
+  },
+  "native/gauss4/cubic/alpha-crown/median_secs": {
+   "value": 0.12195700005395338,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.12195700005395338,
+   "median_over_rows_not_falsified_by_attack": 0.12195700005395338
+  },
+  "native/gauss4/cubic/bab-beta-crown": {
+   "value": 115,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs5b-tab4-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-cubic}, member=bab-beta-crown]"
+  },
+  "native/gauss4/cubic/bab-beta-crown/median_secs": {
+   "value": 0.10747500002617016,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={cs5b-tab4-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10747500002617016,
+   "median_over_rows_not_falsified_by_attack": 0.1079856000142172
+  },
+  "native/uci/N": {
+   "value": 480,
+   "source": "Table 2 cell bench/uci/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/uci/pwl/ceiling": {
+   "value": 422,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/uci/pwl/star": {
+   "value": 422,
+   "source": "Table 2 cell bench/uci/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=uci, arm=pwl].star-exact"
+  },
+  "native/uci/pwl/crown": {
+   "value": 393,
+   "source": "Table 2 cell bench/uci/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=uci, arm=pwl].crown-best"
+  },
+  "native/uci/pwl/alpha-crown": {
+   "value": 410,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={drybean-pwl,magic-pwl,wdbc-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={drybean-pwl,magic-pwl,wdbc-pwl}, member=alpha-crown]"
+  },
+  "native/uci/pwl/alpha-crown/median_secs": {
+   "value": 0.10867600003257394,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={drybean-pwl,magic-pwl,wdbc-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10682164994068444,
+   "median_over_rows_not_falsified_by_attack": 0.10860610008239746
+  },
+  "native/uci/pwl/bab-beta-crown": {
+   "value": 422,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={drybean-pwl,magic-pwl,wdbc-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={drybean-pwl,magic-pwl,wdbc-pwl}, member=bab-beta-crown]"
+  },
+  "native/uci/pwl/bab-beta-crown/median_secs": {
+   "value": 0.09618590003810823,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={drybean-pwl,magic-pwl,wdbc-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.09609544998966157,
+   "median_over_rows_not_falsified_by_attack": 0.09890029998496175
+  },
+  "native/uci/cubic/ceiling": {
+   "value": 462,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/uci/cubic/star": {
+   "value": 456,
+   "source": "Table 2 cell bench/uci/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=uci, arm=cubic].star-hybrid"
+  },
+  "native/uci/cubic/crown": {
+   "value": 455,
+   "source": "Table 2 cell bench/uci/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=uci, arm=cubic].crown-best"
+  },
+  "native/uci/cubic/alpha-crown": {
+   "value": 458,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={drybean-cubic,magic-cubic,wdbc-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={drybean-cubic,magic-cubic,wdbc-cubic}, member=alpha-crown]"
+  },
+  "native/uci/cubic/alpha-crown/median_secs": {
+   "value": 0.2736524499487132,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={drybean-cubic,magic-cubic,wdbc-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.2736524499487132,
+   "median_over_rows_not_falsified_by_attack": 0.2736524499487132
+  },
+  "native/uci/cubic/bab-beta-crown": {
+   "value": 462,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={drybean-cubic,magic-cubic,wdbc-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={drybean-cubic,magic-cubic,wdbc-cubic}, member=bab-beta-crown]"
+  },
+  "native/uci/cubic/bab-beta-crown/median_secs": {
+   "value": 0.20478004997130483,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={drybean-cubic,magic-cubic,wdbc-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.20457184995757416,
+   "median_over_rows_not_falsified_by_attack": 0.2084063999936916
+  },
+  "native/mnist-d1/N": {
+   "value": 200,
+   "source": "Table 2 cell bench/mnist-d1/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/mnist-d1/pwl/ceiling": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-d1-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/mnist-d1/pwl/star": {
+   "value": "x",
+   "source": "Table 2 cell bench/mnist-d1/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=mnist-d1, arm=pwl].star-exact"
+  },
+  "native/mnist-d1/pwl/crown": {
+   "value": 57,
+   "source": "Table 2 cell bench/mnist-d1/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=mnist-d1, arm=pwl].crown-best"
+  },
+  "native/mnist-d1/pwl/alpha-crown": {
+   "value": 57,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={mnist-d1-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-pwl}, member=alpha-crown]"
+  },
+  "native/mnist-d1/pwl/alpha-crown/median_secs": {
+   "value": 1.6644953000359237,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 1.6644953000359237,
+   "median_over_rows_not_falsified_by_attack": 1.6644953000359237
+  },
+  "native/mnist-d1/pwl/bab-beta-crown": {
+   "value": 57,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={mnist-d1-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-pwl}, member=bab-beta-crown]"
+  },
+  "native/mnist-d1/pwl/bab-beta-crown/median_secs": {
+   "value": 0.00033820001408457756,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.00033820001408457756,
+   "median_over_rows_not_falsified_by_attack": 1.761994899949059
+  },
+  "native/mnist-d1/cubic/ceiling": {
+   "value": 130,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-d1-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/mnist-d1/cubic/star": {
+   "value": "x",
+   "source": "Table 2 cell bench/mnist-d1/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=mnist-d1, arm=cubic].star-hybrid"
+  },
+  "native/mnist-d1/cubic/crown": {
+   "value": 129,
+   "source": "Table 2 cell bench/mnist-d1/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=mnist-d1, arm=cubic].crown-best"
+  },
+  "native/mnist-d1/cubic/alpha-crown": {
+   "value": 130,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={mnist-d1-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-cubic}, member=alpha-crown]"
+  },
+  "native/mnist-d1/cubic/alpha-crown/median_secs": {
+   "value": 6.46014339994872,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 6.46014339994872,
+   "median_over_rows_not_falsified_by_attack": 6.46014339994872
+  },
+  "native/mnist-d1/cubic/bab-beta-crown": {
+   "value": 130,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={mnist-d1-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-cubic}, member=bab-beta-crown]"
+  },
+  "native/mnist-d1/cubic/bab-beta-crown/median_secs": {
+   "value": 6.945752400031779,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={mnist-d1-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 6.945752400031779,
+   "median_over_rows_not_falsified_by_attack": 7.163353100011591
+  },
+  "native/fashion/N": {
+   "value": 200,
+   "source": "Table 2 cell bench/fashion/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/fashion/cubic/ceiling": {
+   "value": 98,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {fashion-fckan-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/fashion/cubic/star": {
+   "value": "x",
+   "source": "Table 2 cell bench/fashion/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=fashion, arm=cubic].star-hybrid"
+  },
+  "native/fashion/cubic/crown": {
+   "value": 98,
+   "source": "Table 2 cell bench/fashion/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=fashion, arm=cubic].crown-best"
+  },
+  "native/fashion/cubic/alpha-crown": {
+   "value": 98,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={fashion-fckan-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={fashion-fckan-cubic}, member=alpha-crown]"
+  },
+  "native/fashion/cubic/alpha-crown/median_secs": {
+   "value": 6.289560150005855,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={fashion-fckan-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 6.289560150005855,
+   "median_over_rows_not_falsified_by_attack": 6.289560150005855
+  },
+  "native/fashion/cubic/bab-beta-crown": {
+   "value": 98,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={fashion-fckan-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={fashion-fckan-cubic}, member=bab-beta-crown]"
+  },
+  "native/fashion/cubic/bab-beta-crown/median_secs": {
+   "value": 0.0009100500028580427,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={fashion-fckan-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.0009100500028580427,
+   "median_over_rows_not_falsified_by_attack": 6.88576659996761
+  },
+  "native/mnist-d2/N": {
+   "value": 50,
+   "source": "Table 2 cell bench/mnist-d2/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/mnist-d2/cubic/ceiling": {
+   "value": 47,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-depth2-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/mnist-d2/cubic/star": {
+   "value": "x",
+   "source": "Table 2 cell bench/mnist-d2/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=mnist-d2, arm=cubic].star-hybrid"
+  },
+  "native/mnist-d2/cubic/crown": {
+   "value": 47,
+   "source": "Table 2 cell bench/mnist-d2/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=mnist-d2, arm=cubic].crown-best"
+  },
+  "native/mnist-d2/cubic/alpha-crown": {
+   "value": 47,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={mnist-depth2-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 50,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={mnist-depth2-cubic}, member=alpha-crown]"
+  },
+  "native/mnist-d2/cubic/alpha-crown/median_secs": {
+   "value": 136.43685560004087,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={mnist-depth2-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 136.43685560004087,
+   "median_over_rows_not_falsified_by_attack": 136.43685560004087
+  },
+  "native/mnist-d2/cubic/bab-beta-crown": {
+   "value": 47,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={mnist-depth2-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 50,
+   "check_rows": "results/e19_native_crown.json rows[kind=query, instance={mnist-depth2-cubic}, member=bab-beta-crown]"
+  },
+  "native/mnist-d2/cubic/bab-beta-crown/median_secs": {
+   "value": 124.67644299991662,
+   "source": "results/e19_native_crown.json rows[kind=query, instance={mnist-depth2-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 124.67644299991662,
+   "median_over_rows_not_falsified_by_attack": 124.69841479999013
+  },
+  "native/pendulum/N": {
+   "value": 129,
+   "source": "Table 2 cell bench/pendulum/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/pendulum/pwl/ceiling": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/pendulum/pwl/star": {
+   "value": 129,
+   "source": "Table 2 cell bench/pendulum/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pendulum, arm=pwl].star-exact"
+  },
+  "native/pendulum/pwl/crown": {
+   "value": 127,
+   "source": "Table 2 cell bench/pendulum/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pendulum, arm=pwl].crown-best"
+  },
+  "native/pendulum/pwl/alpha-crown": {
+   "value": 128,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs1-barrier-pwl,cs1-ctrl-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-pwl,cs1-ctrl-pwl}, member=alpha-crown]"
+  },
+  "native/pendulum/pwl/alpha-crown/median_secs": {
+   "value": 0.09620930009987205,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-pwl,cs1-ctrl-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.09915339996223338,
+   "median_over_rows_not_falsified_by_attack": 0.09620930009987205
+  },
+  "native/pendulum/pwl/bab-beta-crown": {
+   "value": 129,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs1-barrier-pwl,cs1-ctrl-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-pwl,cs1-ctrl-pwl}, member=bab-beta-crown]"
+  },
+  "native/pendulum/pwl/bab-beta-crown/median_secs": {
+   "value": 0.1679576999740675,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-pwl,cs1-ctrl-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.17721430005622096,
+   "median_over_rows_not_falsified_by_attack": 0.1679576999740675
+  },
+  "native/pendulum/cubic/ceiling": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/pendulum/cubic/star": {
+   "value": 129,
+   "source": "Table 2 cell bench/pendulum/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pendulum, arm=cubic].star-hybrid"
+  },
+  "native/pendulum/cubic/crown": {
+   "value": 129,
+   "source": "Table 2 cell bench/pendulum/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pendulum, arm=cubic].crown-best"
+  },
+  "native/pendulum/cubic/alpha-crown": {
+   "value": 129,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs1-barrier-cubic,cs1-ctrl-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-cubic,cs1-ctrl-cubic}, member=alpha-crown]"
+  },
+  "native/pendulum/cubic/alpha-crown/median_secs": {
+   "value": 0.10723949992097914,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-cubic,cs1-ctrl-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10755487493588589,
+   "median_over_rows_not_falsified_by_attack": 0.10723949992097914
+  },
+  "native/pendulum/cubic/bab-beta-crown": {
+   "value": 129,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs1-barrier-cubic,cs1-ctrl-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-cubic,cs1-ctrl-cubic}, member=bab-beta-crown]"
+  },
+  "native/pendulum/cubic/bab-beta-crown/median_secs": {
+   "value": 0.20375580003019422,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs1-barrier-cubic,cs1-ctrl-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.20889435001299717,
+   "median_over_rows_not_falsified_by_attack": 0.20375580003019422
+  },
+  "native/pykan/N": {
+   "value": 36,
+   "source": "Table 2 cell bench/pykan/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/pykan/pwl/ceiling": {
+   "value": null,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs2-toy-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/pykan/pwl/star": {
+   "value": 1.0005739619364897,
+   "source": "Table 2 cell bench/pykan/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pykan, arm=pwl].star-exact"
+  },
+  "native/pykan/pwl/crown": {
+   "value": 1.4728195738583252,
+   "source": "Table 2 cell bench/pykan/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pykan, arm=pwl].crown-best"
+  },
+  "native/pykan/pwl/alpha-crown": {
+   "value": 1.1073972944172277,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs2-toy-pwl}, member=alpha-crown]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-pwl}, member=alpha-crown]"
+  },
+  "native/pykan/pwl/alpha-crown/median_secs": {
+   "value": 0.10870184999657795,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10870184999657795,
+   "median_over_rows_not_falsified_by_attack": 0.10870184999657795
+  },
+  "native/pykan/pwl/bab-beta-crown": {
+   "value": 1.0015729679279881,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs2-toy-pwl}, member=bab-beta-crown]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-pwl}, member=bab-beta-crown]"
+  },
+  "native/pykan/pwl/bab-beta-crown/median_secs": {
+   "value": 1.2293883499805816,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 1.2293883499805816,
+   "median_over_rows_not_falsified_by_attack": 1.2293883499805816
+  },
+  "native/pykan/pwl/bab-beta-crown/timed_out": {
+   "value": 9,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs2-toy-pwl}, member=bab-beta-crown]",
+   "field": "n_timed_out",
+   "reducer": "sum",
+   "of": 36
+  },
+  "native/pykan/cubic/ceiling": {
+   "value": null,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs2-toy-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/pykan/cubic/star": {
+   "value": 1.0694696620759916,
+   "source": "Table 2 cell bench/pykan/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pykan, arm=cubic].star-hybrid"
+  },
+  "native/pykan/cubic/crown": {
+   "value": 1.3126517329465492,
+   "source": "Table 2 cell bench/pykan/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=pykan, arm=cubic].crown-best"
+  },
+  "native/pykan/cubic/alpha-crown": {
+   "value": 1.0774329565725547,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs2-toy-cubic}, member=alpha-crown]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-cubic}, member=alpha-crown]"
+  },
+  "native/pykan/cubic/alpha-crown/median_secs": {
+   "value": 0.10772089997772127,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10772089997772127,
+   "median_over_rows_not_falsified_by_attack": 0.10772089997772127
+  },
+  "native/pykan/cubic/bab-beta-crown": {
+   "value": 1.0013186138507526,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs2-toy-cubic}, member=bab-beta-crown]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-cubic}, member=bab-beta-crown]"
+  },
+  "native/pykan/cubic/bab-beta-crown/median_secs": {
+   "value": 0.9225493500125594,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs2-toy-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.9225493500125594,
+   "median_over_rows_not_falsified_by_attack": 0.9225493500125594
+  },
+  "native/lv/N": {
+   "value": 21,
+   "source": "Table 2 cell bench/lv/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/lv/pwl/ceiling": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs3-lv-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/lv/pwl/star": {
+   "value": 21,
+   "source": "Table 2 cell bench/lv/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=lv, arm=pwl].star-exact"
+  },
+  "native/lv/pwl/crown": {
+   "value": 21,
+   "source": "Table 2 cell bench/lv/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=lv, arm=pwl].crown-best"
+  },
+  "native/lv/pwl/alpha-crown": {
+   "value": 21,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs3-lv-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-pwl}, member=alpha-crown]"
+  },
+  "native/lv/pwl/alpha-crown/median_secs": {
+   "value": 0.09647300001233816,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.09647300001233816,
+   "median_over_rows_not_falsified_by_attack": 0.09647300001233816
+  },
+  "native/lv/pwl/bab-beta-crown": {
+   "value": 21,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs3-lv-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-pwl}, member=bab-beta-crown]"
+  },
+  "native/lv/pwl/bab-beta-crown/median_secs": {
+   "value": 0.15643450000789016,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.15643450000789016,
+   "median_over_rows_not_falsified_by_attack": 0.15643450000789016
+  },
+  "native/lv/cubic/ceiling": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs3-lv-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/lv/cubic/star": {
+   "value": 21,
+   "source": "Table 2 cell bench/lv/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=lv, arm=cubic].star-hybrid"
+  },
+  "native/lv/cubic/crown": {
+   "value": 21,
+   "source": "Table 2 cell bench/lv/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=lv, arm=cubic].crown-best"
+  },
+  "native/lv/cubic/alpha-crown": {
+   "value": 21,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs3-lv-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-cubic}, member=alpha-crown]"
+  },
+  "native/lv/cubic/alpha-crown/median_secs": {
+   "value": 0.12711769994348288,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.12711769994348288,
+   "median_over_rows_not_falsified_by_attack": 0.12711769994348288
+  },
+  "native/lv/cubic/bab-beta-crown": {
+   "value": 21,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs3-lv-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-cubic}, member=bab-beta-crown]"
+  },
+  "native/lv/cubic/bab-beta-crown/median_secs": {
+   "value": 0.25792090001050383,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs3-lv-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.25792090001050383,
+   "median_over_rows_not_falsified_by_attack": 0.25792090001050383
+  },
+  "native/feynman/N": {
+   "value": 64,
+   "source": "Table 2 cell bench/feynman/N (results/tab_section6.json; results/e15_matrix.json rows[kind=pooled_f])"
+  },
+  "native/feynman/pwl/ceiling": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs4-feynman-pwl}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/feynman/pwl/star": {
+   "value": 64,
+   "source": "Table 2 cell bench/feynman/pwl/star-exact (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=feynman, arm=pwl].star-exact"
+  },
+  "native/feynman/pwl/crown": {
+   "value": 63,
+   "source": "Table 2 cell bench/feynman/pwl/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=feynman, arm=pwl].crown-best"
+  },
+  "native/feynman/pwl/alpha-crown": {
+   "value": 64,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs4-feynman-pwl}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-pwl}, member=alpha-crown]"
+  },
+  "native/feynman/pwl/alpha-crown/median_secs": {
+   "value": 0.10234080004738644,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-pwl}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10234080004738644,
+   "median_over_rows_not_falsified_by_attack": 0.10234080004738644
+  },
+  "native/feynman/pwl/bab-beta-crown": {
+   "value": 64,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs4-feynman-pwl}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-pwl}, member=bab-beta-crown]"
+  },
+  "native/feynman/pwl/bab-beta-crown/median_secs": {
+   "value": 0.23426694999216124,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-pwl}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.23426694999216124,
+   "median_over_rows_not_falsified_by_attack": 0.23426694999216124
+  },
+  "native/feynman/cubic/ceiling": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs4-feynman-cubic}]",
+   "field": "n - pooled_f",
+   "note": "Table 2's # minus its F; equals E19 rows[kind=table].ceiling"
+  },
+  "native/feynman/cubic/star": {
+   "value": 64,
+   "source": "Table 2 cell bench/feynman/cubic/star-hybrid (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=feynman, arm=cubic].star-hybrid"
+  },
+  "native/feynman/cubic/crown": {
+   "value": 60,
+   "source": "Table 2 cell bench/feynman/cubic/crown (results/tab_section6.json)",
+   "note": "cross-checked against e19_native_crown.json rows[kind=table, group=feynman, arm=cubic].crown-best"
+  },
+  "native/feynman/cubic/alpha-crown": {
+   "value": 64,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs4-feynman-cubic}, member=alpha-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-cubic}, member=alpha-crown]"
+  },
+  "native/feynman/cubic/alpha-crown/median_secs": {
+   "value": 0.10143859998788685,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-cubic}, member=alpha-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.10143859998788685,
+   "median_over_rows_not_falsified_by_attack": 0.10143859998788685
+  },
+  "native/feynman/cubic/bab-beta-crown": {
+   "value": 64,
+   "source": "results/e19_native_crown.json rows[kind=agg, instance={cs4-feynman-cubic}, member=bab-beta-crown]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "check_rows": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-cubic}, member=bab-beta-crown]"
+  },
+  "native/feynman/cubic/bab-beta-crown/median_secs": {
+   "value": 0.22458519996143878,
+   "source": "results/e19_native_crown.json rows[kind=box, instance={cs4-feynman-cubic}, member=bab-beta-crown]",
+   "field": "secs",
+   "reducer": "median over the rows (pooled over instances)",
+   "timing": "E19, parallel load",
+   "e19_table_row_median_of_instance_medians": 0.22458519996143878,
+   "median_over_rows_not_falsified_by_attack": 0.22458519996143878
+  },
+  "native/caption/secs/small/alpha-crown": {
+   "value": {
+    "lo": 0.0771356500335969,
+    "hi": 0.2736524499487132
+   },
+   "source": "the table's secs values of rows annulus,moons,gauss4,uci",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians"
+  },
+  "native/caption/secs/small/bab-beta-crown": {
+   "value": {
+    "lo": 0.07531570002902299,
+    "hi": 0.2084063999936916
+   },
+   "source": "the table's secs_na values of rows annulus,moons,gauss4,uci",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians over the queries/boxes with witness_source != attack"
+  },
+  "native/caption/secs/784-depth1/alpha-crown": {
+   "value": {
+    "lo": 1.6644953000359237,
+    "hi": 6.46014339994872
+   },
+   "source": "the table's secs values of rows mnist-d1,fashion",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians"
+  },
+  "native/caption/secs/784-depth1/bab-beta-crown": {
+   "value": {
+    "lo": 1.761994899949059,
+    "hi": 7.163353100011591
+   },
+   "source": "the table's secs_na values of rows mnist-d1,fashion",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians over the queries/boxes with witness_source != attack"
+  },
+  "native/caption/secs/784-depth2/alpha-crown": {
+   "value": {
+    "lo": 136.43685560004087,
+    "hi": 136.43685560004087
+   },
+   "source": "the table's secs values of rows mnist-d2",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians"
+  },
+  "native/caption/secs/784-depth2/bab-beta-crown": {
+   "value": {
+    "lo": 124.69841479999013,
+    "hi": 124.69841479999013
+   },
+   "source": "the table's secs_na values of rows mnist-d2",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians over the queries/boxes with witness_source != attack"
+  },
+  "native/caption/secs/case-studies/alpha-crown": {
+   "value": {
+    "lo": 0.09620930009987205,
+    "hi": 0.12711769994348288
+   },
+   "source": "the table's secs values of rows pendulum,pykan,lv,feynman",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians"
+  },
+  "native/caption/secs/case-studies/bab-beta-crown": {
+   "value": {
+    "lo": 0.15643450000789016,
+    "hi": 1.2293883499805816
+   },
+   "source": "the table's secs_na values of rows pendulum,pykan,lv,feynman",
+   "reducer": "min and max over the rows' degree-1 and degree-3 medians over the queries/boxes with witness_source != attack"
+  }
+ }
+}

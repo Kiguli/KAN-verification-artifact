@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kanverify"
+version = "0.1.0"
+description = "Star-set reachability and formal verification for Kolmogorov-Arnold Networks"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "matplotlib>=3.5"]
+
+[tool.setuptools]
+packages = ["kanverify"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

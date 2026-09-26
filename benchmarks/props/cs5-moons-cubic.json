@@ -1,0 +1,152 @@
+{
+ "schema": "kan-benchmark/v2",
+ "task": "cs5-moons",
+ "group": "moons",
+ "arm": "cubic",
+ "type": "cls",
+ "input_dim": 2,
+ "output_dim": 2,
+ "domain": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -1.0,
+   1.0
+  ]
+ ],
+ "normalisation": {
+  "input": {
+   "x_center": [
+    0.0,
+    0.0
+   ],
+   "x_halfspan": [
+    1.0,
+    1.0
+   ],
+   "formula": "u = (x - x_center) / x_halfspan; the network reads u"
+  },
+  "output": {
+   "mu": null,
+   "sd": null,
+   "formula": "logits, no output map"
+  }
+ },
+ "notes": "Release v2: every property carries its concrete query set -- the exact points, labels and radii (classification) or boxes, thresholds and output maps (regression) behind the paper's Table 2 -- and the input/output normalisation.",
+ "properties": [
+  {
+   "id": "local-robustness",
+   "kind": "robust",
+   "description": "For each query (x0 = points[q_point], eps = q_eps): argmax f is the clean prediction 'label' on every x with ||x - x0||_inf <= eps.",
+   "n_points": 100,
+   "n_queries": 500,
+   "radii": [
+    0.02,
+    0.05,
+    0.1,
+    0.15,
+    0.2
+   ],
+   "units": "normalised input units u",
+   "input_clip": null,
+   "label_rule": "label = argmax f(x0) (the network's clean prediction; every experiment verified the prediction); the ground truth is 'true_label'",
+   "point_selection": "CS5 (experiments/e5_cs5_tabular.py): default_rng(50).choice(400, 100) of the held-out split",
+   "queries_file": "cs5-moons-cubic_queries.npz",
+   "queries_arrays": {
+    "x0": "(P, n) float64 query centres (network input coordinates)",
+    "true_label": "(P,) int64 ground-truth class",
+    "label": "(P,) int64 property label = clean prediction",
+    "idx": "(P,) int64 index into the source split",
+    "q_point": "(Q,) int64 point of each query",
+    "q_eps": "(Q,) float64 L-inf radius of each query"
+   }
+  }
+ ],
+ "reference": {
+  "source": "results/e15_matrix.json kind=query|box",
+  "written": "2026-09-24 15:27",
+  "members": {
+   "crown": {
+    "ROBUST": 487,
+    "FALSIFIED": 9,
+    "UNKNOWN": 4,
+    "n": 500
+   },
+   "crown-best": {
+    "ROBUST": 487,
+    "FALSIFIED": 9,
+    "UNKNOWN": 4,
+    "n": 500
+   },
+   "crown-elide": {
+    "ROBUST": 487,
+    "FALSIFIED": 9,
+    "UNKNOWN": 4,
+    "n": 500
+   },
+   "crown-ibp": {
+    "ROBUST": 487,
+    "FALSIFIED": 9,
+    "UNKNOWN": 4,
+    "n": 500
+   },
+   "ibp": {
+    "ROBUST": 483,
+    "FALSIFIED": 9,
+    "UNKNOWN": 8,
+    "n": 500
+   },
+   "ibp-elide": {
+    "ROBUST": 483,
+    "FALSIFIED": 9,
+    "UNKNOWN": 8,
+    "n": 500
+   },
+   "pwa-milp-K4": {
+    "ROBUST": 491,
+    "FALSIFIED": 9,
+    "n": 500
+   },
+   "star-approx": {
+    "ROBUST": 489,
+    "FALSIFIED": 9,
+    "UNKNOWN": 2,
+    "n": 500
+   },
+   "star-hybrid": {
+    "ROBUST": 491,
+    "FALSIFIED": 9,
+    "n": 500
+   }
+  },
+  "arrays": "ref_<member>_verdict / ref_<member>_bound in cs5-moons-cubic_queries.npz, aligned with the query order (robustness) or the box order (box properties); bound = certified margin (robustness) or the certified value of the property's functional",
+  "semantics": "ROBUST/PROVED: certified; FALSIFIED: a counterexample re-executed on the network; UNKNOWN: neither"
+ },
+ "training": {
+  "seed": 0,
+  "train": 1.0,
+  "test": 0.0
+ },
+ "layers": [
+  {
+   "n_in": 2,
+   "n_out": 8,
+   "grid_min": -2.4,
+   "grid_max": 2.4,
+   "num_cells": 5,
+   "degree": 3,
+   "use_base": true
+  },
+  {
+   "n_in": 8,
+   "n_out": 2,
+   "grid_min": -2.4,
+   "grid_max": 2.4,
+   "num_cells": 5,
+   "degree": 3,
+   "use_base": true
+  }
+ ]
+}

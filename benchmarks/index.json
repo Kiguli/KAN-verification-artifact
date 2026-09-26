@@ -1,0 +1,368 @@
+{
+ "schema": "kan-benchmark/v2",
+ "version": 2,
+ "n_instances": 26,
+ "instances": [
+  {
+   "name": "e1-annulus-pwl",
+   "widths": [
+    2,
+    6,
+    2
+   ],
+   "params": 120,
+   "group": "case-study",
+   "table_group": "annulus",
+   "arm": "pwl",
+   "n_queries": 660,
+   "weights_sha256": "2a92ba4c779d57c93c9ac801a5004a7ce428e6f5bd7efba5d34b7ad535b4b56e"
+  },
+  {
+   "name": "e1-annulus-cubic",
+   "widths": [
+    2,
+    6,
+    2
+   ],
+   "params": 192,
+   "group": "case-study",
+   "table_group": "annulus",
+   "arm": "cubic",
+   "n_queries": 660,
+   "weights_sha256": "26b4409f8010a8bfba4bc5745b270680daff406c3da2dfddd03220576d0aa08a"
+  },
+  {
+   "name": "cs1-barrier-pwl",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 255,
+   "group": "case-study",
+   "table_group": "pendulum",
+   "arm": "pwl",
+   "n_queries": 65,
+   "weights_sha256": "74d2d9f71557bfe2b8f2c3f44eb2d45544936c6aab575eec432d3b5488aff58b"
+  },
+  {
+   "name": "cs1-barrier-cubic",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 135,
+   "group": "case-study",
+   "table_group": "pendulum",
+   "arm": "cubic",
+   "n_queries": 65,
+   "weights_sha256": "f22c9f89ed76d47eee6ed983eac4ded8c7062556ecf9158e85e1d71e22c3f62d"
+  },
+  {
+   "name": "cs1-ctrl-pwl",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 255,
+   "group": "case-study",
+   "table_group": "pendulum",
+   "arm": "pwl",
+   "n_queries": 64,
+   "weights_sha256": "f75817ba3e87fea9dd42715e837580e77afb01237d5e57f9c4195aaf7bcd9f67"
+  },
+  {
+   "name": "cs1-ctrl-cubic",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 135,
+   "group": "case-study",
+   "table_group": "pendulum",
+   "arm": "cubic",
+   "n_queries": 64,
+   "weights_sha256": "b14555d32bfa062878014a52fdb2b4f57d3e5edbdb084f000fcefe48bbbc4a1d"
+  },
+  {
+   "name": "cs2-toy-pwl",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 255,
+   "group": "case-study",
+   "table_group": "pykan",
+   "arm": "pwl",
+   "n_queries": 36,
+   "weights_sha256": "7c10228d294d3fbf64ab03c349840026fd4ab682c1058dadb48216ea426189cf"
+  },
+  {
+   "name": "cs2-toy-cubic",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 135,
+   "group": "case-study",
+   "table_group": "pykan",
+   "arm": "cubic",
+   "n_queries": 36,
+   "weights_sha256": "a336295706dcb8ac5fa069191982103e03da5e0b07428d59370d6059b4b7a745"
+  },
+  {
+   "name": "cs3-lv-pwl",
+   "widths": [
+    2,
+    10,
+    2
+   ],
+   "params": 680,
+   "group": "case-study",
+   "table_group": "lv",
+   "arm": "pwl",
+   "n_queries": 21,
+   "weights_sha256": "5886c0afebef8e771445d3f824f8e8ffca7dd6054f754c1c890f380ddfd24d6e"
+  },
+  {
+   "name": "cs3-lv-cubic",
+   "widths": [
+    2,
+    10,
+    2
+   ],
+   "params": 360,
+   "group": "case-study",
+   "table_group": "lv",
+   "arm": "cubic",
+   "n_queries": 21,
+   "weights_sha256": "a6939763435612d200bfba08fa27f81f55b2c68f7194dae354682175b9f12db6"
+  },
+  {
+   "name": "cs4-feynman-pwl",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 255,
+   "group": "case-study",
+   "table_group": "feynman",
+   "arm": "pwl",
+   "n_queries": 64,
+   "weights_sha256": "cafecfc35fff0858323b4b6e5d5c89ceb5908125e97dcdb61f4eeab5611c117d"
+  },
+  {
+   "name": "cs4-feynman-cubic",
+   "widths": [
+    2,
+    5,
+    1
+   ],
+   "params": 135,
+   "group": "case-study",
+   "table_group": "feynman",
+   "arm": "cubic",
+   "n_queries": 64,
+   "weights_sha256": "4469231a069f4a8b9a16001eea96274eede453fa93129cf67430cb7f5f24487e"
+  },
+  {
+   "name": "cs5-moons-pwl",
+   "widths": [
+    2,
+    8,
+    2
+   ],
+   "params": 288,
+   "group": "case-study",
+   "table_group": "moons",
+   "arm": "pwl",
+   "n_queries": 500,
+   "weights_sha256": "92ef2015977d3822c3d8d4cf9d49fb7ef116232755f323c34a20e792d4f8cc75"
+  },
+  {
+   "name": "cs5-moons-cubic",
+   "widths": [
+    2,
+    8,
+    2
+   ],
+   "params": 288,
+   "group": "case-study",
+   "table_group": "moons",
+   "arm": "cubic",
+   "n_queries": 500,
+   "weights_sha256": "2ba5a2a6f010503ce308e8c0e548e5dd177df14eb6d91a7a37951d215c3a3390"
+  },
+  {
+   "name": "cs5b-tab4-pwl",
+   "widths": [
+    4,
+    6,
+    3
+   ],
+   "params": 378,
+   "group": "case-study",
+   "table_group": "gauss4",
+   "arm": "pwl",
+   "n_queries": 120,
+   "weights_sha256": "4a60ab820c85314c5edc2118075b92c50d4c4deecb48aa50b349519d4dbc3bb6"
+  },
+  {
+   "name": "cs5b-tab4-cubic",
+   "widths": [
+    4,
+    6,
+    3
+   ],
+   "params": 378,
+   "group": "case-study",
+   "table_group": "gauss4",
+   "arm": "cubic",
+   "n_queries": 120,
+   "weights_sha256": "64b9291585f79076848bccdaab8f3ae2511e7adbaf90f9def64a918d388673a9"
+  },
+  {
+   "name": "mnist-d1-cubic",
+   "widths": [
+    784,
+    10
+   ],
+   "params": 70560,
+   "group": "literature",
+   "table_group": "mnist-d1",
+   "arm": "cubic",
+   "n_queries": 200,
+   "weights_sha256": "b7d046a65b1e324969fe53bc35eb47e08fa8aca7712b9045000d5e1639e371af"
+  },
+  {
+   "name": "mnist-d1-pwl",
+   "widths": [
+    784,
+    10
+   ],
+   "params": 47040,
+   "group": "literature",
+   "table_group": "mnist-d1",
+   "arm": "pwl",
+   "n_queries": 200,
+   "weights_sha256": "fad9b165a048659e4db12a273c3dd1d24b3a56579be37c4cf975d6a5d7044071"
+  },
+  {
+   "name": "fashion-fckan-cubic",
+   "widths": [
+    784,
+    10
+   ],
+   "params": 70560,
+   "group": "literature",
+   "table_group": "fashion",
+   "arm": "cubic",
+   "n_queries": 200,
+   "weights_sha256": "142d275d4a6ee86ce454680c021b5d7d3adf69b55b84b817d6c96d88ef6c35e5"
+  },
+  {
+   "name": "mnist-depth2-cubic",
+   "widths": [
+    784,
+    16,
+    10
+   ],
+   "params": 114336,
+   "group": "literature",
+   "table_group": "mnist-d2",
+   "arm": "cubic",
+   "n_queries": 50,
+   "weights_sha256": "a2dc233508c4f64f4b87b0ac35ee41870a638704ba6859b7082189e00caba9ae"
+  },
+  {
+   "name": "magic-pwl",
+   "widths": [
+    10,
+    10,
+    2
+   ],
+   "params": 1080,
+   "group": "literature",
+   "table_group": "uci",
+   "arm": "pwl",
+   "n_queries": 160,
+   "weights_sha256": "ef8de27bfb3103e8d3ff20f26776d8a03b948ec76060c6b0bcfce889235ca8ec"
+  },
+  {
+   "name": "magic-cubic",
+   "widths": [
+    10,
+    10,
+    2
+   ],
+   "params": 1080,
+   "group": "literature",
+   "table_group": "uci",
+   "arm": "cubic",
+   "n_queries": 160,
+   "weights_sha256": "73bf1718373abc8f095347629f94071484542eee572310e90eb31e2da4b2da14"
+  },
+  {
+   "name": "drybean-pwl",
+   "widths": [
+    16,
+    6,
+    7
+   ],
+   "params": 1242,
+   "group": "literature",
+   "table_group": "uci",
+   "arm": "pwl",
+   "n_queries": 160,
+   "weights_sha256": "3018e7e05fc098c13eb4044677fff749acb2e62393929d34e9eec1b453062532"
+  },
+  {
+   "name": "drybean-cubic",
+   "widths": [
+    16,
+    6,
+    7
+   ],
+   "params": 1242,
+   "group": "literature",
+   "table_group": "uci",
+   "arm": "cubic",
+   "n_queries": 160,
+   "weights_sha256": "7cb235fb6bfc1fc737217e2abfda4a29a35353985597c99248b2a19e189be64c"
+  },
+  {
+   "name": "wdbc-pwl",
+   "widths": [
+    30,
+    6,
+    2
+   ],
+   "params": 1728,
+   "group": "literature",
+   "table_group": "uci",
+   "arm": "pwl",
+   "n_queries": 160,
+   "weights_sha256": "5f38e069c0cf5945c2ed428f4947394f141452cc7da8030dda1b449aaf4b4770"
+  },
+  {
+   "name": "wdbc-cubic",
+   "widths": [
+    30,
+    6,
+    2
+   ],
+   "params": 1728,
+   "group": "literature",
+   "table_group": "uci",
+   "arm": "cubic",
+   "n_queries": 160,
+   "weights_sha256": "062561a73cb6f6f3082bd9ad57495157c8098d1e7c7ddfa7f3a6b1b76c8c9ce8"
+  }
+ ]
+}

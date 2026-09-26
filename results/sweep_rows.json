@@ -1,0 +1,210 @@
+{
+ "PWL-KAN (degree 1, no base)||exact": [
+  {
+   "eps": 0.02,
+   "ROBUST": 16,
+   "FALSIFIED": 0,
+   "UNKNOWN": 0,
+   "stars": 2.625,
+   "width": 1.0012506723401748,
+   "mwidth": 1.017566453682293,
+   "secs": 0.152205690741539
+  },
+  {
+   "eps": 0.05,
+   "ROBUST": 14,
+   "FALSIFIED": 2,
+   "UNKNOWN": 0,
+   "stars": 6.375,
+   "width": 1.0048233233424901,
+   "mwidth": 1.016196922974247,
+   "secs": 0.3493441045284271
+  },
+  {
+   "eps": 0.1,
+   "ROBUST": 12,
+   "FALSIFIED": 4,
+   "UNKNOWN": 0,
+   "stars": 14.1875,
+   "width": 1.0075139752542899,
+   "mwidth": 1.017676964514942,
+   "secs": 0.7663154304027557
+  },
+  {
+   "eps": 0.2,
+   "ROBUST": 6,
+   "FALSIFIED": 10,
+   "UNKNOWN": 0,
+   "stars": 41.875,
+   "width": 1.0053173752444406,
+   "mwidth": 1.021876126752618,
+   "secs": 2.178768426179886
+  },
+  {
+   "eps": 0.35,
+   "ROBUST": 0,
+   "FALSIFIED": 16,
+   "UNKNOWN": 0,
+   "stars": 101.9375,
+   "width": 1.0054041589710496,
+   "mwidth": 1.0077783516223449,
+   "secs": 5.284327879548073
+  }
+ ],
+ "PWL-KAN (degree 1, no base)||approx": [
+  {
+   "eps": 0.02,
+   "ROBUST": 16,
+   "FALSIFIED": 0,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.0992340390551145,
+   "mwidth": 1.124340938694496,
+   "secs": 0.06857021152973175
+  },
+  {
+   "eps": 0.05,
+   "ROBUST": 14,
+   "FALSIFIED": 2,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.2712087153686042,
+   "mwidth": 1.2991497325385875,
+   "secs": 0.07899357378482819
+  },
+  {
+   "eps": 0.1,
+   "ROBUST": 11,
+   "FALSIFIED": 4,
+   "UNKNOWN": 1,
+   "stars": 1.0,
+   "width": 1.628992348364309,
+   "mwidth": 1.634095078394091,
+   "secs": 0.08755484223365784
+  },
+  {
+   "eps": 0.2,
+   "ROBUST": 0,
+   "FALSIFIED": 10,
+   "UNKNOWN": 6,
+   "stars": 1.0,
+   "width": 1.8665424260577828,
+   "mwidth": 1.9132422337702018,
+   "secs": 0.09713028371334076
+  },
+  {
+   "eps": 0.35,
+   "ROBUST": 0,
+   "FALSIFIED": 16,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.6942658971282345,
+   "mwidth": 1.6976154400374206,
+   "secs": 0.09982271492481232
+  }
+ ],
+ "Cubic-KAN (degree 3, + silu base)||hybrid": [
+  {
+   "eps": 0.02,
+   "ROBUST": 16,
+   "FALSIFIED": 0,
+   "UNKNOWN": 0,
+   "stars": 3.25,
+   "width": 1.0605162313334158,
+   "mwidth": 1.0737935636919427,
+   "secs": 0.3324038237333298
+  },
+  {
+   "eps": 0.05,
+   "ROBUST": 14,
+   "FALSIFIED": 2,
+   "UNKNOWN": 0,
+   "stars": 8.0625,
+   "width": 1.0682030286319657,
+   "mwidth": 1.0795569777782874,
+   "secs": 0.7549365609884262
+  },
+  {
+   "eps": 0.1,
+   "ROBUST": 12,
+   "FALSIFIED": 4,
+   "UNKNOWN": 0,
+   "stars": 21.3125,
+   "width": 1.067389047998245,
+   "mwidth": 1.0846000038856145,
+   "secs": 1.8487159311771393
+  },
+  {
+   "eps": 0.2,
+   "ROBUST": 7,
+   "FALSIFIED": 9,
+   "UNKNOWN": 0,
+   "stars": 88.375,
+   "width": 1.0894198352419764,
+   "mwidth": 1.1098368057378423,
+   "secs": 6.809058204293251
+  },
+  {
+   "eps": 0.35,
+   "ROBUST": 1,
+   "FALSIFIED": 15,
+   "UNKNOWN": 0,
+   "stars": 419.9375,
+   "width": 1.1021831536224513,
+   "mwidth": 1.1094063182945386,
+   "secs": 28.592810839414597
+  }
+ ],
+ "Cubic-KAN (degree 3, + silu base)||approx": [
+  {
+   "eps": 0.02,
+   "ROBUST": 16,
+   "FALSIFIED": 0,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.1017510991644497,
+   "mwidth": 1.1147999679767802,
+   "secs": 0.11354495584964752
+  },
+  {
+   "eps": 0.05,
+   "ROBUST": 14,
+   "FALSIFIED": 2,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.1644403253485731,
+   "mwidth": 1.1747415368180483,
+   "secs": 0.11691595613956451
+  },
+  {
+   "eps": 0.1,
+   "ROBUST": 12,
+   "FALSIFIED": 4,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.2241790018581165,
+   "mwidth": 1.2432620889213848,
+   "secs": 0.11376002430915833
+  },
+  {
+   "eps": 0.2,
+   "ROBUST": 7,
+   "FALSIFIED": 9,
+   "UNKNOWN": 0,
+   "stars": 1.0,
+   "width": 1.2924730103678523,
+   "mwidth": 1.3183767281605916,
+   "secs": 0.11366084218025208
+  },
+  {
+   "eps": 0.35,
+   "ROBUST": 0,
+   "FALSIFIED": 15,
+   "UNKNOWN": 1,
+   "stars": 1.0,
+   "width": 1.2489580410213277,
+   "mwidth": 1.2587528359423632,
+   "secs": 0.11685912311077118
+  }
+ ]
+}

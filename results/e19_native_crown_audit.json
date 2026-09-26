@@ -1,0 +1,31 @@
+{
+ "kind": "audit",
+ "exact_agreement": {
+  "n_agree": 3948,
+  "n_disagree": 0,
+  "n_bab_undecided": 0,
+  "disagreements": [],
+  "passed": true
+ },
+ "heavy_attack_new_proofs": {
+  "n_robust": 242,
+  "n_box": 7,
+  "n_violation": 0,
+  "violations": [],
+  "min_heavy_margin": 0.030387020955277844,
+  "passed": true
+ },
+ "smallest_certified_margin": {
+  "alpha-crown": {
+   "min_positive_bound": 0.005421441888864287,
+   "n_below_1e_6": 0,
+   "n_below_1e_9": 0
+  },
+  "bab-beta-crown": {
+   "min_positive_bound": 0.00024394252548609607,
+   "n_below_1e_6": 0,
+   "n_below_1e_9": 0
+  }
+ },
+ "secs": 9.953781399992295
+}

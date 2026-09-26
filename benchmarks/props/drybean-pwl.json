@@ -1,0 +1,329 @@
+{
+ "schema": "kan-benchmark/v2",
+ "task": "drybean",
+ "group": "uci",
+ "arm": "pwl",
+ "type": "cls",
+ "input_dim": 16,
+ "output_dim": 7,
+ "domain": [
+  [
+   -1.0773719597284535,
+   4.848224095757935
+  ],
+  [
+   -1.497345832265038,
+   3.8448030196460437
+  ],
+  [
+   -1.5080116622855058,
+   3.520888162387599
+  ],
+  [
+   -1.3255620228887421,
+   4.582548503116744
+  ],
+  [
+   -1.6719424662127023,
+   2.5998117033517976
+  ],
+  [
+   -2.4572936072498432,
+   1.5697852360267142
+  ],
+  [
+   -1.073799475417742,
+   4.857060699162753
+  ],
+  [
+   -1.4887389463063823,
+   4.180615034852523
+  ],
+  [
+   -2.9624452601841256,
+   1.3471860285790584
+  ],
+  [
+   -3.006095147857654,
+   1.1570121308558423
+  ],
+  [
+   -3.5581650408905117,
+   1.612274854198564
+  ],
+  [
+   -2.1474487108970215,
+   1.9926022962700614
+  ],
+  [
+   -3.0462137884439002,
+   2.1128440902448573
+  ],
+  [
+   -1.6899380851595083,
+   2.2955179145158993
+  ],
+  [
+   -2.0076804289585297,
+   2.0979030933109213
+  ],
+  [
+   -2.793089431817972,
+   0.9830701878421274
+  ]
+ ],
+ "normalisation": {
+  "input": {
+   "x_center": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_halfspan": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "formula": "the network reads standardised features x_std = (x_phys - mu) / sd (see 'feature_standardisation')"
+  },
+  "feature_standardisation": {
+   "mu": "array 'mu' of the queries sidecar",
+   "sd": "array 'sd' of the queries sidecar",
+   "formula": "x_std = (x_phys - mu) / sd, fitted on the training split only; a radius r is r * sd[j] on feature j"
+  },
+  "output": {
+   "mu": null,
+   "sd": null,
+   "formula": "logits"
+  }
+ },
+ "notes": "Release v2: every property carries its concrete query set -- the exact points, labels and radii (classification) or boxes, thresholds and output maps (regression) behind the paper's Table 2 -- and the input/output normalisation. Inputs are STANDARDISED features, not physical units: x_std = (x_phys - mu) / (sd + 1e-12) with mu, sd taken from the TRAINING split only. Every radius below is an L-inf radius in those units, i.e. in training standard deviations per feature; mu and sd ship in the sidecar so the physical radius per feature is r * sd. The domain is the bounding box of the released search points widened by the largest radius, so every property box is inside it.",
+ "properties": [
+  {
+   "id": "local-robustness",
+   "kind": "robust",
+   "description": "For each query (x0 = points[q_point], eps = q_eps): argmax f is the clean prediction 'label' on every x with ||x - x0||_inf <= eps.",
+   "n_points": 80,
+   "n_queries": 160,
+   "radii": [
+    0.01,
+    0.02
+   ],
+   "units": "training standard deviations per feature",
+   "input_clip": null,
+   "label_rule": "label = argmax f(x0) (the network's clean prediction; every experiment verified the prediction); the ground truth is 'true_label'",
+   "point_selection": "E12c (experiments/e12c_tabular.py): the 80 released search points (default_rng(2424)) at the two ladder rungs 0.0025*2**(j/2) nearest 0.01 and 0.02 training standard deviations (j = 4, 6)",
+   "queries_file": "drybean-pwl_queries.npz",
+   "queries_arrays": {
+    "x0": "(P, n) float64 query centres (network input coordinates)",
+    "true_label": "(P,) int64 ground-truth class",
+    "label": "(P,) int64 property label = clean prediction",
+    "idx": "(P,) int64 index into the source split",
+    "q_point": "(Q,) int64 point of each query",
+    "q_eps": "(Q,) float64 L-inf radius of each query",
+    "mu": "(n,) training mean of each raw feature",
+    "sd": "(n,) training std (+1e-12) of each raw feature"
+   }
+  },
+  {
+   "id": "certified-radius",
+   "description": "For each released search point x0, the largest ladder rung r with argmax f constant on {x : ||x - x0||_inf <= r}, searched over the rungs in 'eps'. E12c's own r_cert (and the radius r_break at which a re-executed witness misclassifies) are in the sidecar.",
+   "eps": [
+    0.0025,
+    0.003535533905932738,
+    0.005,
+    0.007071067811865476,
+    0.01,
+    0.014142135623730952,
+    0.02,
+    0.028284271247461905
+   ],
+   "ladder": "0.0025 * 2**(j/2), j = 0, 1, ...; r_max for this dataset is 0.02828",
+   "units": "L-inf, standardised feature units (see 'standardization')",
+   "n_points": 80,
+   "points_file": "drybean-pwl_points.npz",
+   "points_arrays": {
+    "idx": "index into the standardised test split",
+    "x0": "(n, n_features) standardised search points",
+    "label": "ground-truth class",
+    "pred": "clean prediction of this net",
+    "eps": "the ladder rungs E12c searched for this arm",
+    "mu": "(n_features,) training mean, physical units",
+    "sd": "(n_features,) training std + 1e-12",
+    "feature_names": "(n_features,) UCI names",
+    "classes": "output class names, in label order",
+    "ref_r_cert": "(n,) E12c certified radius, reference only",
+    "ref_r_break": "(n,) E12c witness radius, NaN if none was found up to the top rung",
+    "ref_censored": "(n,) True if no witness was found"
+   },
+   "point_selection": "E12c draws 80 test points with seed 2424; the same 80, in the same order.",
+   "kind": "ladder"
+  }
+ ],
+ "reference": {
+  "source": "results/e15_matrix.json kind=query|box",
+  "written": "2026-09-24 15:27",
+  "members": {
+   "crown": {
+    "ROBUST": 120,
+    "FALSIFIED": 12,
+    "UNKNOWN": 28,
+    "n": 160
+   },
+   "crown-best": {
+    "ROBUST": 134,
+    "FALSIFIED": 12,
+    "UNKNOWN": 14,
+    "n": 160
+   },
+   "crown-elide": {
+    "ROBUST": 134,
+    "FALSIFIED": 12,
+    "UNKNOWN": 14,
+    "n": 160
+   },
+   "crown-ibp": {
+    "ROBUST": 120,
+    "FALSIFIED": 12,
+    "UNKNOWN": 28,
+    "n": 160
+   },
+   "exact-milp": {
+    "ROBUST": 147,
+    "FALSIFIED": 13,
+    "n": 160
+   },
+   "ibp": {
+    "ROBUST": 103,
+    "FALSIFIED": 12,
+    "UNKNOWN": 45,
+    "n": 160
+   },
+   "ibp-elide": {
+    "ROBUST": 129,
+    "FALSIFIED": 12,
+    "UNKNOWN": 19,
+    "n": 160
+   },
+   "star-approx": {
+    "ROBUST": 138,
+    "FALSIFIED": 13,
+    "UNKNOWN": 9,
+    "n": 160
+   },
+   "star-exact": {
+    "ROBUST": 147,
+    "FALSIFIED": 13,
+    "n": 160
+   }
+  },
+  "arrays": "ref_<member>_verdict / ref_<member>_bound in drybean-pwl_queries.npz, aligned with the query order (robustness) or the box order (box properties); bound = certified margin (robustness) or the certified value of the property's functional",
+  "semantics": "ROBUST/PROVED: certified; FALSIFIED: a counterexample re-executed on the network; UNKNOWN: neither"
+ },
+ "training": {
+  "seed": 1,
+  "train": 0.95025,
+  "test": 0.907,
+  "metric": "accuracy",
+  "epochs": 300,
+  "lr": 0.05,
+  "batch": 256,
+  "note": "not retrained here; loaded from the E12c cache"
+ },
+ "layers": [
+  {
+   "n_in": 16,
+   "n_out": 6,
+   "grid_min": -3.0,
+   "grid_max": 3.0,
+   "num_cells": 8,
+   "degree": 1,
+   "use_base": false
+  },
+  {
+   "n_in": 6,
+   "n_out": 7,
+   "grid_min": -3.0,
+   "grid_max": 3.0,
+   "num_cells": 8,
+   "degree": 1,
+   "use_base": false
+  }
+ ],
+ "source": {
+  "family": "Dry Bean in the [n_features, k, n_classes] shape of Poeta, Giobergia, Pastor, Cerquitelli & Baralis, 'A Benchmarking Study of Kolmogorov-Arnold Networks on Tabular Data', arXiv:2406.14529",
+  "scope": "same datasets and same layer shape as that benchmarking study; the networks are our own, trained in kanverify's parameterisation, and the certified radii are E12c's contribution, not Poeta et al.'s",
+  "experiment": "E12c",
+  "results": "results/e12c_tabular.json",
+  "net_cache": "data/tabular/nets/drybean_pwl_k6_s1.npz",
+  "weights_sha256": "3018e7e05fc098c13eb4044677fff749acb2e62393929d34e9eec1b453062532",
+  "e12c_tag": "drybean_pwl_k6_s1",
+  "k": 6,
+  "mode": "exact",
+  "test_acc": 0.907
+ },
+ "dataset": {
+  "name": "drybean",
+  "title": "Dry Bean",
+  "source": "UCI",
+  "file": "dry+bean+dataset.zip",
+  "url": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+  "sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+  "n_rows": 13611,
+  "n_features": 16,
+  "classes": [
+   "BARBUNYA",
+   "BOMBAY",
+   "CALI",
+   "DERMASON",
+   "HOROZ",
+   "SEKER",
+   "SIRA"
+  ],
+  "split": {
+   "seed": 1234,
+   "rule": "np.random.default_rng(1234).permutation(n); first n_train rows train, next n_test rows test",
+   "n_train": 4000,
+   "n_test": 1000
+  }
+ },
+ "standardization": {
+  "kind": "z-score, per feature",
+  "formula": "x_std = (x_phys - mu) / sd",
+  "fitted_on": "training split only",
+  "sd": "sd = X_train.std(0) + 1e-12",
+  "epsilon": 1e-12,
+  "radius_units": "one training standard deviation per feature; physical radius on feature j is r * sd[j]",
+  "arrays": {
+   "mu": "(n_features,) in the sidecar",
+   "sd": "(n_features,) in the sidecar"
+  },
+  "off_grid_test_fraction": 0.017875
+ }
+}

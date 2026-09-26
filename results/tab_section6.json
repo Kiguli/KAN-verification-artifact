@@ -1,0 +1,5362 @@
+{
+ "meta": {
+  "script": "experiments/tab_section6.py",
+  "tables": [
+   "tab_bench.tex",
+   "tab_ablation.tex",
+   "tab_ablation_more.tex",
+   "tab_instances.tex",
+   "tab_matrix.tex"
+  ],
+  "note": "every table cell: value, source file, row filter, field, reducer (and owner reproduction where applicable)"
+ },
+ "items": {
+  "bench/caption/max_log2_case_count/mnist": {
+   "value": 30,
+   "source": "results/e9_mnist.json rows[kind=query, arm in ['cubic', 'pwl']]",
+   "field": "log2_exact_stars",
+   "reducer": "max"
+  },
+  "bench/caption/max_log2_case_count/fashion": {
+   "value": 289,
+   "source": "results/e12a_fashion.json rows[kind=query, arm in ['cubic']]",
+   "field": "log2_exact_stars",
+   "reducer": "max"
+  },
+  "bench/caption/max_log2_case_count/depth2": {
+   "value": 34,
+   "source": "results/e12b_depth2.json rows[kind=query, arm in ['cubic16fix']]",
+   "field": "log2_exact_stars",
+   "reducer": "max"
+  },
+  "bench/annulus/N": {
+   "value": 660,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {e1-annulus-pwl,e1-annulus-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/annulus/pwl/F": {
+   "value": 220,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {e1-annulus-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/annulus/pwl/star-exact": {
+   "value": 440,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {e1-annulus-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 220,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e1_exactness",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/pwl/star-approx": {
+   "value": 349,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {e1-annulus-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 220,
+   "own_U": 91,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e1_exactness",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/pwl/ibp": {
+   "value": 251,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {e1-annulus-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 220,
+   "own_U": 189,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e13_crown",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/pwl/crown": {
+   "value": 323,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {e1-annulus-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 220,
+   "own_U": 117,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e13_crown",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/pwl/exact-milp": {
+   "value": 440,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {e1-annulus-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 220,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": [
+    {
+     "source": "e6_milp",
+     "n": 240,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/pwl/crown-family": {
+   "value": 440,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {e1-annulus-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 323,
+    "alpha-CROWN": 378,
+    "beta-CROWN": 440
+   },
+   "timed_out": null
+  },
+  "bench/annulus/cubic/F": {
+   "value": 209,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {e1-annulus-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/annulus/cubic/star-hybrid": {
+   "value": 450,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {e1-annulus-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 209,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e1_exactness",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/cubic/star-approx": {
+   "value": 435,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {e1-annulus-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 209,
+   "own_U": 16,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e1_exactness",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/cubic/ibp": {
+   "value": 408,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {e1-annulus-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 209,
+   "own_U": 43,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e13_crown",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/cubic/crown": {
+   "value": 423,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {e1-annulus-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 209,
+   "own_U": 28,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e13_crown",
+     "n": 660,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/cubic/pwa-milp-K4": {
+   "value": 441,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {e1-annulus-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 660,
+   "own_F": 209,
+   "own_U": 10,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/annulus/cubic/crown-family": {
+   "value": 451,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {e1-annulus-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 423,
+    "alpha-CROWN": 444,
+    "beta-CROWN": 451
+   },
+   "timed_out": null
+  },
+  "bench/moons/N": {
+   "value": 500,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5-moons-pwl,cs5-moons-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/moons/pwl/F": {
+   "value": 5,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5-moons-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/moons/pwl/star-exact": {
+   "value": 495,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {cs5-moons-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 5,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 500,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/moons/pwl/star-approx": {
+   "value": 471,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs5-moons-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 4,
+   "own_U": 25,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 500,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/moons/pwl/ibp": {
+   "value": 424,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {cs5-moons-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 5,
+   "own_U": 71,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/moons/pwl/crown": {
+   "value": 439,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {cs5-moons-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 5,
+   "own_U": 56,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/moons/pwl/exact-milp": {
+   "value": 495,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {cs5-moons-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 5,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": [
+    {
+     "source": "e6_milp",
+     "n": 200,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/moons/pwl/crown-family": {
+   "value": 495,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs5-moons-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 439,
+    "alpha-CROWN": 489,
+    "beta-CROWN": 495
+   },
+   "timed_out": null
+  },
+  "bench/moons/cubic/F": {
+   "value": 9,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5-moons-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/moons/cubic/star-hybrid": {
+   "value": 491,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {cs5-moons-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 9,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 500,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/moons/cubic/star-approx": {
+   "value": 489,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs5-moons-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 9,
+   "own_U": 2,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 500,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/moons/cubic/ibp": {
+   "value": 483,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {cs5-moons-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 9,
+   "own_U": 8,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/moons/cubic/crown": {
+   "value": 487,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {cs5-moons-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 9,
+   "own_U": 4,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/moons/cubic/pwa-milp-K4": {
+   "value": 491,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {cs5-moons-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 500,
+   "own_F": 9,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/moons/cubic/crown-family": {
+   "value": 491,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs5-moons-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 487,
+    "alpha-CROWN": 490,
+    "beta-CROWN": 491
+   },
+   "timed_out": null
+  },
+  "bench/gauss4/N": {
+   "value": 120,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5b-tab4-pwl,cs5b-tab4-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/gauss4/pwl/F": {
+   "value": 4,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5b-tab4-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/gauss4/pwl/star-exact": {
+   "value": 116,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {cs5b-tab4-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 4,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/gauss4/pwl/star-approx": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs5b-tab4-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 4,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/gauss4/pwl/ibp": {
+   "value": 112,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {cs5b-tab4-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 4,
+   "own_U": 4,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/gauss4/pwl/crown": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {cs5b-tab4-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 4,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/gauss4/pwl/exact-milp": {
+   "value": 116,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {cs5b-tab4-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 4,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": [
+    {
+     "source": "e6_milp",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/gauss4/pwl/crown-family": {
+   "value": 116,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs5b-tab4-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 115,
+    "alpha-CROWN": 116,
+    "beta-CROWN": 116
+   },
+   "timed_out": null
+  },
+  "bench/gauss4/cubic/F": {
+   "value": 5,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs5b-tab4-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/gauss4/cubic/star-hybrid": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {cs5b-tab4-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 5,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/gauss4/cubic/star-approx": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs5b-tab4-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 5,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs5_tabular",
+     "n": 120,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/gauss4/cubic/ibp": {
+   "value": 114,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {cs5b-tab4-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 5,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/gauss4/cubic/crown": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {cs5b-tab4-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 5,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/gauss4/cubic/pwa-milp-K4": {
+   "value": 115,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {cs5b-tab4-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 120,
+   "own_F": 5,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/gauss4/cubic/crown-family": {
+   "value": 115,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs5b-tab4-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 115,
+    "alpha-CROWN": 115,
+    "beta-CROWN": 115
+   },
+   "timed_out": null
+  },
+  "bench/uci/N": {
+   "value": 480,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {magic-pwl,drybean-pwl,wdbc-pwl,magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/uci/pwl/F": {
+   "value": 58,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/uci/pwl/star-exact": {
+   "value": 422,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 58,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e12c_tabular",
+     "n": 160,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e12c_tabular",
+     "n": 160,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e12c_tabular",
+     "n": 160,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/uci/pwl/star-approx": {
+   "value": 398,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 58,
+   "own_U": 24,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/pwl/ibp": {
+   "value": 369,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 57,
+   "own_U": 54,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/pwl/crown": {
+   "value": 393,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 57,
+   "own_U": 30,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/pwl/exact-milp": {
+   "value": 422,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 58,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": []
+  },
+  "bench/uci/pwl/crown-family": {
+   "value": 422,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {magic-pwl,drybean-pwl,wdbc-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 393,
+    "alpha-CROWN": 410,
+    "beta-CROWN": 422
+   },
+   "timed_out": null
+  },
+  "bench/uci/cubic/F": {
+   "value": 18,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/uci/cubic/star-hybrid": {
+   "value": 456,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 18,
+   "own_U": 6,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e12c_tabular",
+     "n": 77,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e12c_tabular",
+     "n": 159,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e12c_tabular",
+     "n": 160,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/uci/cubic/star-approx": {
+   "value": 454,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 18,
+   "own_U": 8,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/cubic/ibp": {
+   "value": 431,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 18,
+   "own_U": 31,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/cubic/crown": {
+   "value": 455,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 18,
+   "own_U": 7,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/cubic/pwa-milp-K4": {
+   "value": 442,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 480,
+   "own_F": 18,
+   "own_U": 20,
+   "capped_queries": 405,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/uci/cubic/crown-family": {
+   "value": 462,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {magic-cubic,drybean-cubic,wdbc-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 455,
+    "alpha-CROWN": 458,
+    "beta-CROWN": 462
+   },
+   "timed_out": null
+  },
+  "bench/mnist-d1/N": {
+   "value": 200,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-d1-pwl,mnist-d1-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/mnist-d1/pwl/F": {
+   "value": 143,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-d1-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/mnist-d1/pwl/star-exact": {
+   "value": "x",
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {mnist-d1-pwl}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/mnist-d1/pwl/star-approx": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {mnist-d1-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 143,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d1/pwl/ibp": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {mnist-d1-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 143,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d1/pwl/crown": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {mnist-d1-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 143,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d1/pwl/exact-milp": {
+   "value": "c",
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {mnist-d1-pwl}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/mnist-d1/pwl/crown-family": {
+   "value": 57,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {mnist-d1-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 57,
+    "alpha-CROWN": 57,
+    "beta-CROWN": 57
+   },
+   "timed_out": null
+  },
+  "bench/mnist-d1/cubic/F": {
+   "value": 70,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-d1-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/mnist-d1/cubic/star-hybrid": {
+   "value": "x",
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {mnist-d1-cubic}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/mnist-d1/cubic/star-approx": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {mnist-d1-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 70,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d1/cubic/ibp": {
+   "value": 130,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {mnist-d1-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 70,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors B4",
+     "n": 200,
+     "n_verdict_diff": 0,
+     "max_abs": 1.9539925233402755e-14,
+     "passed": true
+    }
+   ]
+  },
+  "bench/mnist-d1/cubic/crown": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {mnist-d1-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 70,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d1/cubic/pwa-milp-K4": {
+   "value": "c",
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {mnist-d1-cubic}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/mnist-d1/cubic/crown-family": {
+   "value": 130,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {mnist-d1-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 129,
+    "alpha-CROWN": 130,
+    "beta-CROWN": 130
+   },
+   "timed_out": null
+  },
+  "bench/fashion/N": {
+   "value": 200,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {fashion-fckan-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/fashion/cubic/F": {
+   "value": 102,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {fashion-fckan-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/fashion/cubic/star-hybrid": {
+   "value": "x",
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {fashion-fckan-cubic}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/fashion/cubic/star-approx": {
+   "value": 98,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {fashion-fckan-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 102,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/fashion/cubic/ibp": {
+   "value": 98,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {fashion-fckan-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 102,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/fashion/cubic/crown": {
+   "value": 98,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {fashion-fckan-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 200,
+   "own_F": 102,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/fashion/cubic/pwa-milp-K4": {
+   "value": "c",
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {fashion-fckan-cubic}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/fashion/cubic/crown-family": {
+   "value": 98,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {fashion-fckan-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 98,
+    "alpha-CROWN": 98,
+    "beta-CROWN": 98
+   },
+   "timed_out": null
+  },
+  "bench/mnist-d2/N": {
+   "value": 50,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-depth2-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/mnist-d2/cubic/F": {
+   "value": 3,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {mnist-depth2-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/mnist-d2/cubic/star-hybrid": {
+   "value": "x",
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {mnist-depth2-cubic}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/mnist-d2/cubic/star-approx": {
+   "value": 47,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {mnist-depth2-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 50,
+   "own_F": 3,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d2/cubic/ibp": {
+   "value": 44,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp-elide, instance in {mnist-depth2-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 50,
+   "own_F": 3,
+   "own_U": 3,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e12b_depth2",
+     "n": 50,
+     "n_verdict_diff": 0,
+     "max_abs": 7.105427357601002e-15,
+     "passed": true
+    }
+   ]
+  },
+  "bench/mnist-d2/cubic/crown": {
+   "value": 47,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown-best, instance in {mnist-depth2-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 50,
+   "own_F": 3,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/mnist-d2/cubic/pwa-milp-K4": {
+   "value": "c",
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {mnist-depth2-cubic}]",
+   "note": "no row: x = exact/hybrid not attempted at 784 inputs; c = not run for cost; nr = not run"
+  },
+  "bench/mnist-d2/cubic/crown-family": {
+   "value": 47,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {mnist-depth2-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 47,
+    "alpha-CROWN": 47,
+    "beta-CROWN": 47
+   },
+   "timed_out": null
+  },
+  "bench/pendulum/N": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs1-barrier-pwl,cs1-ctrl-pwl,cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/pendulum/pwl/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/pendulum/pwl/star-exact": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs1_pendulum",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e5_cs1_pendulum",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pendulum/pwl/star-approx": {
+   "value": 128,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/pendulum/pwl/ibp": {
+   "value": 123,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 6,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/pendulum/pwl/crown": {
+   "value": 127,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 2,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/pendulum/pwl/exact-milp": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": []
+  },
+  "bench/pendulum/pwl/crown-family": {
+   "value": 129,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs1-barrier-pwl,cs1-ctrl-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 127,
+    "alpha-CROWN": 128,
+    "beta-CROWN": 129
+   },
+   "timed_out": null
+  },
+  "bench/pendulum/cubic/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/pendulum/cubic/star-hybrid": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e5_cs1_pendulum",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e10_competitors",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e5_cs1_pendulum",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pendulum/cubic/star-approx": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e5_cs1_pendulum",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e10_competitors",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e5_cs1_pendulum",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pendulum/cubic/ibp": {
+   "value": 122,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 7,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e13_crown",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e10_competitors",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e13_crown",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pendulum/cubic/crown": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e13_crown",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e13_crown",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pendulum/cubic/pwa-milp-K4": {
+   "value": 129,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 129,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 65,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    },
+    {
+     "source": "e10_competitors",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pendulum/cubic/crown-family": {
+   "value": 129,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs1-barrier-cubic,cs1-ctrl-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 129,
+    "alpha-CROWN": 129,
+    "beta-CROWN": 129
+   },
+   "timed_out": null
+  },
+  "bench/pykan/N": {
+   "value": 36,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs2-toy-pwl,cs2-toy-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/pykan/pwl/star-exact": {
+   "value": 1.0005739619364897,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {cs2-toy-pwl}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": [
+    {
+     "source": "e5_cs2_toy",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pykan/pwl/star-approx": {
+   "value": 1.2062624880391748,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs2-toy-pwl}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": []
+  },
+  "bench/pykan/pwl/ibp": {
+   "value": 1.2704348872794278,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs2-toy-pwl}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": []
+  },
+  "bench/pykan/pwl/crown": {
+   "value": 1.4728195738583252,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs2-toy-pwl}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": []
+  },
+  "bench/pykan/pwl/exact-milp": {
+   "value": 1.0005786368790976,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {cs2-toy-pwl}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": []
+  },
+  "bench/pykan/pwl/crown-family": {
+   "value": 1.0015729679279881,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs2-toy-pwl}]",
+   "field": "mean_width_ratio",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 1.4728195738583252,
+    "alpha-CROWN": 1.1073972944172277,
+    "beta-CROWN": 1.0015729679279881
+   },
+   "timed_out": 9
+  },
+  "bench/pykan/cubic/star-hybrid": {
+   "value": 1.0694696620759916,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {cs2-toy-cubic}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 4.884981308350689e-15,
+     "passed": true
+    },
+    {
+     "source": "e5_cs2_toy",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pykan/cubic/star-approx": {
+   "value": 1.1252895469401885,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs2-toy-cubic}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 6.217248937900877e-15,
+     "passed": true
+    },
+    {
+     "source": "e5_cs2_toy",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pykan/cubic/ibp": {
+   "value": 1.5531854956405806,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs2-toy-cubic}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 1.7763568394002505e-15,
+     "passed": true
+    },
+    {
+     "source": "e13_crown",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 1.7763568394002505e-15,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pykan/cubic/crown": {
+   "value": 1.3126517329465492,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs2-toy-cubic}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": [
+    {
+     "source": "e13_crown",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 3.552713678800501e-15,
+     "passed": true
+    }
+   ]
+  },
+  "bench/pykan/cubic/pwa-milp-K4": {
+   "value": 1.038148198796516,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {cs2-toy-cubic}]",
+   "field": "mean_width_ratio",
+   "reducer": "mean over boxes of certified/sampled width",
+   "reproduced": [
+    {
+     "source": "e10_competitors",
+     "n": 36,
+     "n_verdict_diff": 0,
+     "max_abs": 0.00029774367169288496,
+     "passed": false
+    }
+   ]
+  },
+  "bench/pykan/cubic/crown-family": {
+   "value": 1.0013186138507526,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs2-toy-cubic}]",
+   "field": "mean_width_ratio",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 1.3126517329465492,
+    "alpha-CROWN": 1.0774329565725547,
+    "beta-CROWN": 1.0013186138507526
+   },
+   "timed_out": null
+  },
+  "bench/lv/N": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs3-lv-pwl,cs3-lv-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/lv/pwl/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs3-lv-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/lv/pwl/star-exact": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {cs3-lv-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs3_lv",
+     "n": 21,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/lv/pwl/star-approx": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs3-lv-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/lv/pwl/ibp": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs3-lv-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/lv/pwl/crown": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs3-lv-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/lv/pwl/exact-milp": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {cs3-lv-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": []
+  },
+  "bench/lv/pwl/crown-family": {
+   "value": 21,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs3-lv-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 21,
+    "alpha-CROWN": 21,
+    "beta-CROWN": 21
+   },
+   "timed_out": null
+  },
+  "bench/lv/cubic/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs3-lv-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/lv/cubic/star-hybrid": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {cs3-lv-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs3_lv",
+     "n": 21,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/lv/cubic/star-approx": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs3-lv-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs3_lv",
+     "n": 21,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/lv/cubic/ibp": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs3-lv-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/lv/cubic/crown": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs3-lv-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/lv/cubic/pwa-milp-K4": {
+   "value": 21,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {cs3-lv-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 21,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/lv/cubic/crown-family": {
+   "value": 21,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs3-lv-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 21,
+    "alpha-CROWN": 21,
+    "beta-CROWN": 21
+   },
+   "timed_out": null
+  },
+  "bench/feynman/N": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs4-feynman-pwl,cs4-feynman-cubic}]",
+   "field": "n",
+   "reducer": "sum over the arm's instances (equal across arms)"
+  },
+  "bench/feynman/pwl/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs4-feynman-pwl}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/feynman/pwl/star-exact": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-exact, instance in {cs4-feynman-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs4_feynman",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/feynman/pwl/star-approx": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs4-feynman-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/feynman/pwl/ibp": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs4-feynman-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/feynman/pwl/crown": {
+   "value": 63,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs4-feynman-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 1,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/feynman/pwl/exact-milp": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=agg, member=exact-milp, instance in {cs4-feynman-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": true,
+   "reproduced": []
+  },
+  "bench/feynman/pwl/crown-family": {
+   "value": 64,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs4-feynman-pwl}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 63,
+    "alpha-CROWN": 64,
+    "beta-CROWN": 64
+   },
+   "timed_out": null
+  },
+  "bench/feynman/cubic/F": {
+   "value": 0,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance in {cs4-feynman-cubic}]",
+   "field": "pooled_f",
+   "reducer": "sum",
+   "definition": "queries (boxes) falsified by a counterexample re-executed on the network, from any member or the attack/sampler"
+  },
+  "bench/feynman/cubic/star-hybrid": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-hybrid, instance in {cs4-feynman-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs4_feynman",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/feynman/cubic/star-approx": {
+   "value": 61,
+   "source": "results/e15_matrix.json rows[kind=agg, member=star-approx, instance in {cs4-feynman-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 3,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": [
+    {
+     "source": "e5_cs4_feynman",
+     "n": 64,
+     "n_verdict_diff": 0,
+     "max_abs": 0.0,
+     "passed": true
+    }
+   ]
+  },
+  "bench/feynman/cubic/ibp": {
+   "value": 57,
+   "source": "results/e15_matrix.json rows[kind=agg, member=ibp, instance in {cs4-feynman-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 7,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/feynman/cubic/crown": {
+   "value": 60,
+   "source": "results/e15_matrix.json rows[kind=agg, member=crown, instance in {cs4-feynman-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 4,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/feynman/cubic/pwa-milp-K4": {
+   "value": 64,
+   "source": "results/e15_matrix.json rows[kind=agg, member=pwa-milp-K4, instance in {cs4-feynman-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum",
+   "denominator": 64,
+   "own_F": 0,
+   "own_U": 0,
+   "capped_queries": null,
+   "milp_equals_exact": null,
+   "reproduced": []
+  },
+  "bench/feynman/cubic/crown-family": {
+   "value": 64,
+   "source": "results/e19_native_crown.json rows[kind=agg, member=bab-beta-crown, instance in {cs4-feynman-cubic}]",
+   "field": "n_proved",
+   "reducer": "sum over the row's instances (enclosure: the one instance)",
+   "note": "shown in Table 2's CROWN column; asserted best of CROWN, alpha-CROWN, beta-CROWN",
+   "compared": {
+    "CROWN": 60,
+    "alpha-CROWN": 64,
+    "beta-CROWN": 64
+   },
+   "timed_out": null
+  },
+  "ablation/backsub/pwl/ibp": {
+   "value": {
+    "R": 250,
+    "U": 190,
+    "ms": 5.318449984770268,
+    "n": 660
+   },
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=pwl, method=ibp]",
+   "field": "verdict, secs",
+   "reducer": "count(ROBUST), count(UNKNOWN), median(secs)"
+  },
+  "ablation/backsub/pwl/crown": {
+   "value": {
+    "R": 322,
+    "U": 118,
+    "ms": 5.299600015860051,
+    "n": 660
+   },
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=pwl, method=crown]",
+   "field": "verdict, secs",
+   "reducer": "count(ROBUST), count(UNKNOWN), median(secs)"
+  },
+  "ablation/backsub/cubic/ibp": {
+   "value": {
+    "R": 407,
+    "U": 44,
+    "ms": 9.908600011840463,
+    "n": 660
+   },
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=cubic, method=ibp]",
+   "field": "verdict, secs",
+   "reducer": "count(ROBUST), count(UNKNOWN), median(secs)"
+  },
+  "ablation/backsub/cubic/crown": {
+   "value": {
+    "R": 423,
+    "U": 28,
+    "ms": 9.594800067134202,
+    "n": 660
+   },
+   "source": "results/e13_crown.json rows[kind=query, query_set=E1, arm=cubic, method=crown]",
+   "field": "verdict, secs",
+   "reducer": "count(ROBUST), count(UNKNOWN), median(secs)"
+  },
+  "ablation/tighten/mnist/False": {
+   "value": {
+    "R": 128,
+    "gap": 0.18757920916192414,
+    "secs": 2.9893060499744024,
+    "n": 200
+   },
+   "source": "results/e9_mnist.json rows[kind=query, arm=cubic, tighten=False]",
+   "field": "status, attack_margin - margin, secs_relax + secs_lp",
+   "reducer": "count(ROBUST), mean, median",
+   "note": "verify time = relaxation + margin LPs (the output-box LPs, the PGD attack and the sampling audit are excluded)"
+  },
+  "ablation/tighten/mnist/True": {
+   "value": {
+    "R": 129,
+    "gap": 0.06370883190709326,
+    "secs": 3.3257907000370324,
+    "n": 200
+   },
+   "source": "results/e9_mnist.json rows[kind=query, arm=cubic, tighten=True]",
+   "field": "status, attack_margin - margin, secs_relax + secs_lp",
+   "reducer": "count(ROBUST), mean, median",
+   "note": "verify time = relaxation + margin LPs (the output-box LPs, the PGD attack and the sampling audit are excluded)"
+  },
+  "ablation/tighten/depth4": {
+   "value": {
+    "star-approx": {
+     "mean": 10.258234441160155,
+     "n": 20,
+     "R": 17
+    },
+    "star-approx-nt": {
+     "mean": 7.579048334032349,
+     "n": 20,
+     "R": 17
+    },
+    "crown": {
+     "mean": 7.940484400725056,
+     "n": 20,
+     "R": 17
+    }
+   },
+   "source": "results/e13_crown.json rows[kind=query, query_set=ladder, depth=4 (widths [2,4,4,4,2]), eps=0.1, method in {star-approx, star-approx-nt, crown}]",
+   "field": "bound, verdict",
+   "reducer": "mean(bound), count(ROBUST)"
+  },
+  "ablation/mode/annulus/pwl/approx": {
+   "value": {
+    "R": 349,
+    "U": 91,
+    "secs": 0.026465500035556033,
+    "n": 660
+   },
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=approx]",
+   "field": "status, secs",
+   "reducer": "count, median(secs)"
+  },
+  "ablation/mode/annulus/pwl/exact": {
+   "value": {
+    "R": 440,
+    "U": 0,
+    "secs": 0.31630745000438765,
+    "n": 660
+   },
+   "source": "results/e1_exactness.json rows[kind=query, arm=pwl, mode=exact]",
+   "field": "status, secs",
+   "reducer": "count, median(secs)"
+  },
+  "ablation/mode/annulus/cubic/approx": {
+   "value": {
+    "R": 435,
+    "U": 16,
+    "secs": 0.029263350006658584,
+    "n": 660
+   },
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=approx]",
+   "field": "status, secs",
+   "reducer": "count, median(secs)"
+  },
+  "ablation/mode/annulus/cubic/hybrid": {
+   "value": {
+    "R": 450,
+    "U": 1,
+    "secs": 0.8184239999973215,
+    "n": 660
+   },
+   "source": "results/e1_exactness.json rows[kind=query, arm=cubic, mode=hybrid]",
+   "field": "status, secs",
+   "reducer": "count, median(secs)"
+  },
+  "ablation/mode/feynman/approx": {
+   "value": {
+    "R": 61,
+    "n": 64,
+    "secs": 0.023625550034921616
+   },
+   "source": "results/e5_cs4_feynman.json rows[kind=v1_box, widths=[2,5,1], arm=cubic, mode=approx]",
+   "field": "proved_1, secs",
+   "reducer": "count, median"
+  },
+  "ablation/mode/feynman/hybrid": {
+   "value": {
+    "R": 64,
+    "n": 64,
+    "secs": 0.18568855000194162
+   },
+   "source": "results/e5_cs4_feynman.json rows[kind=v1_box, widths=[2,5,1], arm=cubic, mode=hybrid]",
+   "field": "proved_1, secs",
+   "reducer": "count, median"
+  },
+  "ablation/elide/mnist-d1/ibp": {
+   "value": {
+    "R": 99,
+    "n": 200,
+    "secs": 1.0796991499955766
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B4, method=ibp]",
+   "field": "n_robust, median_secs"
+  },
+  "ablation/elide/mnist-d1/ibp-elide": {
+   "value": {
+    "R": 130,
+    "n": 200,
+    "secs": 2.0721508500282653
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B4, method=ibp-elide]",
+   "field": "n_robust, median_secs"
+  },
+  "ablation/elide/mnist-d2": {
+   "value": {
+    "ibp": 38,
+    "elide": 44,
+    "star": 47,
+    "n": 50
+   },
+   "source": "results/e12b_depth2.json rows[kind=query]",
+   "field": "ibp_status, ibp_elide_status, status",
+   "reducer": "count(ROBUST)"
+  },
+  "ablation/elide/mnist-d1/ceiling": {
+   "value": 130,
+   "source": "results/e15_matrix.json rows[kind=pooled_f, instance=mnist-d1-cubic]",
+   "field": "n - pooled_f"
+  },
+  "ablation/arm/mnist/cubic": {
+   "value": {
+    "cert": 0.9,
+    "pgd": 0.9,
+    "n": 50
+   },
+   "source": "results/e9_mnist.json rows[kind=query, arm=cubic, tighten=True, eps255=2]",
+   "field": "status, attack_margin",
+   "reducer": "fraction ROBUST, fraction attack>0"
+  },
+  "ablation/arm/mnist/pwl": {
+   "value": {
+    "cert": 0.34,
+    "pgd": 0.34,
+    "n": 50
+   },
+   "source": "results/e9_mnist.json rows[kind=query, arm=pwl, tighten=True, eps255=2]",
+   "field": "status, attack_margin",
+   "reducer": "fraction ROBUST, fraction attack>0"
+  },
+  "ablation/arm/price": {
+   "value": {
+    "rmse_med": 2.8299905475112324,
+    "rmse_lo": 0.8658150321117992,
+    "rmse_hi": 6.040499253670005,
+    "acc_lo": -0.8333333333333415,
+    "acc_hi": 0.22222222222222365,
+    "n_reg": 6,
+    "n_cls": 3,
+    "n_fits": 135
+   },
+   "source": "results/e7_price.json rows[kind=headline] (+ kind=fit for the count)",
+   "field": "ratio_mean (reg: pwl/cubic held-out RMSE), pwl_acc_mean - cubic_acc_mean (cls)",
+   "reducer": "median/min/max"
+  },
+  "ablation/arm/exact_zero_unknown": {
+   "value": {
+    "n": 2010,
+    "n_unknown": 0
+   },
+   "source": "results/e15_matrix.json rows[kind=check, name=G2 ...]",
+   "field": "n, n_unknown"
+  },
+  "ablation/relu": {
+   "value": {
+    "n_nets": 26,
+    "n_pairs": 898,
+    "ibp_pwl": [
+     317,
+     0,
+     381
+    ],
+    "ibp_cub": [
+     340,
+     77,
+     381
+    ],
+    "union": [
+     402,
+     394,
+     429
+    ],
+    "star_lo": 0.07723025960546956,
+    "star_hi": 2.1793015296884484,
+    "milp_lo": 0.130276011770483,
+    "milp_hi": 2.0235728521613785,
+    "size_hi": 950.1672453703703,
+    "t_cap": 65.0,
+    "n_over_cap": 8
+   },
+   "source": "results/e18_relu_compare.json rows[kind in {h2h, agg, query, box, ablation, net}]",
+   "field": "n, verdict, secs, median_time_ratio_relu_over_kan, relu_params_nnz/kan_params",
+   "reducer": "rows with secs > T_LIM + T_SLACK (meta) count as timeouts; sums over the instances with at most 30 inputs (pykan boxes excluded); converted IBP: best s; union of proved qids per side over the 13 degree-3 networks with proof properties (converted side incl. the finer-conversion ablation); min/max over instances and networks"
+  },
+  "ablation_more/merge": {
+   "value": {
+    "width_x": 0.055247133684315,
+    "width_y": 0.06616186344479225,
+    "rows_never": 1202,
+    "rows_every": 42,
+    "secs_never": 186.63257460016757,
+    "secs_every": 1.8735424000769854,
+    "exact_never_K": 2,
+    "exact_never_stop": "n_stars>400",
+    "hybrid_never_K": 14,
+    "hybrid_never_stop": "numerical_abort"
+   },
+   "source": "results/e14_reachtube.json rows[kind=tube, k=30, arm in {cubic/approx/m1, cubic/approx/mInf}] + rows[kind=arm, cont=False]",
+   "field": "width_phys, n_pred_max, total_secs, K_used, stop_reason"
+  },
+  "ablation_more/split_cap": {
+   "value": {
+    "e1-annulus-cubic@1": {
+     "U": 4,
+     "R": 75,
+     "capped": 120,
+     "median_secs": 0.02721229993039742
+    },
+    "e1-annulus-cubic@16": {
+     "U": 0,
+     "R": 79,
+     "capped": 88,
+     "median_secs": 0.7940030000172555
+    },
+    "e1-annulus-cubic@256": {
+     "U": 0,
+     "R": 79,
+     "capped": 0,
+     "median_secs": 1.0111018000170588
+    },
+    "e1-annulus-cubic@4096": {
+     "U": 0,
+     "R": 79,
+     "capped": 0,
+     "median_secs": 1.004393249982968
+    },
+    "magic-cubic@1": {
+     "U": 3,
+     "R": 15,
+     "capped": 20,
+     "median_secs": 0.11269694997463375
+    },
+    "magic-cubic@16": {
+     "U": 3,
+     "R": 15,
+     "capped": 10,
+     "median_secs": 1.3292023499961942
+    },
+    "magic-cubic@256": {
+     "U": 3,
+     "R": 15,
+     "capped": 0,
+     "median_secs": 1.5173131500487216
+    },
+    "magic-cubic@4096": {
+     "U": 3,
+     "R": 15,
+     "capped": 0,
+     "median_secs": 1.420237399986945
+    }
+   },
+   "source": "results/e17_splitcap.json rows[kind=agg]",
+   "field": "n_robust, n_unknown, n_capped, median_secs",
+   "note": "E17 ran with 8 workers: times under parallel load"
+  },
+  "ablation/slope": {
+   "value": {
+    "n_e1": 120,
+    "n_cs1": 65,
+    "slack_removed": 0.003524701944818063,
+    "flips": 0,
+    "time_ratio": 1.3683691028661575,
+    "n_cells": 22351,
+    "n_better": 1038,
+    "max_rel": 0.524251374329635
+   },
+   "source": "results/e11_slope.json rows[kind in {e1, cs1, gap}] (paired on (eps,pos) and (prop,idx))",
+   "field": "margin, attack_margin, status/verdict, secs, used, chord_gap, opt_gap",
+   "reducer": "slack = mean(attack_margin - margin); removed = 1 - opt/chord; time = sum(opt secs)/sum(chord secs), pooled over E1 and CS1"
+  },
+  "ablation/pwa/K2": {
+   "value": {
+    "R": 88,
+    "ms": 31.762649974552915,
+    "n": 120
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K2]",
+   "field": "n_robust, median_secs"
+  },
+  "ablation/pwa/K4": {
+   "value": {
+    "R": 89,
+    "ms": 120.78200001269579,
+    "n": 120
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K4]",
+   "field": "n_robust, median_secs"
+  },
+  "ablation/pwa/K8": {
+   "value": {
+    "R": 90,
+    "ms": 906.9488999666646,
+    "n": 120
+   },
+   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K8]",
+   "field": "n_robust, median_secs"
+  },
+  "ablation_more/split_cap/magic_verdict_changes": {
+   "value": {
+    "counts_by_cap": {
+     "1": [
+      15,
+      2,
+      3
+     ],
+     "16": [
+      15,
+      2,
+      3
+     ],
+     "256": [
+      15,
+      2,
+      3
+     ],
+     "4096": [
+      15,
+      2,
+      3
+     ]
+    },
+    "counts_same": true,
+    "points_changing_verdict": {
+     "p11@0.02": {
+      "1": "UNKNOWN",
+      "16": "ROBUST",
+      "256": "ROBUST",
+      "4096": "ROBUST"
+     },
+     "p18@0.01": {
+      "1": "ROBUST",
+      "16": "UNKNOWN",
+      "256": "UNKNOWN",
+      "4096": "UNKNOWN"
+     }
+    }
+   },
+   "source": "results/e17_splitcap.json rows[kind=query, instance=magic-cubic] + rows[kind=agg, instance=magic-cubic]",
+   "field": "verdict per (qid, s_max); n_robust/n_falsified/n_unknown",
+   "reducer": "queries whose verdict is not the same at every cap"
+  },
+  "instances/e1-annulus-cubic": {
+   "value": {
+    "widths": [
+     2,
+     6,
+     2
+    ],
+    "params": 192,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 6,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 4,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 6,
+      "n_out": 2,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 4,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.00666666666666671,
+    "metric": "error or RMSE",
+    "N": 660,
+    "sha": "26b4409f"
+   },
+   "source": "benchmarks/index.json instances[name=e1-annulus-cubic] + benchmarks/props/e1-annulus-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/e1-annulus-pwl": {
+   "value": {
+    "widths": [
+     2,
+     6,
+     2
+    ],
+    "params": 120,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 6,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 4,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 6,
+      "n_out": 2,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 4,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.008333333333333304,
+    "metric": "error or RMSE",
+    "N": 660,
+    "sha": "2a92ba4c"
+   },
+   "source": "benchmarks/index.json instances[name=e1-annulus-pwl] + benchmarks/props/e1-annulus-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs5-moons-cubic": {
+   "value": {
+    "widths": [
+     2,
+     8,
+     2
+    ],
+    "params": 288,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 8,
+      "grid_min": -2.4,
+      "grid_max": 2.4,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 8,
+      "n_out": 2,
+      "grid_min": -2.4,
+      "grid_max": 2.4,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.0,
+    "metric": "error or RMSE",
+    "N": 500,
+    "sha": "2ba5a2a6"
+   },
+   "source": "benchmarks/index.json instances[name=cs5-moons-cubic] + benchmarks/props/cs5-moons-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs5-moons-pwl": {
+   "value": {
+    "widths": [
+     2,
+     8,
+     2
+    ],
+    "params": 288,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 8,
+      "grid_min": -2.4,
+      "grid_max": 2.4,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 8,
+      "n_out": 2,
+      "grid_min": -2.4,
+      "grid_max": 2.4,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.0,
+    "metric": "error or RMSE",
+    "N": 500,
+    "sha": "92ef2015"
+   },
+   "source": "benchmarks/index.json instances[name=cs5-moons-pwl] + benchmarks/props/cs5-moons-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs5b-tab4-cubic": {
+   "value": {
+    "widths": [
+     4,
+     6,
+     3
+    ],
+    "params": 378,
+    "layers": [
+     {
+      "n_in": 4,
+      "n_out": 6,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 6,
+      "n_out": 3,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.05666666666666664,
+    "metric": "error or RMSE",
+    "N": 120,
+    "sha": "64b92915"
+   },
+   "source": "benchmarks/index.json instances[name=cs5b-tab4-cubic] + benchmarks/props/cs5b-tab4-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs5b-tab4-pwl": {
+   "value": {
+    "widths": [
+     4,
+     6,
+     3
+    ],
+    "params": 378,
+    "layers": [
+     {
+      "n_in": 4,
+      "n_out": 6,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 6,
+      "n_out": 3,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.06000000000000005,
+    "metric": "error or RMSE",
+    "N": 120,
+    "sha": "4a60ab82"
+   },
+   "source": "benchmarks/index.json instances[name=cs5b-tab4-pwl] + benchmarks/props/cs5b-tab4-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/drybean-cubic": {
+   "value": {
+    "widths": [
+     16,
+     6,
+     7
+    ],
+    "params": 1242,
+    "layers": [
+     {
+      "n_in": 16,
+      "n_out": 6,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 6,
+      "n_out": 7,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.924,
+    "metric": "accuracy",
+    "N": 160,
+    "sha": "7cb235fb"
+   },
+   "source": "benchmarks/index.json instances[name=drybean-cubic] + benchmarks/props/drybean-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/drybean-pwl": {
+   "value": {
+    "widths": [
+     16,
+     6,
+     7
+    ],
+    "params": 1242,
+    "layers": [
+     {
+      "n_in": 16,
+      "n_out": 6,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 6,
+      "n_out": 7,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.907,
+    "metric": "accuracy",
+    "N": 160,
+    "sha": "3018e7e0"
+   },
+   "source": "benchmarks/index.json instances[name=drybean-pwl] + benchmarks/props/drybean-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/magic-cubic": {
+   "value": {
+    "widths": [
+     10,
+     10,
+     2
+    ],
+    "params": 1080,
+    "layers": [
+     {
+      "n_in": 10,
+      "n_out": 10,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 10,
+      "n_out": 2,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.857,
+    "metric": "accuracy",
+    "N": 160,
+    "sha": "73bf1718"
+   },
+   "source": "benchmarks/index.json instances[name=magic-cubic] + benchmarks/props/magic-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/magic-pwl": {
+   "value": {
+    "widths": [
+     10,
+     10,
+     2
+    ],
+    "params": 1080,
+    "layers": [
+     {
+      "n_in": 10,
+      "n_out": 10,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 10,
+      "n_out": 2,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.816,
+    "metric": "accuracy",
+    "N": 160,
+    "sha": "ef8de27b"
+   },
+   "source": "benchmarks/index.json instances[name=magic-pwl] + benchmarks/props/magic-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/wdbc-cubic": {
+   "value": {
+    "widths": [
+     30,
+     6,
+     2
+    ],
+    "params": 1728,
+    "layers": [
+     {
+      "n_in": 30,
+      "n_out": 6,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 6,
+      "n_out": 2,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.9912280701754386,
+    "metric": "accuracy",
+    "N": 160,
+    "sha": "062561a7"
+   },
+   "source": "benchmarks/index.json instances[name=wdbc-cubic] + benchmarks/props/wdbc-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/wdbc-pwl": {
+   "value": {
+    "widths": [
+     30,
+     6,
+     2
+    ],
+    "params": 1728,
+    "layers": [
+     {
+      "n_in": 30,
+      "n_out": 6,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 6,
+      "n_out": 2,
+      "grid_min": -3.0,
+      "grid_max": 3.0,
+      "num_cells": 8,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.9736842105263158,
+    "metric": "accuracy",
+    "N": 160,
+    "sha": "5f38e069"
+   },
+   "source": "benchmarks/index.json instances[name=wdbc-pwl] + benchmarks/props/wdbc-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/mnist-d1-cubic": {
+   "value": {
+    "widths": [
+     784,
+     10
+    ],
+    "params": 70560,
+    "layers": [
+     {
+      "n_in": 784,
+      "n_out": 10,
+      "grid_min": 0.0,
+      "grid_max": 1.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.9302,
+    "metric": "accuracy",
+    "N": 200,
+    "sha": "b7d046a6"
+   },
+   "source": "benchmarks/index.json instances[name=mnist-d1-cubic] + benchmarks/props/mnist-d1-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/mnist-d1-pwl": {
+   "value": {
+    "widths": [
+     784,
+     10
+    ],
+    "params": 47040,
+    "layers": [
+     {
+      "n_in": 784,
+      "n_out": 10,
+      "grid_min": 0.0,
+      "grid_max": 1.0,
+      "num_cells": 5,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.9228,
+    "metric": "accuracy",
+    "N": 200,
+    "sha": "fad9b165"
+   },
+   "source": "benchmarks/index.json instances[name=mnist-d1-pwl] + benchmarks/props/mnist-d1-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/fashion-fckan-cubic": {
+   "value": {
+    "widths": [
+     784,
+     10
+    ],
+    "params": 70560,
+    "layers": [
+     {
+      "n_in": 784,
+      "n_out": 10,
+      "grid_min": 0.0,
+      "grid_max": 1.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.856,
+    "metric": "accuracy",
+    "N": 200,
+    "sha": "142d275d"
+   },
+   "source": "benchmarks/index.json instances[name=fashion-fckan-cubic] + benchmarks/props/fashion-fckan-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/mnist-depth2-cubic": {
+   "value": {
+    "widths": [
+     784,
+     16,
+     10
+    ],
+    "params": 114336,
+    "layers": [
+     {
+      "n_in": 784,
+      "n_out": 16,
+      "grid_min": 0.0,
+      "grid_max": 1.0,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 16,
+      "n_out": 10,
+      "grid_min": -157.12051406950346,
+      "grid_max": 75.09538510261912,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.9369,
+    "metric": "accuracy",
+    "N": 50,
+    "sha": "a2dc2335"
+   },
+   "source": "benchmarks/index.json instances[name=mnist-depth2-cubic] + benchmarks/props/mnist-depth2-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs1-barrier-cubic": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 135,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.0045389794631699384,
+    "metric": "error or RMSE",
+    "N": 65,
+    "sha": "f22c9f89"
+   },
+   "source": "benchmarks/index.json instances[name=cs1-barrier-cubic] + benchmarks/props/cs1-barrier-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs1-barrier-pwl": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 255,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.006236124113697457,
+    "metric": "error or RMSE",
+    "N": 65,
+    "sha": "74d2d9f7"
+   },
+   "source": "benchmarks/index.json instances[name=cs1-barrier-pwl] + benchmarks/props/cs1-barrier-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs1-ctrl-cubic": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 135,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.002414341136203765,
+    "metric": "error or RMSE",
+    "N": 64,
+    "sha": "b14555d3"
+   },
+   "source": "benchmarks/index.json instances[name=cs1-ctrl-cubic] + benchmarks/props/cs1-ctrl-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs1-ctrl-pwl": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 255,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.0015746552002327534,
+    "metric": "error or RMSE",
+    "N": 64,
+    "sha": "f75817ba"
+   },
+   "source": "benchmarks/index.json instances[name=cs1-ctrl-pwl] + benchmarks/props/cs1-ctrl-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs2-toy-cubic": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 135,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.005140893388029888,
+    "metric": "error or RMSE",
+    "N": 36,
+    "sha": "a3362957"
+   },
+   "source": "benchmarks/index.json instances[name=cs2-toy-cubic] + benchmarks/props/cs2-toy-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs2-toy-pwl": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 255,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.013599274497214925,
+    "metric": "error or RMSE",
+    "N": 36,
+    "sha": "7c10228d"
+   },
+   "source": "benchmarks/index.json instances[name=cs2-toy-pwl] + benchmarks/props/cs2-toy-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs3-lv-cubic": {
+   "value": {
+    "widths": [
+     2,
+     10,
+     2
+    ],
+    "params": 360,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 10,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 10,
+      "n_out": 2,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.0034571283444367567,
+    "metric": "error or RMSE",
+    "N": 21,
+    "sha": "a6939763"
+   },
+   "source": "benchmarks/index.json instances[name=cs3-lv-cubic] + benchmarks/props/cs3-lv-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs3-lv-pwl": {
+   "value": {
+    "widths": [
+     2,
+     10,
+     2
+    ],
+    "params": 680,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 10,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 10,
+      "n_out": 2,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.006101079678109372,
+    "metric": "error or RMSE",
+    "N": 21,
+    "sha": "5886c0af"
+   },
+   "source": "benchmarks/index.json instances[name=cs3-lv-pwl] + benchmarks/props/cs3-lv-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs4-feynman-cubic": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 135,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 5,
+      "degree": 3,
+      "use_base": true
+     }
+    ],
+    "held_out": 0.00400398979371036,
+    "metric": "error or RMSE",
+    "N": 64,
+    "sha": "4469231a"
+   },
+   "source": "benchmarks/index.json instances[name=cs4-feynman-cubic] + benchmarks/props/cs4-feynman-cubic.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "instances/cs4-feynman-pwl": {
+   "value": {
+    "widths": [
+     2,
+     5,
+     1
+    ],
+    "params": 255,
+    "layers": [
+     {
+      "n_in": 2,
+      "n_out": 5,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     },
+     {
+      "n_in": 5,
+      "n_out": 1,
+      "grid_min": -1.6,
+      "grid_max": 1.6,
+      "num_cells": 16,
+      "degree": 1,
+      "use_base": false
+     }
+    ],
+    "held_out": 0.006192722008566091,
+    "metric": "error or RMSE",
+    "N": 64,
+    "sha": "cafecfc3"
+   },
+   "source": "benchmarks/index.json instances[name=cs4-feynman-pwl] + benchmarks/props/cs4-feynman-pwl.json",
+   "field": "widths, params, layers, training.test, properties, weights_sha256"
+  },
+  "matrix/e1-annulus-pwl/ibp": {
+   "value": [
+    250,
+    220,
+    190
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.006868199969176203,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-pwl/ibp-elide": {
+   "value": [
+    251,
+    220,
+    189
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.009064200043212622,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-pwl/crown": {
+   "value": [
+    322,
+    220,
+    118
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.00705615000333637,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-pwl/crown-best": {
+   "value": [
+    323,
+    220,
+    117
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.009323299978859723,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-pwl/star-approx": {
+   "value": [
+    349,
+    220,
+    91
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.02363640005933121,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-pwl/star-exact": {
+   "value": [
+    440,
+    220,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.2936020999914035,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-pwl/exact-milp": {
+   "value": [
+    440,
+    220,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.01865209999959916,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/ibp": {
+   "value": [
+    422,
+    5,
+    73
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.008325550006702542,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/ibp-elide": {
+   "value": [
+    424,
+    5,
+    71
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.011206499999389052,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/crown": {
+   "value": [
+    438,
+    5,
+    57
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.00879780005197972,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/crown-best": {
+   "value": [
+    439,
+    5,
+    56
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.011745949974283576,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/star-approx": {
+   "value": [
+    471,
+    4,
+    25
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.03264600003603846,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/star-exact": {
+   "value": [
+    495,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.5161727999802679,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-pwl/exact-milp": {
+   "value": [
+    495,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.025072099990211427,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/ibp": {
+   "value": [
+    111,
+    4,
+    5
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.003221500024665147,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/ibp-elide": {
+   "value": [
+    112,
+    4,
+    4
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.005819200014229864,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/crown": {
+   "value": [
+    115,
+    4,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0035296999849379063,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/crown-best": {
+   "value": [
+    115,
+    4,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.00628919992595911,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/star-approx": {
+   "value": [
+    115,
+    4,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.02610215003369376,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/star-exact": {
+   "value": [
+    116,
+    4,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.06851539993658662,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-pwl/exact-milp": {
+   "value": [
+    116,
+    4,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.007389600039459765,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/ibp": {
+   "value": [
+    103,
+    12,
+    45
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.009436349966563284,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/ibp-elide": {
+   "value": [
+    129,
+    12,
+    19
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.01973940001334995,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/crown": {
+   "value": [
+    120,
+    12,
+    28
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.010730199981480837,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/crown-best": {
+   "value": [
+    134,
+    12,
+    14
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.019869449955876917,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/star-approx": {
+   "value": [
+    138,
+    13,
+    9
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.08371574996272102,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/star-exact": {
+   "value": [
+    147,
+    13,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.5651113500352949,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-pwl/exact-milp": {
+   "value": [
+    147,
+    13,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.19206625001970679,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/ibp": {
+   "value": [
+    83,
+    39,
+    38
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0088282500510104,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/ibp-elide": {
+   "value": [
+    87,
+    39,
+    34
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.012674900004640222,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/crown": {
+   "value": [
+    104,
+    39,
+    17
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.009640600066632032,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/crown-best": {
+   "value": [
+    105,
+    39,
+    16
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.01399015006609261,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/star-approx": {
+   "value": [
+    106,
+    39,
+    15
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.06723659997805953,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/star-exact": {
+   "value": [
+    121,
+    39,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 1.5694561500567943,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-pwl/exact-milp": {
+   "value": [
+    121,
+    39,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.03177735005738214,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/ibp": {
+   "value": [
+    152,
+    6,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.005257949989754707,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/ibp-elide": {
+   "value": [
+    153,
+    6,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.006451799941714853,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/crown": {
+   "value": [
+    154,
+    6,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.005681649956386536,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/crown-best": {
+   "value": [
+    154,
+    6,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.006903799949213862,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/star-approx": {
+   "value": [
+    154,
+    6,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.11123934999341145,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/star-exact": {
+   "value": [
+    154,
+    6,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.3532846000161953,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-pwl/exact-milp": {
+   "value": [
+    154,
+    6,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.017141050018835813,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-pwl/ibp": {
+   "value": [
+    35,
+    143,
+    22
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0417717500240542,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-pwl/ibp-elide": {
+   "value": [
+    57,
+    143,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-pwl, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.08395389997167513,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-pwl/crown": {
+   "value": [
+    57,
+    143,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.04136274999473244,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-pwl/crown-best": {
+   "value": [
+    57,
+    143,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-pwl, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.08311274996958673,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-pwl/star-approx": {
+   "value": [
+    57,
+    143,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.1980368499935139,
+   "timing": "owner's single-process rows",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-pwl/ibp": {
+   "value": [
+    60,
+    0,
+    5
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0029099000385031104,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-pwl/crown": {
+   "value": [
+    63,
+    0,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0027306999545544386,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-pwl/star-approx": {
+   "value": [
+    64,
+    0,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.02037059993017465,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-pwl/star-exact": {
+   "value": [
+    65,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.24501469999086112,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-pwl/exact-milp": {
+   "value": [
+    65,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.03237180004362017,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-pwl/ibp": {
+   "value": [
+    63,
+    0,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.005912599968723953,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-pwl/crown": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.005519099999219179,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-pwl/star-approx": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.02426335000200197,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-pwl/star-exact": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 2.0151690499624237,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-pwl/exact-milp": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.28312390006612986,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-pwl/ibp": {
+   "value": 1.2704348872794278,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-pwl, member=ibp]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.006042399967554957,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-pwl/crown": {
+   "value": 1.4728195738583252,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-pwl, member=crown]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.0058892000233754516,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-pwl/star-approx": {
+   "value": 1.2062624880391748,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-pwl, member=star-approx]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.023985449981410056,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-pwl/star-exact": {
+   "value": 1.0005739619364897,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-pwl, member=star-exact]",
+   "field": "mean_width_ratio",
+   "median_secs": 3.342599900031928,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-pwl/exact-milp": {
+   "value": 1.0005786368790976,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-pwl, member=exact-milp]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.45934209995903075,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-pwl/ibp": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.011505799950100482,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-pwl/crown": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.011442499933764338,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-pwl/star-approx": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.041594200069084764,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-pwl/star-exact": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 2.35621519992128,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-pwl/exact-milp": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.1248440999770537,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-pwl/ibp": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-pwl, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.006254050007555634,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-pwl/crown": {
+   "value": [
+    63,
+    0,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-pwl, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.005788249953184277,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-pwl/star-approx": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-pwl, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.023336100042797625,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-pwl/star-exact": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-pwl, member=star-exact]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 1.842403199931141,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-pwl/exact-milp": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-pwl, member=exact-milp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.20769160002237186,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/ibp": {
+   "value": [
+    407,
+    209,
+    44
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.012579349975567311,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/ibp-elide": {
+   "value": [
+    408,
+    209,
+    43
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.016993850003927946,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/crown": {
+   "value": [
+    423,
+    209,
+    28
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.012691000010818243,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/crown-best": {
+   "value": [
+    423,
+    209,
+    28
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.017273850040510297,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/star-approx": {
+   "value": [
+    435,
+    209,
+    16
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.03135329991346225,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/star-hybrid": {
+   "value": [
+    450,
+    209,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.7012079500127584,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/e1-annulus-cubic/pwa-milp-K4": {
+   "value": [
+    441,
+    209,
+    10
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=e1-annulus-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.18836144998203963,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/cs5-moons-cubic/ibp": {
+   "value": [
+    483,
+    9,
+    8
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.018602650030516088,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-cubic/ibp-elide": {
+   "value": [
+    483,
+    9,
+    8
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.025348099996335804,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-cubic/crown": {
+   "value": [
+    487,
+    9,
+    4
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.018842499994207174,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-cubic/crown-best": {
+   "value": [
+    487,
+    9,
+    4
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.025723850005306304,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-cubic/star-approx": {
+   "value": [
+    489,
+    9,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.04714265000075102,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-cubic/star-hybrid": {
+   "value": [
+    491,
+    9,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.39836019999347627,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5-moons-cubic/pwa-milp-K4": {
+   "value": [
+    491,
+    9,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5-moons-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.4659696000162512,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/cs5b-tab4-cubic/ibp": {
+   "value": [
+    113,
+    5,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.02284510002937168,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-cubic/ibp-elide": {
+   "value": [
+    114,
+    5,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.03250459994887933,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-cubic/crown": {
+   "value": [
+    115,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.022911000007297844,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-cubic/crown-best": {
+   "value": [
+    115,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.032185050018597394,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-cubic/star-approx": {
+   "value": [
+    115,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.05571004998637363,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-cubic/star-hybrid": {
+   "value": [
+    115,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.1118346499861218,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs5b-tab4-cubic/pwa-milp-K4": {
+   "value": [
+    115,
+    5,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs5b-tab4-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 2.6116149500594474,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/drybean-cubic/ibp": {
+   "value": [
+    146,
+    3,
+    11
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.07188065000809729,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-cubic/ibp-elide": {
+   "value": [
+    151,
+    3,
+    6
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.09071860002586618,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-cubic/crown": {
+   "value": [
+    155,
+    3,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.07292919995961711,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-cubic/crown-best": {
+   "value": [
+    157,
+    3,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.09343760000774637,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-cubic/star-approx": {
+   "value": [
+    155,
+    3,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.1645972999976948,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-cubic/star-hybrid": {
+   "value": [
+    156,
+    3,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.514521449978929,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/drybean-cubic/pwa-milp-K4": {
+   "value": [
+    152,
+    3,
+    5
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=drybean-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 41.035586350015365,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 156
+  },
+  "matrix/magic-cubic/ibp": {
+   "value": [
+    121,
+    13,
+    26
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.06488175003323704,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-cubic/ibp-elide": {
+   "value": [
+    122,
+    13,
+    25
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.075328049948439,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-cubic/crown": {
+   "value": [
+    139,
+    13,
+    8
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.06656880001537502,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-cubic/crown-best": {
+   "value": [
+    140,
+    13,
+    7
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.07515214994782582,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-cubic/star-approx": {
+   "value": [
+    141,
+    13,
+    6
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.14907510002376512,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-cubic/star-hybrid": {
+   "value": [
+    142,
+    13,
+    5
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 1.0915952000650577,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/magic-cubic/pwa-milp-K4": {
+   "value": [
+    132,
+    13,
+    15
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=magic-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 8.286163199984003,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 158
+  },
+  "matrix/wdbc-cubic/ibp": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0841673999093473,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-cubic/ibp-elide": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.08870650001335889,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-cubic/crown": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.08590625005308539,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-cubic/crown-best": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.09019335004268214,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-cubic/star-approx": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.19562989997211844,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-cubic/star-hybrid": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.6273571500205435,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/wdbc-cubic/pwa-milp-K4": {
+   "value": [
+    158,
+    2,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=wdbc-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 10.802320800023153,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 91
+  },
+  "matrix/mnist-d1-cubic/ibp": {
+   "value": [
+    99,
+    70,
+    31
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 4.723109249956906,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-cubic/ibp-elide": {
+   "value": [
+    130,
+    70,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 8.844532800023444,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-cubic/crown": {
+   "value": [
+    128,
+    70,
+    2
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 4.7259472500300035,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-cubic/crown-best": {
+   "value": [
+    129,
+    70,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 8.814991549937986,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-d1-cubic/star-approx": {
+   "value": [
+    129,
+    70,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-d1-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 3.3257907000370324,
+   "timing": "owner's single-process rows",
+   "n_queries_capped": null
+  },
+  "matrix/fashion-fckan-cubic/ibp": {
+   "value": [
+    84,
+    102,
+    14
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=fashion-fckan-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 4.519876499951351,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/fashion-fckan-cubic/ibp-elide": {
+   "value": [
+    98,
+    102,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=fashion-fckan-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 8.519941849983297,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/fashion-fckan-cubic/crown": {
+   "value": [
+    98,
+    102,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=fashion-fckan-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 4.55783624999458,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/fashion-fckan-cubic/crown-best": {
+   "value": [
+    98,
+    102,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=fashion-fckan-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 8.563994250027463,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/fashion-fckan-cubic/star-approx": {
+   "value": [
+    98,
+    102,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=fashion-fckan-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 3.4789720499538817,
+   "timing": "owner's single-process rows",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-depth2-cubic/ibp": {
+   "value": [
+    38,
+    3,
+    9
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-depth2-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 9.808997199987061,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-depth2-cubic/ibp-elide": {
+   "value": [
+    44,
+    3,
+    3
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-depth2-cubic, member=ibp-elide]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 9.884446599986404,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-depth2-cubic/crown": {
+   "value": [
+    47,
+    3,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-depth2-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 9.543003599974327,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-depth2-cubic/crown-best": {
+   "value": [
+    47,
+    3,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-depth2-cubic, member=crown-best]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 9.617902499972843,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/mnist-depth2-cubic/star-approx": {
+   "value": [
+    47,
+    3,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=mnist-depth2-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 9.865412099985406,
+   "timing": "owner's single-process rows",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-cubic/ibp": {
+   "value": [
+    59,
+    0,
+    6
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.009023200022056699,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-cubic/crown": {
+   "value": [
+    65,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.008707700064405799,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-cubic/star-approx": {
+   "value": [
+    65,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.025728800101205707,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-cubic/star-hybrid": {
+   "value": [
+    65,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.12140699999872595,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-barrier-cubic/pwa-milp-K4": {
+   "value": [
+    65,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-barrier-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.13187810010276735,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/cs1-ctrl-cubic/ibp": {
+   "value": [
+    63,
+    0,
+    1
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.008991500013507903,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-cubic/crown": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.008846200013067573,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-cubic/star-approx": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.026261449966114014,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-cubic/star-hybrid": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.1624643500545062,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs1-ctrl-cubic/pwa-milp-K4": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs1-ctrl-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.14429670001845807,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/cs2-toy-cubic/ibp": {
+   "value": 1.5531854956405806,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-cubic, member=ibp]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.00801314995624125,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-cubic/crown": {
+   "value": 1.3126517329465492,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-cubic, member=crown]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.007259750040248036,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-cubic/star-approx": {
+   "value": 1.1252895469401885,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-cubic, member=star-approx]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.026580699952319264,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-cubic/star-hybrid": {
+   "value": 1.0694696620759916,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-cubic, member=star-hybrid]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.32288405002327636,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs2-toy-cubic/pwa-milp-K4": {
+   "value": 1.038148198796516,
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs2-toy-cubic, member=pwa-milp-K4]",
+   "field": "mean_width_ratio",
+   "median_secs": 0.09729375003371388,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/cs3-lv-cubic/ibp": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.02211579994764179,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-cubic/crown": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.020664899959228933,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-cubic/star-approx": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.0584792000008747,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-cubic/star-hybrid": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.2764134000753984,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs3-lv-cubic/pwa-milp-K4": {
+   "value": [
+    21,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs3-lv-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 2.697285300004296,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "matrix/cs4-feynman-cubic/ibp": {
+   "value": [
+    57,
+    0,
+    7
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-cubic, member=ibp]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.008787300030235201,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-cubic/crown": {
+   "value": [
+    60,
+    0,
+    4
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-cubic, member=crown]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.008691650000400841,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-cubic/star-approx": {
+   "value": [
+    61,
+    0,
+    3
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-cubic, member=star-approx]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.026588850014377385,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-cubic/star-hybrid": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-cubic, member=star-hybrid]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.20018944999901578,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": null
+  },
+  "matrix/cs4-feynman-cubic/pwa-milp-K4": {
+   "value": [
+    64,
+    0,
+    0
+   ],
+   "source": "results/e15_matrix.json rows[kind=agg, instance=cs4-feynman-cubic, member=pwa-milp-K4]",
+   "field": "n_proved/n_falsified/n_unknown",
+   "median_secs": 0.13988315005553886,
+   "timing": "E15, parallel load (appendix only)",
+   "n_queries_capped": 0
+  },
+  "wilson/mnist-d1-cubic/1": {
+   "value": {
+    "k": 49,
+    "n": 50,
+    "lo": 0.8950455641036219,
+    "hi": 0.9964607407283539,
+    "pgd": 49
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member in {star-approx, attack}, eps255=1]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-cubic/2": {
+   "value": {
+    "k": 45,
+    "n": 50,
+    "lo": 0.7863976856252035,
+    "hi": 0.9565242350681096,
+    "pgd": 45
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member in {star-approx, attack}, eps255=2]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-cubic/4": {
+   "value": {
+    "k": 28,
+    "n": 50,
+    "lo": 0.4230602802165686,
+    "hi": 0.6883780078874284,
+    "pgd": 28
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member in {star-approx, attack}, eps255=4]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-cubic/8": {
+   "value": {
+    "k": 7,
+    "n": 50,
+    "lo": 0.06950833427016294,
+    "hi": 0.2618619371058554,
+    "pgd": 8
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-cubic, member in {star-approx, attack}, eps255=8]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-pwl/1": {
+   "value": {
+    "k": 37,
+    "n": 50,
+    "lo": 0.6044684273515117,
+    "hi": 0.8412847250644762,
+    "pgd": 37
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member in {star-approx, attack}, eps255=1]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-pwl/2": {
+   "value": {
+    "k": 17,
+    "n": 50,
+    "lo": 0.2243694922250009,
+    "hi": 0.478461739497674,
+    "pgd": 17
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member in {star-approx, attack}, eps255=2]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-pwl/4": {
+   "value": {
+    "k": 3,
+    "n": 50,
+    "lo": 0.02061497034897397,
+    "hi": 0.16217091688838173,
+    "pgd": 3
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member in {star-approx, attack}, eps255=4]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-d1-pwl/8": {
+   "value": {
+    "k": 0,
+    "n": 50,
+    "lo": 6.938893903907228e-18,
+    "hi": 0.07134759913335872,
+    "pgd": 0
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-d1-pwl, member in {star-approx, attack}, eps255=8]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/fashion-fckan-cubic/1": {
+   "value": {
+    "k": 43,
+    "n": 50,
+    "lo": 0.7381380628941446,
+    "hi": 0.9304916657298371,
+    "pgd": 43
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member in {star-approx, attack}, eps255=1]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/fashion-fckan-cubic/2": {
+   "value": {
+    "k": 34,
+    "n": 50,
+    "lo": 0.5418970269185592,
+    "hi": 0.7924178373934316,
+    "pgd": 34
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member in {star-approx, attack}, eps255=2]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/fashion-fckan-cubic/4": {
+   "value": {
+    "k": 20,
+    "n": 50,
+    "lo": 0.27608389730256544,
+    "hi": 0.5381856225241064,
+    "pgd": 20
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member in {star-approx, attack}, eps255=4]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/fashion-fckan-cubic/8": {
+   "value": {
+    "k": 1,
+    "n": 50,
+    "lo": 0.003539259271646236,
+    "hi": 0.10495443589637815,
+    "pgd": 1
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=fashion-fckan-cubic, member in {star-approx, attack}, eps255=8]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-depth2-cubic/1": {
+   "value": {
+    "k": 24,
+    "n": 25,
+    "lo": 0.8045593626380625,
+    "hi": 0.9929037664980127,
+    "pgd": 24
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member in {star-approx, attack}, eps255=1]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  },
+  "wilson/mnist-depth2-cubic/2": {
+   "value": {
+    "k": 23,
+    "n": 25,
+    "lo": 0.7503389104960468,
+    "hi": 0.9777795987151524,
+    "pgd": 23
+   },
+   "source": "results/e15_matrix.json rows[kind=query, instance=mnist-depth2-cubic, member in {star-approx, attack}, eps255=2]",
+   "field": "verdict, attack_margin",
+   "reducer": "count; Wilson 95% (z=1.96)"
+  }
+ }
+}
