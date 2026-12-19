@@ -7,6 +7,8 @@ name = "kanverify"
 version = "0.1.0"
 description = "Star-set reachability and formal verification for Kolmogorov-Arnold Networks"
 readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Ben Wooding"}, {name = "Taylor T. Johnson"}]
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
 

@@ -440,3 +440,7 @@ The development contains no occurrences of `sorry`.
   number was changed.
 * Some `results/*.md` files contain drafting aids (e.g. blocks headed
   "PAPER UPDATE"); they restate numbers from the same JSON rows.
+
+## Licence
+
+This artifact is released under the MIT License; see `LICENSE`.
