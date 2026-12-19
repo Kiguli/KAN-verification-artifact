@@ -1,0 +1,90 @@
+{
+ "rows": [
+  {
+   "j": 0,
+   "h": 0.5760000000000001,
+   "gap_float": 0.16718828573032063,
+   "gap_rigorous": 0.16555589933640835,
+   "floor_float": 0.001632571669010514,
+   "floor_rigorous": 3.229350238396463e-07,
+   "floor_ratio_float": 0.009764868763855248,
+   "floor_ratio_rigorous": 1.950610187459673e-06
+  },
+  {
+   "j": 1,
+   "h": 0.28800000000000003,
+   "gap_float": 0.09625214029289175,
+   "gap_rigorous": 0.0958631004380801,
+   "floor_float": 0.0008256625527847893,
+   "floor_rigorous": 8.073375595991157e-08,
+   "floor_ratio_float": 0.008578121486673734,
+   "floor_ratio_rigorous": 8.421776010891607e-07
+  },
+  {
+   "j": 2,
+   "h": 0.14400000000000002,
+   "gap_float": 0.033125985429157456,
+   "gap_rigorous": 0.03301992073961646,
+   "floor_float": 0.00040601362498435164,
+   "floor_rigorous": 2.0183438989977893e-08,
+   "floor_ratio_float": 0.012256650473165362,
+   "floor_ratio_rigorous": 6.112503766782916e-07
+  },
+  {
+   "j": 3,
+   "h": 0.07200000000000001,
+   "gap_float": 0.00944649096115846,
+   "gap_rigorous": 0.009413281533048767,
+   "floor_float": 0.0002001571707679242,
+   "floor_rigorous": 5.045859747510407e-09,
+   "floor_ratio_float": 0.021188520858265676,
+   "floor_ratio_rigorous": 5.360362090303016e-07
+  },
+  {
+   "j": 4,
+   "h": 0.036000000000000004,
+   "gap_float": 0.0025110696920327413,
+   "gap_rigorous": 0.002499134501163347,
+   "floor_float": 9.92230213438691e-05,
+   "floor_rigorous": 1.2614649368776018e-09,
+   "floor_ratio_float": 0.03951424433128611,
+   "floor_ratio_rigorous": 5.047607226783472e-07
+  },
+  {
+   "j": 5,
+   "h": 0.018000000000000002,
+   "gap_float": 0.0006478981471602641,
+   "gap_rigorous": 0.000643062073754308,
+   "floor_float": 4.937972546078249e-05,
+   "floor_rigorous": 3.1536623421940046e-10,
+   "floor_ratio_float": 0.07621525957006313,
+   "floor_ratio_rigorous": 4.904133630183439e-07
+  },
+  {
+   "j": 6,
+   "h": 0.009000000000000001,
+   "gap_float": 0.00016519287235250424,
+   "gap_rigorous": 0.00016305322248943988,
+   "floor_float": 2.4629679652462464e-05,
+   "floor_rigorous": 7.884155855485011e-11,
+   "floor_ratio_float": 0.14909650338850766,
+   "floor_ratio_rigorous": 4.835326609994248e-07
+  },
+  {
+   "j": 7,
+   "h": 0.0045000000000000005,
+   "gap_float": 4.3972243849665915e-05,
+   "gap_rigorous": 4.104944959903989e-05,
+   "floor_float": 1.2299514459856006e-05,
+   "floor_rigorous": 1.971038963871253e-11,
+   "floor_ratio_float": 0.2797108671985465,
+   "floor_ratio_rigorous": 4.801620930667372e-07
+  }
+ ],
+ "gate": 0.05,
+ "max_floor_ratio_float": 0.2797108671985465,
+ "max_floor_ratio_rigorous": 6.112503766782916e-07,
+ "slope_float": 1.9215114620600966,
+ "slope_rigorous": 1.9363153603049652,
+ "note": "part C's end-to-end slope (1.46 over G >= 4) is a training-convergence effect, not a numerical one, and is not revisited"
+}

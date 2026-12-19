@@ -95,8 +95,8 @@
    "resolved_whose_source_file_is_absent": [],
    "passed": true
   },
-  "wall_secs": 21.2624,
-  "written": "2026-09-26 03:04",
+  "wall_secs": 33.033,
+  "written": "2026-11-11 16:48",
   "numpy": "2.2.6"
  },
  "rows": [
@@ -6546,9 +6546,9 @@
    "exp_id": "SUMMARY",
    "budget": "< 1 min",
    "budget_secs": 60.0,
-   "actual_secs": 21.262,
-   "actual": "21.26 s",
-   "ratio": 0.3543739400008538,
+   "actual_secs": 33.033,
+   "actual": "33.03 s",
+   "ratio": 0.5505506916670129,
    "over": false,
    "source": "this run"
   },

@@ -1,0 +1,261 @@
+{
+ "id": "e22_validate",
+ "registered_checks": [
+  {
+   "id": "V1",
+   "what": "sup|silu'| < 1.1 and sup|silu''| < 0.501 proved on R by arb branch and bound (constants of the rigorous enclosures)",
+   "pass_if": "both proved"
+  },
+  {
+   "id": "V2",
+   "what": "the rigorous forward pass encloses the float64 forward pass of every benchmark network (1,000 points per network for <= 30 inputs, 50 at 784 inputs, on and beyond the query boxes)",
+   "pass_if": "0 points outside"
+  },
+  {
+   "id": "V3",
+   "what": "reproduction: the re-run float64 verdict of every member equals the recorded E15/E19 verdict on every query",
+   "pass_if": "0 verdict differences"
+  },
+  {
+   "id": "V4",
+   "what": "every recorded ROBUST/PROVED verdict and every certified enclosure of the members re-certified here is validated by the rigorous bound",
+   "pass_if": "0 validation failures"
+  },
+  {
+   "id": "V5",
+   "what": "no validated lower bound exceeds the rigorously evaluated attack/sample value (rigorous soundness sanity check)",
+   "pass_if": "0 violations"
+  },
+  {
+   "id": "V6",
+   "what": "every pooled counterexample of Table 2 re-executes as a violation in interval arithmetic",
+   "pass_if": "0 unconfirmed"
+  },
+  {
+   "id": "V7",
+   "what": "the float64 bound never exceeds the validated bound by more than 1e-9 (float optimism beyond rounding)",
+   "pass_if": "0 cases"
+  },
+  {
+   "id": "V8",
+   "what": "every region star dropped as empty by the float run has a rigorous Farkas emptiness certificate (else it is kept and propagated)",
+   "pass_if": "reported (no pass/fail on the verdict)"
+  },
+  {
+   "id": "V9",
+   "what": "MILP / PWA-MILP proofs: each has an independent validated certificate of the same query",
+   "pass_if": "0 without"
+  }
+ ],
+ "registered_at": "2026-11-07 20:45:12",
+ "python": "3.10.11",
+ "numpy": "2.2.6",
+ "flint": "0.9.0",
+ "scipy": "1.15.3",
+ "preflight": {
+  "silu": {
+   "silu_d1": {
+    "bound": 1.1,
+    "proved": true,
+    "boxes": 541,
+    "interval": [
+     -60.0,
+     60.0
+    ]
+   },
+   "silu_d2": {
+    "bound": 0.501,
+    "proved": true,
+    "boxes": 161,
+    "interval": [
+     -60.0,
+     60.0
+    ]
+   }
+  },
+  "forward": [
+   {
+    "instance": "e1-annulus-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 5.648814749292796e-13,
+    "max_float_piece_minus_exact": 1.7763568394002505e-14
+   },
+   {
+    "instance": "e1-annulus-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 1.708855279503041e-12,
+    "max_float_piece_minus_exact": 2.4158453015843406e-13
+   },
+   {
+    "instance": "cs1-barrier-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 1.1812772982011666e-13,
+    "max_float_piece_minus_exact": 1.2434497875801753e-14
+   },
+   {
+    "instance": "cs1-barrier-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 2.7711166694643907e-13,
+    "max_float_piece_minus_exact": 3.197442310920451e-13
+   },
+   {
+    "instance": "cs1-ctrl-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 3.9745984281580604e-14,
+    "max_float_piece_minus_exact": 1.0658141036401503e-14
+   },
+   {
+    "instance": "cs1-ctrl-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 1.2756462552943049e-13,
+    "max_float_piece_minus_exact": 1.2967404927621828e-13
+   },
+   {
+    "instance": "cs2-toy-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 8.881784197001252e-14,
+    "max_float_piece_minus_exact": 1.2434497875801753e-14
+   },
+   {
+    "instance": "cs2-toy-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 6.856737400084967e-13,
+    "max_float_piece_minus_exact": 1.9895196601282805e-13
+   },
+   {
+    "instance": "cs3-lv-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 9.547918011776346e-14,
+    "max_float_piece_minus_exact": 1.4210854715202004e-14
+   },
+   {
+    "instance": "cs3-lv-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 3.7692071686024065e-13,
+    "max_float_piece_minus_exact": 2.7000623958883807e-13
+   },
+   {
+    "instance": "cs4-feynman-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 6.039613253960852e-14,
+    "max_float_piece_minus_exact": 1.4210854715202004e-14
+   },
+   {
+    "instance": "cs4-feynman-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 1.8829382497642655e-13,
+    "max_float_piece_minus_exact": 5.968558980384842e-13
+   },
+   {
+    "instance": "cs5-moons-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 6.838973831690964e-13,
+    "max_float_piece_minus_exact": 2.4868995751603507e-14
+   },
+   {
+    "instance": "cs5-moons-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 8.242295734817162e-13,
+    "max_float_piece_minus_exact": 8.881784197001252e-14
+   },
+   {
+    "instance": "cs5b-tab4-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 5.364597654988756e-13,
+    "max_float_piece_minus_exact": 1.4210854715202004e-14
+   },
+   {
+    "instance": "cs5b-tab4-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 1.730171561575844e-12,
+    "max_float_piece_minus_exact": 1.5276668818842154e-13
+   },
+   {
+    "instance": "mnist-d1-cubic",
+    "n": 50,
+    "outside": 0,
+    "max_width": 4.5503156798076816e-11,
+    "max_float_piece_minus_exact": 3.623767952376511e-12
+   },
+   {
+    "instance": "mnist-d1-pwl",
+    "n": 50,
+    "outside": 0,
+    "max_width": 3.998934516857844e-11,
+    "max_float_piece_minus_exact": 1.0658141036401503e-14
+   },
+   {
+    "instance": "fashion-fckan-cubic",
+    "n": 50,
+    "outside": 0,
+    "max_width": 3.520028712955536e-11,
+    "max_float_piece_minus_exact": 3.382183422218077e-12
+   },
+   {
+    "instance": "mnist-depth2-cubic",
+    "n": 50,
+    "outside": 0,
+    "max_width": 3.404636572668096e-10,
+    "max_float_piece_minus_exact": 2.1827872842550278e-11
+   },
+   {
+    "instance": "magic-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 2.303934820702125e-12,
+    "max_float_piece_minus_exact": 2.1316282072803006e-14
+   },
+   {
+    "instance": "magic-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 4.650502205549856e-12,
+    "max_float_piece_minus_exact": 1.5276668818842154e-13
+   },
+   {
+    "instance": "drybean-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 8.37019342725398e-12,
+    "max_float_piece_minus_exact": 2.4868995751603507e-14
+   },
+   {
+    "instance": "drybean-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 1.0999201549566351e-11,
+    "max_float_piece_minus_exact": 1.4210854715202004e-13
+   },
+   {
+    "instance": "wdbc-pwl",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 6.199485369506874e-13,
+    "max_float_piece_minus_exact": 3.1086244689504383e-15
+   },
+   {
+    "instance": "wdbc-cubic",
+    "n": 1000,
+    "outside": 0,
+    "max_width": 2.1582735598713043e-12,
+    "max_float_piece_minus_exact": 1.7319479184152442e-14
+   }
+  ]
+ }
+}

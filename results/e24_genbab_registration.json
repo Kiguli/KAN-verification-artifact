@@ -1,0 +1,158 @@
+{
+ "registered": "2026-11-07 08:24:18",
+ "checks": "Registered checks (written to results/e24_genbab_registration.json before\nthe first run; reported verbatim, failures included):\n\nE24-a  exactness: every encoding equals the KAN, max |N_enc - N_KAN| <=\n       1e-9 * max(1, max |N_KAN|) on 10^4 points spanning and exceeding the\n       query boxes (generic: also the right-tail cancellation, points beyond\n       the grid).\nE24-b  operator relaxation: on random intervals (inside, straddling and\n       beyond the grid) and random slopes every sampled edge value lies\n       between the certified lines and inside the certified range.\nE24-c  no query is PROVED by any method while any method, the shared attack,\n       the sampler, or E15/E19 holds a re-executed counterexample for it.\nE24-d  every FALSIFIED carries a counterexample re-executed on the KAN.\nE24-e  audit (outside the time limit): the root alpha-CROWN bound of the\n       B-spline operator models and the generic model (auto_LiRPA) is <=\n       the attack margin + 1e-6 (robustness) or encloses the 20,000\n       samples (boxes); every GenBaB BaB lower bound it reports is <= the\n       attainable value.\nE24-f  time limit: no row with an end-to-end time above 60 s is counted\n       other than TIMEOUT.\nE24-g  the native members reproduce the E19 verdict on every query that both\n       decide.\nE24-h  no child crashed (errors are reported and counted as not proved).\nE24-i  determinism: a re-run of two queries per instance and main method\n       reproduces every decided verdict (timeouts excluded).\n\n",
+ "methods": {
+  "nat-alpha": {
+   "side": "native",
+   "kind": "alpha"
+  },
+  "nat-beta": {
+   "side": "native",
+   "kind": "beta"
+  },
+  "gb-gen-c": {
+   "side": "genbab",
+   "model": "generic",
+   "share": true,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2",
+   "form": "centered"
+  },
+  "gb-gen-1": {
+   "side": "genbab",
+   "model": "generic",
+   "share": true,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2",
+   "form": "onesided"
+  },
+  "gb-bs": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-knot": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": false,
+   "bp": "knot",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-opt": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": false,
+   "bp": "opt",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-op": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": false,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-comb": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": true,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-nocap": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 10,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-tuned": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": true,
+   "bp": "opt",
+   "depth": 10,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-nat": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": true,
+   "bp": "knot",
+   "depth": 10,
+   "insplit": false,
+   "cert": "c2"
+  },
+  "gb-bs-insplit": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": true,
+   "cert": "c2"
+  },
+  "gb-bs-lip1": {
+   "side": "genbab",
+   "model": "bspline",
+   "share": true,
+   "combine": false,
+   "bp": "uniform",
+   "depth": 1,
+   "insplit": false,
+   "cert": "lip1"
+  }
+ },
+ "main": [
+  "nat-alpha",
+  "nat-beta",
+  "gb-gen-c",
+  "gb-bs"
+ ],
+ "ablations": [
+  "gb-bs-knot",
+  "gb-bs-opt",
+  "gb-bs-op",
+  "gb-bs-comb",
+  "gb-bs-nocap",
+  "gb-bs-tuned",
+  "gb-bs-nat",
+  "gb-gen-1",
+  "gb-bs-insplit",
+  "gb-bs-lip1"
+ ],
+ "t_lim": 60.0,
+ "workers": 4,
+ "enc_tol": 0.001,
+ "queries": "E18 subset (40 / 16 per instance), every CS1-CS4 box"
+}

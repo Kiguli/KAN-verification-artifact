@@ -1,0 +1,23 @@
+{
+  "title": "Formal Verification of Kolmogorov-Arnold Networks: artifact (ICLR 2027)",
+  "upload_type": "software",
+  "description": "Artifact of the ICLR 2027 paper \"Formal Verification of Kolmogorov-Arnold Networks\" by Ben Wooding and Taylor T. Johnson: the kanverify verifier (star-set reachability in exact, hybrid and approx modes) and the other members of the method family, every experiment script (E1 to E24) with its cached measurement rows and rendered report, the benchmark release of 26 trained KANs plus the 18 depth-study networks, the a-posteriori validator in outward-rounded arithmetic, and the Lean 4 / mathlib development.",
+  "creators": [
+    {"name": "Wooding, Ben", "affiliation": "Vanderbilt University"},
+    {"name": "Johnson, Taylor T.", "affiliation": "Vanderbilt University"}
+  ],
+  "keywords": [
+    "Kolmogorov-Arnold networks",
+    "neural network verification",
+    "star sets",
+    "reachability analysis",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Kiguli/KAN-verification-artifact",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

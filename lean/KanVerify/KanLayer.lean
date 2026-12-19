@@ -1,6 +1,6 @@
 /-
 The KAN layer and the soundness of its relaxed star rule
-(Theorem 3 of the paper, single-layer inclusion), plus the exact-affine
+(Theorem 2 of the paper, single-layer inclusion), plus the exact-affine
 degeneration that powers `exact` mode (Theorem 1's layer step in the form the
 implementation uses).
 
@@ -26,7 +26,7 @@ variable {m n : Type*} [Fintype n]
 def kanLayer (φ : m → n → ℝ → ℝ) (x : n → ℝ) (q : m) : ℝ :=
   ∑ p, φ q p (x p)
 
-/-- **Theorem 3, single layer (soundness of the relaxed rule).**
+/-- **Theorem 2, single layer (soundness of the relaxed rule).**
 If every edge admits parallel bounds with slope `s q p` and offsets
 `[olo q p, ohi q p]` on the box `[l p, u p]`, and its values there lie in
 `[elo q p, ehi q p]`, then for every input `x` in the box the layer output

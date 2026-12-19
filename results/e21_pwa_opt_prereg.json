@@ -1,0 +1,16 @@
+{
+ "registered": "before the first E21 run (this file is written once)",
+ "checks": {
+  "R1_sound_vs_attainable": "every robustness bound <= attack margin + 1e-6; every box enclosure contains the 20,000-sample floor (E15's tolerance 1e-9; 1e-7 reported too)",
+  "R2_band_dense": "every certified per-edge band delta_e holds on a dense re-sampling (20,001 points per edge on its domain, which covers the zero tails and the SiLU branch whenever the domain reaches them), on every build of the E10 query sets",
+  "R3_grid_le_band": "the DP's grid error never exceeds the certified band of the same edge",
+  "R4_builder_equiv": "the general group builder with equally spaced breakpoints and shared groups reproduces E10.build_pwa_milp's bound to 1e-9 (12 annulus queries, 6 pendulum boxes, K=4)",
+  "R5_uniform_repro": "uniform re-run reproduces E15's recorded pwa-milp-K4 verdicts with 0 differences and uncapped bounds within 1e-6",
+  "R6_budget": "dp-van, dp-opt, dp-opt-relu and uniform-relu use <= K*|edges| pieces and binaries; dp-opt-sh uses <= K*sum(n_in) binaries = uniform's",
+  "R7_alloc": "knapsack surrogate sum S*e_grid of dp-opt <= that of dp-van on every build; ILP optimum within 1e-4 (rel.) of the exact MCK DP on every E10-set build",
+  "R8_dual": "capped solves return a finite dual bound (count reported)",
+  "R9_witness": "every FALSIFIED verdict carries a re-executed counterexample",
+  "R10_mnist_e2e": "every MNIST query finishes within 60 s + 5 s"
+ },
+ "written": "2026-11-06 10:53:33"
+}

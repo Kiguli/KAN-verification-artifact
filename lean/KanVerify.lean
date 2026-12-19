@@ -1,24 +1,45 @@
 /-
-KanVerify: machine-checked lemmas for star-set reachability of
-Kolmogorov–Arnold Networks.
+Machine-checked statements of the paper on verifying Kolmogorov–Arnold
+networks (numbering follows the paper).
 
-Formalized statements (numbering follows the paper):
-* `StarSet.set_affineMap`, `StarSet.set_refine` — Lemma 5: stars transform
-  exactly under affine maps and halfspace refinement.
-* `KanVerify.certified_min` / `certified_max` — Lemma 6: Lipschitz-sampled
-  extrema are sound; `KanVerify.poly_deriv_bound` — the derivative bound
-  stated after Lemma 6.
-* `KanVerify.parallel_bounds_iff`, `KanVerify.parallel_relax_sound` — Lemma 3(i)
-  and the end-to-end soundness of the implementation's parallel relaxation.
-* `KanVerify.chord_gap_bound` — Lemma 4, with the weaker constant 1/4.
-* `KanVerify.relaxed_layer_sound`, `KanVerify.exact_layer_eq_affine` — the
-  single-layer steps of Theorems 3 and 1.
-* `StarSet.set_eulerStar`, `KanVerify.reachTube_sound`,
-  `KanVerify.reachTube_sound_stars` — the Euler step of CS3 and the reach tube
-  of the paper's case-study appendix: the Euler transform is exact on a
-  star, and the discrete-time reach tube `Ω_{k+1} = merge (E (R (Ω_k)))`
-  contains every Euler trajectory from `X₀`.  The continuous-time
-  certificate is not formalized.
+* Lemma 1 (KANs are piecewise with zero tails): `KanVerify.lemma_pieces`,
+  `KanVerify.edge_deg1_noBase_piecewiseAffine`,
+  `KanVerify.kanLayer_deg1_noBase_piecewiseAffine` (BSpline).
+* Lemma 2 (knot-cell case splits), (i)–(iv): `KanVerify.regionStars_cover`,
+  `KanVerify.regionStar_set`, `KanVerify.card_regionStar_rows`,
+  `KanVerify.regionStar_edge_poly`, `KanVerify.KnotPartition.card_assignments`,
+  `KanVerify.KnotPartition.card_meeting_le` (CaseSplits); (iii) for B-spline
+  edges `KanVerify.regionStar_edge_poly_bspline` (Bridge).
+* Theorem 1 (exact degree-1 reachability): `KanVerify.KanNet.exact_reach`
+  (ExactReach), and for degree-1 no-base B-spline networks
+  `KanVerify.BSplineNet.exact_reach` (Bridge); single-layer step
+  `KanVerify.exact_layer_eq_affine` (KanLayer).
+* Corollary 1 (decision procedure with counterexamples): `KanVerify.witness`,
+  `KanVerify.mu_attained` (Witness), `KanVerify.BSplineNet.witness` (Bridge).
+* Lemma 3 (tightest parallel bounds): (i)–(ii) `KanVerify.parallel_bounds_iff`,
+  `KanVerify.parallel_exact_of_affine` (Relaxation),
+  `KanVerify.parallel_offsets_sound`, `KanVerify.parallel_offsets_tight`,
+  `KanVerify.gap_eq_zero_of_affine` (Offsets); (iii)
+  `KanVerify.chordSlope_optimal` (ChordOptimal).
+* Lemma 4 (quadratic relaxation gap, sharp constant M₂h²/8 and its equality
+  case): `KanVerify.sharp_gap_bound`, `KanVerify.sharp_gap_eq` (SharpGap).
+* Lemma 5 (star transformations): `StarSet.set_affineMap`,
+  `StarSet.set_refine` (Star).
+* Lemma 6 (uniform-grid Lipschitz bound): `KanVerify.certified_min`,
+  `KanVerify.certified_max` (Sampling), `KanVerify.poly_deriv_bound` (PolyBound),
+  `KanVerify.parallel_relax_sound` (Relaxation).
+* Theorem 2 (soundness of the lifted star), both parts:
+  `KanVerify.lifted_sound`, `KanVerify.set_liftedStar`, `KanVerify.compose_sound`,
+  `KanVerify.compose_sound_property` (SoundCompose).
+* Proposition 1 (unsound extrapolation): `KanVerify.prop_tails`,
+  `KanVerify.exists_unsound_extrapolation` (Tails).
+* Proposition 2 (sound Lie-derivative discharge): `KanVerify.lie_discharge`,
+  `KanVerify.lie_discharge_of_differentiable` (LieDischarge); the clause for
+  k ≥ 2, `KanVerify.lie_discharge_deg_ge_two` (LieSmooth).
+* Proposition 3 (native vs. hinge-wise relaxation), (i)–(iii):
+  `KanVerify.hinge_native_vs_hingewise` (Hinge).
+* Reach-tube soundness (E14): `KanVerify.reachTube_sound`,
+  `KanVerify.reachTube_sound_stars` (ReachTube).
 -/
 import KanVerify.Star
 import KanVerify.Sampling
@@ -27,3 +48,16 @@ import KanVerify.ChordGap
 import KanVerify.PolyBound
 import KanVerify.KanLayer
 import KanVerify.ReachTube
+import KanVerify.BSpline
+import KanVerify.Tails
+import KanVerify.CaseSplits
+import KanVerify.ExactReach
+import KanVerify.Witness
+import KanVerify.Offsets
+import KanVerify.ChordOptimal
+import KanVerify.SharpGap
+import KanVerify.Hinge
+import KanVerify.SoundCompose
+import KanVerify.LieDischarge
+import KanVerify.Bridge
+import KanVerify.LieSmooth

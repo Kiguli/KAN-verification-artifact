@@ -30,6 +30,10 @@ included at width=	extwidth, so every font prints at its nominal size
     (c) proved queries against median time on the 120-query degree-3
         annulus block; IBP is IBP+elide, PWA-MILP at K = 2, 4, 8 left to
         right, dashed: attack ceiling (e10_competitors agg rows bench=B1);
+        PWA-MILP is the optimized allocation of Table 2 (E21 dp-opt-relu),
+        timed in one process by e21_panel_c_timing (rows kind=agg; the
+        uniform-allocation points of the submitted version are no longer
+        drawn);
         CROWN is beta-CROWN: proved from e19_native_crown query rows
         (member bab-beta-crown) on the same 120 queries, median time from
         e19_panel_c_timing (one process, one thread, like every other
@@ -383,8 +387,6 @@ def data_c():
     # robustness rows IBP uses final-layer elision"); plain IBP proves the
     # same 82/120 here (e10_competitors agg method=ibp) and is not drawn
     spec = [("ibp-elide", "IBP", C_IBP, True),
-            ("pwa-milp-K2", "K=2", C_PWA, True), ("pwa-milp-K4", "K=4", C_PWA, True),
-            ("pwa-milp-K8", "K=8", C_PWA, True),
             ("star-approx", "approx", C_STAR, False),
             ("star-hybrid", "hybrid", C_STAR, True)]
     for m, lab, col, filled in spec:
@@ -395,6 +397,20 @@ def data_c():
         PROV.put(f"c/{m}", dict(proved=a["n_robust"], median_secs=a["median_secs"]),
                  D.filt_str("e10_competitors", kind="agg", bench="B1", method=m),
                  field="n_robust, median_secs", denominator=a["n"])
+    # PWA-MILP: the optimized allocation (Table 2), single-process timing
+    pw = []
+    for K in (2, 4, 8):
+        m = f"pwa-opt-K{K}"
+        a = D.one("e21_panel_c_timing", kind="agg", member=m)
+        assert a["n"] == 120 and a["n_verdict_agree"] == 120
+        pw.append(dict(key=m, label=f"K={K}", color=C_PWA, filled=True,
+                       secs=a["median_secs"], proved=a["n_robust"], n=a["n"],
+                       sets=False))
+        PROV.put(f"c/{m}", dict(proved=a["n_robust"], median_secs=a["median_secs"]),
+                 D.filt_str("e21_panel_c_timing", kind="agg", member=m),
+                 field="n_robust, median_secs", denominator=a["n"],
+                 note="E21 dp-opt-relu, verdicts equal to the E21 rows")
+    pts[1:1] = pw
     pts.insert(1, data_c_beta())
     # attack ceiling = queries not falsified by any member (hybrid is complete there)
     hy = D.one("e10_competitors", kind="agg", bench="B1", method="star-hybrid")

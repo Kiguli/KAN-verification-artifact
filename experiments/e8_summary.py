@@ -5015,6 +5015,13 @@ def render(claim_rows, matrix_rows, wall_rows, fig_rows, store, secs):
     stray = sorted({f.stem for f in C.RESULTS.glob("*.json")}
                    - registered - read_by_claims - {ID}) \
         if C.RESULTS.exists() else []
+    own = [s for s in stray if re.match(r"e2[0-4]_", s)]
+    stray = [s for s in stray if s not in own]
+    if own:
+        L += ["The `results/*.json` of experiments E20 to E24 (Appendix C.11 "
+              "to C.15) are summarized in their own reports `results/e2*.md`, "
+              "which also list their registered checks; this summary does not "
+              "read them: " + ", ".join(f"`{s}.json`" for s in own) + ".", ""]
     if stray:
         L += ["Other `results/*.json` present but **not paper inputs** (smoke "
               "runs, dry runs, the pre-existing sweep): "

@@ -308,33 +308,6 @@
    "field": "n_robust, median_secs",
    "denominator": 120
   },
-  "c/pwa-milp-K2": {
-   "value": {
-    "proved": 88,
-    "median_secs": 0.031762649974552915
-   },
-   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K2]",
-   "field": "n_robust, median_secs",
-   "denominator": 120
-  },
-  "c/pwa-milp-K4": {
-   "value": {
-    "proved": 89,
-    "median_secs": 0.12078200001269579
-   },
-   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K4]",
-   "field": "n_robust, median_secs",
-   "denominator": 120
-  },
-  "c/pwa-milp-K8": {
-   "value": {
-    "proved": 90,
-    "median_secs": 0.9069488999666646
-   },
-   "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=pwa-milp-K8]",
-   "field": "n_robust, median_secs",
-   "denominator": 120
-  },
   "c/star-approx": {
    "value": {
     "proved": 88,
@@ -352,6 +325,36 @@
    "source": "results/e10_competitors.json rows[kind=agg, bench=B1, method=star-hybrid]",
    "field": "n_robust, median_secs",
    "denominator": 120
+  },
+  "c/pwa-opt-K2": {
+   "value": {
+    "proved": 89,
+    "median_secs": 0.11392505001276731
+   },
+   "source": "results/e21_panel_c_timing.json rows[kind=agg, member=pwa-opt-K2]",
+   "field": "n_robust, median_secs",
+   "denominator": 120,
+   "note": "E21 dp-opt-relu, verdicts equal to the E21 rows"
+  },
+  "c/pwa-opt-K4": {
+   "value": {
+    "proved": 90,
+    "median_secs": 0.24592469993513077
+   },
+   "source": "results/e21_panel_c_timing.json rows[kind=agg, member=pwa-opt-K4]",
+   "field": "n_robust, median_secs",
+   "denominator": 120,
+   "note": "E21 dp-opt-relu, verdicts equal to the E21 rows"
+  },
+  "c/pwa-opt-K8": {
+   "value": {
+    "proved": 90,
+    "median_secs": 0.5816080999793485
+   },
+   "source": "results/e21_panel_c_timing.json rows[kind=agg, member=pwa-opt-K8]",
+   "field": "n_robust, median_secs",
+   "denominator": 120,
+   "note": "E21 dp-opt-relu, verdicts equal to the E21 rows"
   },
   "c/bab-beta-crown": {
    "value": {

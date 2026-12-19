@@ -1,0 +1,125 @@
+{
+ "n_proofs": 1891,
+ "n_validated": 1891,
+ "n_missing": 0,
+ "fails": [],
+ "per": {
+  "fashion-fckan-cubic|alpha-crown": [
+   98,
+   98,
+   0
+  ],
+  "fashion-fckan-cubic|bab-beta-crown": [
+   98,
+   98,
+   0
+  ],
+  "fashion-fckan-cubic|crown": [
+   98,
+   98,
+   0
+  ],
+  "fashion-fckan-cubic|crown-best": [
+   98,
+   98,
+   0
+  ],
+  "fashion-fckan-cubic|ibp-elide": [
+   98,
+   98,
+   0
+  ],
+  "fashion-fckan-cubic|star-approx": [
+   98,
+   98,
+   0
+  ],
+  "mnist-d1-cubic|alpha-crown": [
+   130,
+   130,
+   0
+  ],
+  "mnist-d1-cubic|bab-beta-crown": [
+   130,
+   130,
+   0
+  ],
+  "mnist-d1-cubic|crown": [
+   128,
+   128,
+   0
+  ],
+  "mnist-d1-cubic|crown-best": [
+   129,
+   129,
+   0
+  ],
+  "mnist-d1-cubic|ibp-elide": [
+   130,
+   130,
+   0
+  ],
+  "mnist-d1-cubic|star-approx": [
+   129,
+   129,
+   0
+  ],
+  "mnist-d1-pwl|alpha-crown": [
+   57,
+   57,
+   0
+  ],
+  "mnist-d1-pwl|bab-beta-crown": [
+   57,
+   57,
+   0
+  ],
+  "mnist-d1-pwl|crown": [
+   57,
+   57,
+   0
+  ],
+  "mnist-d1-pwl|crown-best": [
+   57,
+   57,
+   0
+  ],
+  "mnist-d1-pwl|ibp-elide": [
+   57,
+   57,
+   0
+  ],
+  "mnist-d1-pwl|star-approx": [
+   57,
+   57,
+   0
+  ],
+  "mnist-depth2-cubic|crown": [
+   47,
+   47,
+   0
+  ],
+  "mnist-depth2-cubic|crown-best": [
+   47,
+   47,
+   0
+  ],
+  "mnist-depth2-cubic|ibp-elide": [
+   44,
+   44,
+   0
+  ],
+  "mnist-depth2-cubic|star-approx": [
+   47,
+   47,
+   0
+  ]
+ },
+ "min_validated_bound": {
+  "fashion-fckan-cubic": 0.05155884750264227,
+  "mnist-d1-cubic": 0.003529893015286944,
+  "mnist-d1-pwl": 0.2555635659576913,
+  "mnist-depth2-cubic": 0.4725871791367097
+ },
+ "n_errors": 0
+}

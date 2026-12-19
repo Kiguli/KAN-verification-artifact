@@ -439,7 +439,7 @@ def panel_cs4_hard(ax, d):
                                    for v in c) + ")")
     ax.set_yticklabels(lab)
     ax.tick_params(axis="y", length=0, pad=2.0)
-    ax.set_ylabel(r"box centre $(x_1, x_2)$", labelpad=1.5)
+    ax.set_ylabel(r"box center $(x_1, x_2)$", labelpad=1.5)
     ax.spines["left"].set_visible(False)
     ax.set_xticks([0.9, 0.95, 1.0, 1.05, 1.1])
     ax.set_xticklabels(["0.90", "", "1.00", "", "1.10"])

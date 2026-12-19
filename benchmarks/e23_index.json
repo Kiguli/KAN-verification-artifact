@@ -1,0 +1,336 @@
+{
+ "schema": "kan-benchmark/v2-e23",
+ "instances": [
+  {
+   "name": "lorenz-e23-d2-cubic",
+   "included": true,
+   "widths": [
+    3,
+    16,
+    3
+   ],
+   "params": 864,
+   "arm": "cubic",
+   "depth": 2,
+   "n_queries": 64,
+   "test_rel_rmse": [
+    0.008085762285476715,
+    0.009236958577698089,
+    0.010213785255433034
+   ],
+   "weights_sha256": "d9148c439af62bb86b832cf7d9074a3be62ebdf2a042295205467ca4cf565ec4"
+  },
+  {
+   "name": "lorenz-e23-d3-cubic",
+   "included": true,
+   "widths": [
+    3,
+    8,
+    8,
+    3
+   ],
+   "params": 1008,
+   "arm": "cubic",
+   "depth": 3,
+   "n_queries": 64,
+   "test_rel_rmse": [
+    0.007109403909714993,
+    0.011770729671298096,
+    0.009784056561900739
+   ],
+   "weights_sha256": "fdb8c20b28c3135a4852021196f95a15a3ced60aa6d3ce0b2a2157baf4f0d4c2"
+  },
+  {
+   "name": "lorenz-e23-d4-cubic",
+   "included": true,
+   "widths": [
+    3,
+    8,
+    8,
+    8,
+    3
+   ],
+   "params": 1584,
+   "arm": "cubic",
+   "depth": 4,
+   "n_queries": 64,
+   "test_rel_rmse": [
+    0.01576953721238059,
+    0.01732157305754523,
+    0.018465227889381822
+   ],
+   "weights_sha256": "b86f5e8c37a96f9af194ff6409aa0b84c9c1f1f407fe247785a16c5d6768d4be"
+  },
+  {
+   "name": "lorenz-e23-d2-pwl",
+   "included": true,
+   "widths": [
+    3,
+    16,
+    3
+   ],
+   "params": 864,
+   "arm": "pwl",
+   "depth": 2,
+   "n_queries": 64,
+   "test_rel_rmse": [
+    0.001376159847750792,
+    0.01914112658035314,
+    0.02200915022849306
+   ],
+   "weights_sha256": "48d528ac78a0f1d2b247f8b720c70b3f61daaca384fee4d7e267086a0227524d"
+  },
+  {
+   "name": "lorenz-e23-d3-pwl",
+   "included": true,
+   "widths": [
+    3,
+    8,
+    8,
+    3
+   ],
+   "params": 1008,
+   "arm": "pwl",
+   "depth": 3,
+   "n_queries": 64,
+   "test_rel_rmse": [
+    0.008240671505284531,
+    0.03808375340609366,
+    0.030885448876761628
+   ],
+   "weights_sha256": "ced55458d77c2874d27c492c59b7fb542505082423597816ce207c22113a3139"
+  },
+  {
+   "name": "lorenz-e23-d4-pwl",
+   "included": true,
+   "widths": [
+    3,
+    8,
+    8,
+    8,
+    3
+   ],
+   "params": 1584,
+   "arm": "pwl",
+   "depth": 4,
+   "n_queries": 64,
+   "test_rel_rmse": [
+    0.01649550775945723,
+    0.046204162170284724,
+    0.03829659345009673
+   ],
+   "weights_sha256": "ed2abdfc6fb5028c91b494691ba72d8d3f4821ed020a98cc58b93ce47d633a54"
+  },
+  {
+   "name": "cartpole-e23-d2-cubic",
+   "included": true,
+   "widths": [
+    4,
+    16,
+    1
+   ],
+   "params": 720,
+   "arm": "cubic",
+   "depth": 2,
+   "n_queries": 162,
+   "test_rel_rmse": [
+    0.007360591221584138
+   ],
+   "expert_c2_violating_boxes": 0,
+   "weights_sha256": "99f59dab7e2153286007fc230d051ac84fce6aac730106250bd02fd072756a83"
+  },
+  {
+   "name": "cartpole-e23-d3-cubic",
+   "included": true,
+   "widths": [
+    4,
+    8,
+    8,
+    1
+   ],
+   "params": 936,
+   "arm": "cubic",
+   "depth": 3,
+   "n_queries": 162,
+   "test_rel_rmse": [
+    0.007062237008999105
+   ],
+   "expert_c2_violating_boxes": 0,
+   "weights_sha256": "3921226ef931beb2ab611e72d619691645060736cb79136eb6b2647f87dbeec8"
+  },
+  {
+   "name": "cartpole-e23-d4-cubic",
+   "included": true,
+   "widths": [
+    4,
+    8,
+    8,
+    8,
+    1
+   ],
+   "params": 1512,
+   "arm": "cubic",
+   "depth": 4,
+   "n_queries": 162,
+   "test_rel_rmse": [
+    0.00500537849807229
+   ],
+   "expert_c2_violating_boxes": 0,
+   "weights_sha256": "92faa3fc226d26fd857c3ac47210d903a284955f03fe4d199fcf7b58d68496c3"
+  },
+  {
+   "name": "cartpole-e23-d2-pwl",
+   "included": true,
+   "widths": [
+    4,
+    16,
+    1
+   ],
+   "params": 720,
+   "arm": "pwl",
+   "depth": 2,
+   "n_queries": 162,
+   "test_rel_rmse": [
+    0.010683931344934007
+   ],
+   "expert_c2_violating_boxes": 0,
+   "weights_sha256": "ff62784e66d843dff5246bbddf2c3132ba0672bdb86fba73026dc98d5d9c8753"
+  },
+  {
+   "name": "cartpole-e23-d3-pwl",
+   "included": true,
+   "widths": [
+    4,
+    8,
+    8,
+    1
+   ],
+   "params": 936,
+   "arm": "pwl",
+   "depth": 3,
+   "n_queries": 162,
+   "test_rel_rmse": [
+    0.005159219218863495
+   ],
+   "expert_c2_violating_boxes": 0,
+   "weights_sha256": "5c74ab21e52df78d9c9f41e8c3a68fb8b3b2f108807c96b3e1b75e79d9e77950"
+  },
+  {
+   "name": "cartpole-e23-d4-pwl",
+   "included": true,
+   "widths": [
+    4,
+    8,
+    8,
+    8,
+    1
+   ],
+   "params": 1512,
+   "arm": "pwl",
+   "depth": 4,
+   "n_queries": 162,
+   "test_rel_rmse": [
+    0.006247564113319593
+   ],
+   "expert_c2_violating_boxes": 0,
+   "weights_sha256": "c79617c5c0887e335f442a0d281220f4fe2659032a491b8a3354a9522001f2f6"
+  },
+  {
+   "name": "mnist-e23-d2-cubic",
+   "included": true,
+   "widths": [
+    784,
+    32,
+    10
+   ],
+   "params": 228672,
+   "arm": "cubic",
+   "depth": 2,
+   "n_queries": 100,
+   "test": 0.9598,
+   "weights_sha256": "0d01cd976e4b51a4b711d2e4fefb26e0537af07564c73d2e185994f4b40e5644"
+  },
+  {
+   "name": "mnist-e23-d3-cubic",
+   "included": true,
+   "widths": [
+    784,
+    32,
+    16,
+    10
+   ],
+   "params": 231840,
+   "arm": "cubic",
+   "depth": 3,
+   "n_queries": 100,
+   "test": 0.9334,
+   "weights_sha256": "90497a88ecbe955a9c8194b9b52f80864958397c9bd6e2732924b8bcb7db4872"
+  },
+  {
+   "name": "mnist-e23-d4-cubic",
+   "included": true,
+   "widths": [
+    784,
+    32,
+    32,
+    16,
+    10
+   ],
+   "params": 241056,
+   "arm": "cubic",
+   "depth": 4,
+   "n_queries": 100,
+   "test": 0.9395,
+   "weights_sha256": "91869d7e4c5977225af74a2ef43cfb55ffc8232df29086821df0376ab988cfb5"
+  },
+  {
+   "name": "mnist-e23-d2-pwl",
+   "included": true,
+   "widths": [
+    784,
+    32,
+    10
+   ],
+   "params": 152448,
+   "arm": "pwl",
+   "depth": 2,
+   "n_queries": 100,
+   "test": 0.9297,
+   "weights_sha256": "29e3efb139e8801dc05af6ea6ee4eba46aac615744533ca0773ef0a2ec979e5a"
+  },
+  {
+   "name": "mnist-e23-d3-pwl",
+   "included": true,
+   "widths": [
+    784,
+    32,
+    16,
+    10
+   ],
+   "params": 154560,
+   "arm": "pwl",
+   "depth": 3,
+   "n_queries": 100,
+   "test": 0.9385,
+   "weights_sha256": "75349d7c80725712261a726fa5f24bc396a813bf9688c4cacb18d16c35486b38"
+  },
+  {
+   "name": "mnist-e23-d4-pwl",
+   "included": true,
+   "widths": [
+    784,
+    32,
+    32,
+    16,
+    10
+   ],
+   "params": 160704,
+   "arm": "pwl",
+   "depth": 4,
+   "n_queries": 100,
+   "test": 0.9347,
+   "weights_sha256": "05c5f1142a9ea39053984337f9f2d3b61f33cea479d475348873bc4178532d5c"
+  }
+ ],
+ "note": "E23 depth-study instances (experiments/e23_export.py); kept separate from index.json, which E23 does not modify"
+}

@@ -19,7 +19,7 @@ with each ingredient contributing exactly one containment:
   predicate transform (the `Δt c' + (Π_in + Δt V') α` of the paper), so it
   loses nothing.  This is the Euler-step instance of Lemma 5
   (`StarSet.set_affineMap`), with the same "predicate untouched" shape.
-* `eulerStep_image_subset_eulerStar` — soundness of `R` (Theorems 1 and 3)
+* `eulerStep_image_subset_eulerStar` — soundness of `R` (Theorems 1 and 2)
   turns that exactness into one-step containment.
 * `SoundMerge` — merge is *any* superset, which is why the merge schedule is
   a tightness knob and never a soundness obligation.
@@ -91,7 +91,7 @@ def IsEulerTraj (dt : ℝ) (N : (ι → ℝ) → ι → ℝ) (X₀ : Set (ι →
 
 /-- Soundness of the reach operator `R` on `Ω`: the returned set of
 (input, value) pairs contains the graph of `N` over `Ω`.  This is what star
-propagation with the input retained in the predicate delivers — Theorems 1 and 3,
+propagation with the input retained in the predicate delivers — Theorems 1 and 2,
 built from `StarSet.set_affineMap` and `StarSet.set_refine`. -/
 def SoundReach (N : (ι → ℝ) → ι → ℝ) (Ω : Set (ι → ℝ))
     (P : Set ((ι → ℝ) × (ι → ℝ))) : Prop :=

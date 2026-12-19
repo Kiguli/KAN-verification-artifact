@@ -10,11 +10,10 @@ quadratically small in the interval width (Lemma 4 of the paper).
 obtained by three applications of Rolle's theorem.  `chord_residual_bound`
 confines the residual to `± M₂ (u − l)² / 8` (the sharp pointwise
 envelope), and `chord_gap_bound` bounds the max−min gap of the residual by
-`M₂ (u − l)² / 4` — a corollary of the envelope, WEAKER than the paper's
-Lemma (quadratic gap), whose sharp `M₂ (u − l)² / 8` gap constant is
-proved in the paper only (zero-crossing decomposition; not yet
-formalized).  Either constant gives the quadratic law after Lemma 4: hybrid
-mode's per-cell relaxation gap is `O(M₂ h²)`.
+`M₂ (u − l)² / 4` — a corollary of the envelope, weaker than Lemma 4's
+sharp `M₂ (u − l)² / 8` gap constant, which is machine-checked in
+`SharpGap.lean` (`KanVerify.sharp_gap_bound`, `KanVerify.sharp_gap_eq`, and
+`KanVerify.gap_chordSlope_le_of_C2` under the C² hypotheses used here).
 -/
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Analysis.Calculus.Deriv.Add

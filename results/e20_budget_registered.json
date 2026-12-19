@@ -1,0 +1,67 @@
+{
+ "id": "e20_budget",
+ "registered": "2026-11-06 10:49:44",
+ "budget_secs": 60.0,
+ "max_workers": 8,
+ "checks": [
+  {
+   "id": "C1 budget",
+   "criterion": "no scored (non-TIMEOUT) verdict has a strict end-to-end time above 60 s on the parent's clock, and every kill happens within 2 s of its deadline"
+  },
+  {
+   "id": "C2 reproduction",
+   "criterion": "every E20 run of a published configuration that completes within its kill limit returns the published verdict (E15, E19, E18 rows; star-approx at 784 inputs: the E9/E12a/E12b verdict), and the same bound to 1e-9 (relative to max(1,|bound|)) where the member has no wall-clock-dependent stopping rule; differences are listed"
+  },
+  {
+   "id": "C3 soundness",
+   "criterion": "no certified robustness bound exceeds the E15 attack margin by more than 1e-6, and every certified box enclosure contains the E15 sampled range up to 1e-7"
+  },
+  {
+   "id": "C4 counterexamples",
+   "criterion": "every FALSIFIED verdict carries a counterexample re-executed on the KAN"
+  },
+  {
+   "id": "C5 consistency",
+   "criterion": "no query is ROBUST/PROVED for one run and FALSIFIED for another (any member, configuration, view)"
+  },
+  {
+   "id": "C6 workers",
+   "criterion": "at most 8 worker processes alive at any time, each with one thread (env vars and torch.set_num_threads(1) recorded by the worker)"
+  },
+  {
+   "id": "C7 amortised",
+   "criterion": "amortised proved count >= strict proved count for every (row, method)"
+  },
+  {
+   "id": "C8 certified accuracy",
+   "criterion": "certified accuracy <= certified robustness of the prediction for every (row, member); equal on MNIST, Fashion-MNIST and depth-2 MNIST, whose points are correctly classified"
+  },
+  {
+   "id": "C9 coverage",
+   "criterion": "every planned (method, query) has exactly one scored row (completed, TIMEOUT or ERROR); every ERROR is listed"
+  },
+  {
+   "id": "C10 machine load",
+   "criterion": "the load log is recorded every 30 s during the runs; foreign Python processes (other agents) are reported, not assumed absent"
+  }
+ ],
+ "jobs": {
+  "a/native": 5216,
+  "a/relu": 112,
+  "b/native": 7632,
+  "b/relu": 2085,
+  "c/native": 31568
+ },
+ "method_runs": {
+  "a/native": 5216,
+  "a/relu": 688,
+  "b/native": 7632,
+  "b/relu": 14832,
+  "c/native": 31568
+ },
+ "configs": {
+  "beta_i": "as published (E19): attack, then BaB, internal limit 60 s checked between subdomains",
+  "beta_ii": "NEW anytime: plain CROWN, then CROWN candidate + attack, then E19 BaB (alpha-CROWN root, then branching) with internal limit = remaining budget - 3 s",
+  "abcrown_anytime": "released alpha,beta-CROWN, bab/timeout = remaining budget - 5 s (degree-3 conversions)"
+ }
+}
