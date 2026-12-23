@@ -6,7 +6,7 @@ Published as a conference paper at the International Conference on Learning
 Representations (ICLR 2027).
 
 * Paper: *Formal Verification of Kolmogorov-Arnold Networks*, ICLR 2027
-  (OpenReview link to be added)
+  ([OpenReview](https://openreview.net/forum?id=ooPc1aQXLJ))
 * Code: <https://github.com/Kiguli/KAN-verification-artifact>
 * Archived artifact: [doi:10.5281/zenodo.25557267](https://doi.org/10.5281/zenodo.25557267)
 
@@ -40,7 +40,8 @@ This repository is the artifact of the paper, in the state of the accepted
   title     = {Formal Verification of {K}olmogorov-{A}rnold Networks},
   author    = {Wooding, Ben and Johnson, Taylor T.},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=ooPc1aQXLJ}
 }
 ```
 
