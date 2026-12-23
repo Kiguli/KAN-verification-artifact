@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite the paper below."
 title: "Formal Verification of Kolmogorov-Arnold Networks: artifact"
 type: software
+version: "1.0.0"
 license: MIT
 authors:
   - family-names: Wooding
