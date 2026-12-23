@@ -444,3 +444,18 @@ The development contains no occurrences of `sorry`.
 ## Licence
 
 This artifact is released under the MIT License; see `LICENSE`.
+
+The query files under `benchmarks/props/` (and the vectors under `results/`)
+contain test points from public datasets, which stay under their own terms:
+
+* Dry Bean (2020), <https://doi.org/10.24432/C50S4B>, CC BY 4.0;
+* MAGIC Gamma Telescope (R. Bock, 2004), <https://doi.org/10.24432/C52C8B>,
+  CC BY 4.0;
+* Breast Cancer Wisconsin (Diagnostic) (Wolberg, Mangasarian, Street and
+  Street, 1993), <https://doi.org/10.24432/C5DW2B>, CC BY 4.0;
+* Fashion-MNIST (Zalando SE),
+  <https://github.com/zalandoresearch/fashion-mnist>, MIT;
+* MNIST (Y. LeCun, C. Cortes and C. J. C. Burges).
+
+The points were subsampled from these datasets, and the property files record
+the normalization applied to them.

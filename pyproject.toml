@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kanverify"
-version = "0.1.0"
+version = "1.0.0"
 description = "Star-set reachability and formal verification for Kolmogorov-Arnold Networks"
 readme = "README.md"
 license = {text = "MIT"}
